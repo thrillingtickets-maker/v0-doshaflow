@@ -183,6 +183,21 @@ export default function VataPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
+                <Link href="/blog/vata-foods-to-avoid" className="text-[#C97F3D] hover:underline font-medium">
+                  Vata Foods to Avoid
+                </Link>
+              </p>
+              <p className="text-muted-foreground">
+                <Link href="/blog/best-tea-for-vata" className="text-[#C97F3D] hover:underline font-medium">
+                  Best Tea for Vata Dosha
+                </Link>
+              </p>
+              <p className="text-muted-foreground">
+                <Link href="/blog/best-tea-for-stress" className="text-[#C97F3D] hover:underline font-medium">
+                  Best Tea for Stress
+                </Link>
+              </p>
+              <p className="text-muted-foreground">
                 <Link href="/blog/best-ayurvedic-tea-sleep" className="text-[#C97F3D] hover:underline font-medium">
                   Best Ayurvedic Tea for Sleep
                 </Link>

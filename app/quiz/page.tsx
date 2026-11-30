@@ -676,6 +676,9 @@ export default function QuizPage() {
                 <button className="start-btn" onClick={handleStart}>
                   Start My Free Dosha Quiz →
                 </button>
+                <div style={{ fontSize: "0.9rem", color: "#7a6a58", marginTop: "0.75rem", fontWeight: 600 }}>
+                  No email required
+                </div>
                 <div style={{ fontSize: "0.8rem", color: "#a89880", marginTop: "1rem", letterSpacing: "0.05em" }}>
                   25 questions  ·  Personalized report  ·  Meal plan  ·  Movement plan  ·  Herbal recommendations
                 </div>

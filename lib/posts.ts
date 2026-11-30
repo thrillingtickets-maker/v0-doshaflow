@@ -597,26 +597,26 @@ export const posts: Post[] = [
   {
     slug: "triphala-benefits",
     category: "Digestion",
-    title: "Triphala Benefits: What the Three-Fruit Formula Actually Does to Your Gut",
+    title: "Triphala Benefits: What It's Good For and How to Take It",
     date: "2026-09-21",
     excerpt:
       "Triphala is the most-prescribed formula in Ayurveda and the most oversold one online. Here is what it actually does, how long it takes, and who should skip it.",
-    seoTitle: "Triphala Benefits: An Honest Guide | DoshaFlow",
+    seoTitle: "Triphala Benefits: What It's Good For and How to Take It | DoshaFlow",
     seoDescription:
-      "Triphala benefits, explained without the hype: real effects on regularity, gut lining and oral health, plus dosing, timing and an 8-week protocol.",
-    content: `<p>Triphala has been the default answer to "my digestion is off" in Ayurveda for roughly two thousand years, which is either a strong endorsement or a warning sign depending on how skeptical you are. The honest version is that triphala benefits are real but narrower than the internet suggests: it is a gentle, non-habit-forming bowel regulator with meaningful antioxidant and prebiotic activity, and a slow cumulative effect on the gut lining. It is not a detox. It is not a fat burner. It will not outrun a diet built on stress, caffeine and whatever you ate standing over the sink at 10pm.</p>
+      "What triphala is good for: constipation, digestion and acidity, morning vs night, churna vs capsules, triphala tea and kadha, and when to avoid it.",
+    content: `<p>Triphala has been Ayurveda's default answer to "my digestion is off" for roughly two thousand years. The honest version of triphala's benefits is narrower than the internet suggests, but still useful: it is a gentle, non-habit-forming bowel regulator, rich in polyphenols, with a slow, cumulative effect on digestion. It is not a detox, it is not a fat burner, and it will not outrun a diet built on stress, caffeine and late dinners.</p>
 
-<p>What makes it worth writing about is the mechanism. Most Western fiber supplements work by bulk and water. Most laxatives work by irritating the colon wall, which is why they stop working. Triphala does something structurally different, and once you understand that difference, the dosing rules stop feeling arbitrary.</p>
+<p>This guide covers what triphala is good for, how it compares in powder, capsule, tea and kadha form, whether to take it in the morning or at night, and when to avoid it altogether.</p>
 
-<h2 id="what-triphala-is">What Triphala Actually Is</h2>
+<h2 id="what-triphala-is">What Is Triphala?</h2>
 
-<p>Triphala means "three fruits." It is not a herb, a root, or an extract of a single plant. It is a fixed blend of three dried fruits, traditionally in equal parts by weight, each of which is a respected medicine on its own. The blend exists because the three of them correct each other's excesses \u2014 a formulation logic that shows up repeatedly in Ayurveda and rarely in the supplement aisle.</p>
+<p>Triphala means "three fruits." It is not a single herb but a fixed blend of three dried fruits, each a respected medicine in its own right. The blend exists because the three correct each other's excesses, a formulation logic that shows up repeatedly in Ayurveda and rarely in the supplement aisle.</p>
 
 <table>
   <thead>
     <tr>
       <th>Fruit</th>
-      <th>Dosha it primarily addresses</th>
+      <th>Dosha it mainly addresses</th>
       <th>Main action</th>
       <th>What you notice first</th>
     </tr>
@@ -625,243 +625,161 @@ export const posts: Post[] = [
     <tr>
       <td>Amalaki (Indian gooseberry)</td>
       <td>Pitta</td>
-      <td>Cooling, antioxidant-dense, tissue-building</td>
+      <td>Cooling, antioxidant-dense, nourishing</td>
       <td>Less burning and acidity; steadier skin over weeks</td>
     </tr>
     <tr>
       <td>Bibhitaki</td>
       <td>Kapha</td>
-      <td>Drying, clears mucus and congestion from the tract</td>
-      <td>Less heaviness after meals; less throat and sinus gunk</td>
+      <td>Drying, clears mucus and heaviness</td>
+      <td>Less heaviness after meals</td>
     </tr>
     <tr>
       <td>Haritaki</td>
       <td>Vata</td>
-      <td>Gently mobilizing, tones the colon wall</td>
+      <td>Gently mobilising, tones the colon</td>
       <td>Easier, more complete elimination within days</td>
     </tr>
   </tbody>
 </table>
 
-<p>That structure is why triphala is prescribed across all three doshas. Any one fruit alone is lopsided. Haritaki on its own can be too mobilizing for a dry, anxious vata system. Bibhitaki on its own is too drying for someone already running hot. Together they land closer to neutral, which is the entire point: triphala is a maintenance formula, not a targeted intervention.</p>
+<h3 id="ratio">What the 1:1:1 ratio means</h3>
 
-<div class="stat-callout"><span class="stat-number">3</span><span class="stat-label">fruits, equal parts \u2014 one of the few classical formulas with a fixed, non-negotiable ratio</span></div>
+<p>When a label says 1:1:1, it means the three fruits are blended in equal parts by weight: one part amalaki, one part bibhitaki, one part haritaki. That is the classical default and what nearly every pre-made product contains. The equal ratio is the point. Haritaki alone can be too mobilising for a dry, anxious Vata system, and bibhitaki alone is too drying for someone already running hot. Together they land close to neutral, which is why triphala is used across all three doshas as a maintenance formula rather than a targeted intervention.</p>
 
-<h2 id="how-it-works">How Triphala Works</h2>
+<p>Some practitioners adjust the ratio for an individual, for example leaning on amalaki for a Pitta-heavy picture. That is a clinical decision. If you are buying off the shelf, 1:1:1 is what you want, and a product that does not state its ratio at all is harder to trust.</p>
 
-<p>Four mechanisms matter, and they operate on completely different timelines. Conflating them is the reason people quit at week two thinking it did nothing.</p>
+<h2 id="what-is-it-good-for">What Is Triphala Good For?</h2>
 
-<h3 id="mechanism-motility">1. Mild, non-irritant motility support</h3>
+<p>Ordered from the most reliable benefit to the least.</p>
 
-<p>Stimulant laxatives \u2014 senna, cascara, most "bedtime detox teas" \u2014 work by chemically provoking the colon into contracting. That works immediately and becomes less effective with repeated use, which is why people escalate the dose. Triphala's effect is milder and comes from tannins and mild osmotic action rather than direct irritation of the bowel wall. The practical consequence: the effect is less dramatic on night one, and it does not fade the way stimulant laxatives do. Most people notice a change in regularity somewhere between day three and day ten.</p>
+<p><strong>Regularity without dependence.</strong> This is the strongest and most consistent reason people take it. Stimulant laxatives such as senna work by provoking the colon to contract, which works quickly and tends to become less effective over time. Triphala's action is milder, coming from its tannins and a gentle osmotic effect rather than direct irritation. It is less dramatic on night one, but it does not fade in the same way. Most people notice a change in regularity within about three to ten days.</p>
 
-<h3 id="mechanism-prebiotic">2. Prebiotic activity</h3>
+<p><strong>Less heaviness after meals.</strong> The bibhitaki component is drying and clearing. If meals sit in you like wet cement for hours, triphala often helps within a couple of weeks.</p>
 
-<p>Most of triphala's polyphenols are not absorbed in the small intestine. They travel to the colon intact, where gut bacteria metabolize them. This is the same reason polyphenol-rich foods like berries and green tea show up in gut microbiome research \u2014 the compounds function as bacterial food. This is the slowest of the four mechanisms and the one that plausibly explains why long-term users report benefits that have nothing obviously to do with bowels.</p>
+<p><strong>Gut support over the long term.</strong> Most of triphala's polyphenols are not absorbed in the small intestine. They reach the colon intact, where gut bacteria break them down, which is the same reason berries and green tea show up in gut microbiome research. This is the slowest benefit, measured in months rather than weeks, and the evidence in people is still early.</p>
 
-<h3 id="mechanism-barrier">3. Gut lining integrity</h3>
+<p><strong>Antioxidant content.</strong> Amalaki is a dense source of vitamin C and related polyphenols, and triphala shows clear antioxidant activity in lab studies. Whether that translates into measurable health benefits in people is not yet established, so treat it as a modest bonus rather than the reason to take it.</p>
 
-<p>The tannins in triphala have astringent properties, which in practice means they tighten and tone mucosal tissue. Research on intestinal permeability consistently points to polyphenol-rich compounds supporting tight junction function \u2014 the cellular seams that decide what crosses from your gut into your bloodstream. This is the mechanism people mean when they say triphala "heals the gut," and it is also the one that takes the longest. Think months, not weeks.</p>
+<p><strong>Oral health.</strong> Triphala used as a mouth rinse has been studied for plaque and gum inflammation, with encouraging results. The astringent tannins do to gum tissue roughly what they do in the gut.</p>
 
-<h3 id="mechanism-antioxidant">4. Antioxidant load</h3>
+<div class="stat-callout"><span class="stat-number">3&ndash;10 days</span><span class="stat-label">Typical window before regularity changes; slower gut effects take months</span></div>
 
-<p>Amalaki is one of the densest natural sources of vitamin C and related polyphenols in the plant world, and unusually, much of its antioxidant activity survives drying and storage. Triphala is rich in polyphenols, which show antioxidant activity in lab studies; whether that translates into measurable benefits in people isn\u2019t yet clear. That is a real effect, and also a modest one \u2014 comparable to meaningfully improving your diet, not to a pharmaceutical intervention.</p>
+<h2 id="powder-benefits">Benefits of Triphala Powder</h2>
 
-<div class="stat-callout"><span class="stat-number">3\u201310 days</span><span class="stat-label">Typical window before regularity changes; gut-lining effects run 8\u201312 weeks</span></div>
+<p>Triphala powder, called churna, is the traditional form, and it has one advantage the other forms lack: you taste it. Triphala carries five of Ayurveda's six tastes (everything except salty), with bitter and astringent dominating. In Ayurvedic theory, taste is the first step of digestion. Bitter and astringent flavours on the tongue prompt the digestive system to get ready, which is why classical preparation insists on the powder in warm water rather than a pill.</p>
 
-<h2 id="real-benefits">The Benefits Worth Taking It For</h2>
+<p>Powder also lets you adjust the amount in small steps and use it in more ways: as a drink, a tea, a kadha or a mouth rinse. The trade-off is real. It tastes genuinely unpleasant, and if that means you skip it half the time, a capsule you actually take beats a powder you avoid.</p>
 
-<p>Ordered by how confident you can reasonably be, from most to least.</p>
+<h2 id="digestion">Triphala for Digestion, Constipation and Acidity</h2>
 
-<p><strong>Regularity without dependence.</strong> This is the strongest and most reliable claim. Triphala moves the needle for both constipation and, less intuitively, loose and inconsistent stools \u2014 because the mechanism is tone and regulation rather than pure stimulation. If you have been leaning on magnesium, coffee or stimulant laxatives to go in the morning, this is the substitution most people are actually looking for.</p>
+<h3 id="constipation">Constipation</h3>
 
-<p><strong>Post-meal heaviness.</strong> The bibhitaki component is drying and mucus-clearing. If your complaint is that meals sit in you like wet cement for three hours, triphala tends to help within two weeks.</p>
+<p>This is where triphala is most useful. It suits the slow, dry, incomplete kind of constipation that often comes with Vata: hard stools, a feeling of not being finished, and dependence on morning coffee to get things moving. Because it regulates rather than forces, it can also steady loose and inconsistent stools, which surprises people. It works best alongside the basics, such as warm water on waking, cooked food and regular meal times. If constipation is new, severe or getting worse, see a doctor before reaching for any formula.</p>
 
-<p><strong>Oral health.</strong> Triphala as a mouth rinse has a surprisingly solid evidence base for plaque and gingival inflammation \u2014 the astringent tannins do the same thing to gum tissue they do to gut tissue. Steep a half teaspoon in warm water, let it cool, swish for 60 seconds. It tastes exactly as bad as you are imagining.</p>
+<h3 id="general-digestion">Sluggish digestion and bloating</h3>
 
-<p><strong>Skin clarity, indirectly.</strong> Not a direct effect. The through-line is elimination and antioxidant status, both of which show up on skin over 8\u201312 weeks. If someone sells you triphala as a skincare product, they are selling you a second-order effect at a first-order price.</p>
+<p>For the heavy, slow, bloated-by-evening pattern, triphala works as a background regulator. It will not override a digestion that is overwhelmed by late, large dinners or constant snacking, but once those are under control it tends to make the improvement stick. For a fuller plan, see the guide to <a href="/blog/ayurvedic-gut-health">Ayurvedic gut health</a> and the practical steps to <a href="/blog/how-to-improve-digestion-naturally">improve digestion naturally</a>.</p>
+
+<h3 id="acidity">Acidity and heartburn</h3>
+
+<p>Amalaki, one of the three fruits, is traditionally used to cool excess Pitta, the pattern behind burning, sour burps and acid indigestion. That makes triphala a reasonable choice for mild, occasional acidity, especially in people who also run hot. Two cautions. First, the evidence here is traditional rather than clinical. Second, triphala will not fix reflux caused by eating within two hours of bed; change the timing first. Persistent heartburn, or heartburn with difficulty swallowing, needs a medical assessment.</p>
 
 <h2 id="what-it-wont-do">What Triphala Will Not Do</h2>
 
-<p>This section exists because the gap between what triphala does and what it is marketed as is where people waste money.</p>
+<p><strong>It is not a detox.</strong> Your liver and kidneys handle that. Triphala improves elimination, which is useful, but "moving your bowels more consistently" and "purging toxins" are different claims, and only the first is supported.</p>
 
-<p><strong>It is not a detox.</strong> Your liver and kidneys handle that. Triphala improves elimination, which is a real and useful thing, but "moving your bowels more consistently" and "purging toxins from your body" are different claims and only one of them is supported.</p>
+<p><strong>It is not a weight loss supplement.</strong> Any drop on the scale in the first fortnight is stool and water. There is no meaningful fat-burning or appetite mechanism.</p>
 
-<p><strong>It is not a weight loss supplement.</strong> Some people lose a couple of pounds in the first fortnight. That is stool and water weight. There is no meaningful thermogenic or appetite mechanism here.</p>
+<p><strong>It is not fast.</strong> The people who get the most out of triphala take it quietly and consistently. The people who get the least run a two-week "reset" and give up.</p>
 
-<p><strong>It will not fix reflux caused by eating at 10pm.</strong> No formula wins against a schedule. If your last meal is within two hours of sleep, that is the variable to change first, and triphala will work considerably better once you have.</p>
+<h2 id="morning-or-night">Should I Take Triphala Morning or Night?</h2>
 
-<p><strong>It is not fast.</strong> The people who get the most out of triphala are the ones who take it unremarkably for six months. The people who get the least are the ones running a two-week "reset."</p>
+<p>Night is the traditional default. Taken after your last meal or before bed, triphala works through the overnight window, and most people have an easier bowel movement on waking. This is the best choice if your main goal is regularity or constipation.</p>
 
-<h2 id="how-to-take">How to Take Triphala</h2>
+<p>Morning, on an empty stomach before breakfast, is the alternative. Traditionally this is said to lean the formula towards its nourishing, tonic effects rather than its eliminative ones. It can also suit people who find triphala too active at night, or Pitta types who feel it is too cooling close to bed.</p>
 
-<p>Form matters more than brand. Here is the honest comparison.</p>
+<p>Whichever you pick, keep the same time for at least three weeks before judging, and keep triphala at least two hours away from medicines and supplements, because its tannins can bind minerals and affect absorption.</p>
+
+<h2 id="churna-vs-capsules">Triphala Churna vs Capsules</h2>
 
 <table>
   <thead>
     <tr>
       <th>Form</th>
-      <th>Typical dose</th>
-      <th>Potency</th>
+      <th>Strengths</th>
+      <th>Trade-offs</th>
       <th>Best for</th>
-      <th>Trade-off</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Churna (loose powder in warm water)</td>
-      <td>1/2\u20131 tsp</td>
-      <td>Highest</td>
-      <td>People who want the full effect, including the taste-driven digestive response</td>
-      <td>Genuinely unpleasant flavor; requires two minutes you may not want to spend</td>
-    </tr>
-    <tr>
-      <td>Tablets</td>
-      <td>1000\u20132000 mg</td>
-      <td>High</td>
-      <td>Daily consistency; travel</td>
-      <td>Often includes binders; slower to dissolve</td>
+      <td>Churna (powder)</td>
+      <td>Traditional form; includes the taste step; easy to adjust; can be made into tea or kadha</td>
+      <td>Strong bitter taste; takes a couple of minutes to prepare</td>
+      <td>People who want the full traditional effect</td>
     </tr>
     <tr>
       <td>Capsules</td>
-      <td>500\u20131500 mg</td>
-      <td>Moderate</td>
-      <td>Taste-averse beginners</td>
-      <td>Bypasses the taste signal entirely; you need more of it</td>
+      <td>No taste; consistent amount; easy to travel with</td>
+      <td>Skips the taste step; quality and fillers vary by brand</td>
+      <td>Taste-averse beginners and busy routines</td>
     </tr>
     <tr>
-      <td>Decoction (simmered 10 min)</td>
-      <td>1 tsp simmered</td>
-      <td>Highest, most absorbable</td>
-      <td>Acute constipation; short intensive courses</td>
-      <td>Time-consuming; too strong for casual daily use</td>
+      <td>Tablets</td>
+      <td>Convenient and usually inexpensive</td>
+      <td>Often contain binders; slower to break down</td>
+      <td>Daily consistency</td>
     </tr>
     <tr>
       <td>Liquid extract</td>
-      <td>Per label</td>
-      <td>Variable</td>
-      <td>Convenience</td>
-      <td>Ratios rarely disclosed; hardest form to dose accurately</td>
+      <td>Convenient</td>
+      <td>Ratios and strength rarely disclosed</td>
+      <td>Occasional use only</td>
     </tr>
   </tbody>
 </table>
 
-<p>A note on the taste, because it is not incidental. Triphala hits five of the six tastes in Ayurvedic theory \u2014 everything except salty. Bitter and astringent dominate. Taste receptors in the mouth trigger anticipatory digestive secretions, which is the actual reason traditional preparation insists on the powder rather than a capsule. If you take capsules, you are opting out of roughly the first step of the mechanism. That is a reasonable trade for compliance, but it is a trade.</p>
+<p>Whichever form you choose, buy from a brand that publishes third-party testing for heavy metals. The US National Center for Complementary and Integrative Health (NCCIH) notes that some Ayurvedic products have been found to contain lead, mercury or arsenic, so sourcing matters more than the form.</p>
 
-<p><strong>Timing.</strong> Standard practice is at night, 30\u201360 minutes after your last meal or right before bed, so it works through the overnight window and you eliminate in the morning. The alternative is 30 minutes before breakfast on an empty stomach, which biases the formula toward the tonic and nutritive effects rather than the eliminative ones. Pick one and hold it for at least three weeks before judging.</p>
+<h3 id="how-much">How much triphala should you take?</h3>
 
-<div class="stat-callout"><span class="stat-number">6 months</span><span class="stat-label">How long consistent users take it before the subtler effects \u2014 skin, energy stability, tolerance to heavier meals \u2014 become obvious</span></div>
+<p>Amounts vary by product, so follow the label and check with a clinician. Concentrations differ widely between powders, capsules, tablets and extracts, which is why a single number is not useful here. Starting at the lower end of the label's range is sensible, and loose stools or cramping in the first week usually mean you are taking more than your body wants.</p>
+
+<h2 id="tea-and-kadha">Triphala Tea and Triphala Kadha</h2>
+
+<p><strong>Triphala tea</strong> is the gentlest way to take the powder. Stir the amount of powder your product's label suggests into a cup of warm (not boiling) water, let it steep for a few minutes, then drink it. Some people strain it, and some drink the sediment too. It is the most common way to take triphala at night.</p>
+
+<p><strong>Triphala kadha</strong> is a decoction, a stronger preparation. Instead of steeping, you simmer the powder in water for around ten minutes until the liquid reduces, then strain and drink it warm. Kadha extracts more from the fruits and is traditionally used for short, focused courses rather than casual daily use. If you try it, use no more powder than your label suggests, and stop if it is too strong for you.</p>
+
+<p>For either, Vata types often add a little ghee to offset triphala's drying quality, Pitta types do better with water that has cooled to room temperature, and Kapha types can add a pinch of dry ginger or, once the drink has cooled, a little honey. Sweetening with sugar works against the formula's bitter taste and is best avoided. Triphala is one of the formulas covered in the <a href="/blog/ayurvedic-tea-guide">Ayurvedic tea guide</a>.</p>
+
+<aside style="background:#f0ebe2;border-left:0;border-radius:12px;padding:32px;margin:40px 0;" aria-label="When to avoid it or see a doctor"><div style="font-size:11px;letter-spacing:0.15em;color:#b5763a;text-transform:uppercase;margin-bottom:12px;font-weight:600;">When to avoid it / see a doctor</div><p style="margin:0 0 12px;">Triphala is well tolerated by most healthy adults, but it is not for everyone. Avoid it, or speak to a doctor first, if any of these apply:</p><ul style="margin:0 0 12px;padding-left:20px;"><li><strong>Pregnancy</strong>, breastfeeding or trying to conceive. Haritaki is traditionally avoided in pregnancy.</li><li><strong>Chronic diarrhoea</strong> or frequent loose stools. Triphala can make them worse.</li><li><strong>Inflammatory bowel disease</strong> (Crohn's disease or ulcerative colitis), especially during a flare.</li><li><strong>Regular medications</strong>, including blood thinners, diabetes or thyroid medication, or anything with a narrow dose range. Triphala can affect absorption, so ask your prescriber.</li></ul><p style="margin:0;">See a doctor promptly for blood in your stool, unexplained weight loss, persistent abdominal pain, or any recent change in bowel habits you cannot explain, rather than treating it with a formula.</p></aside>
 
 <h2 id="dosha-adjust">Adjusting Triphala for Your Constitution</h2>
 
-<p>The equal-parts blend is the default, but classical practice adjusts the ratio. If you are buying a pre-made formula you will get 1:1:1, which is fine for most people. If you are blending your own or choosing between products, this is the logic:</p>
+<ul>
+  <li><strong>Vata</strong> (dry, irregular, anxious, gassy): take it in warm water, ideally at night, with a little ghee. Watch for dryness or gas, a sign you are taking too much.</li>
+  <li><strong>Pitta</strong> (hot, acidic, sharp hunger): use room-temperature water and take it earlier in the evening rather than right at bedtime.</li>
+  <li><strong>Kapha</strong> (heavy, sluggish, slow digestion): take it in warm water, with a pinch of dry ginger. Kapha generally tolerates triphala best of the three.</li>
+</ul>
 
-<table>
-  <thead>
-    <tr>
-      <th>If you run</th>
-      <th>Emphasize</th>
-      <th>Best carrier</th>
-      <th>Watch for</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Vata (dry, irregular, anxious, gassy)</td>
-      <td>Haritaki</td>
-      <td>Warm water with a teaspoon of ghee</td>
-      <td>Dryness and gas if the dose is too high \u2014 start at 1/4 tsp</td>
-    </tr>
-    <tr>
-      <td>Pitta (hot, acidic, sharp hunger, loose stools)</td>
-      <td>Amalaki</td>
-      <td>Room-temperature water</td>
-      <td>Over-cooling; take earlier in the evening rather than at bedtime</td>
-    </tr>
-    <tr>
-      <td>Kapha (heavy, sluggish, congested, slow digestion)</td>
-      <td>Bibhitaki</td>
-      <td>Warm water with a pinch of dry ginger or a teaspoon of honey</td>
-      <td>Nothing much \u2014 kapha tolerates triphala best of the three</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 id="side-effects">Side Effects and Who Should Skip It</h2>
-
-<p>Triphala is well tolerated, but "well tolerated" is not "universally appropriate."</p>
-
-<p>The common adjustment issue is loose stools or cramping in the first week, which almost always means the dose is too high. Halve it. If you started at a teaspoon, drop to a quarter and climb back slowly over three weeks.</p>
-
-<p>Skip it, or talk to a clinician first, if you are pregnant or trying to conceive \u2014 haritaki is traditionally avoided in pregnancy. Same if you have active inflammatory bowel disease, since astringent tannins on inflamed tissue is not a bet worth making unsupervised. If you take blood thinners, thyroid medication, diabetes medication or anything with a narrow therapeutic window, space triphala at least two hours away and check with whoever prescribes it \u2014 tannins bind minerals and can affect absorption. Iron supplements in particular should never be taken in the same hour.</p>
-
-<p>And the obvious one: if something has changed in your bowel habits recently and you do not know why, get it looked at rather than covering it with a formula.</p>
-
-<h2 id="protocol">The 8-Week Triphala Protocol</h2>
-
-<p>This is the structure that gets the most out of it with the least wasted effort.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Phase</th>
-      <th>Dose</th>
-      <th>Timing</th>
-      <th>What you are looking for</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Week 1 \u2014 calibration</td>
-      <td>1/4 tsp powder or 500 mg</td>
-      <td>Nightly, 1 hour after dinner</td>
-      <td>Tolerance. No cramping, no urgency. If there is, hold here longer.</td>
-    </tr>
-    <tr>
-      <td>Weeks 2\u20133 \u2014 build</td>
-      <td>1/2 tsp or 1000 mg</td>
-      <td>Same time nightly</td>
-      <td>A complete, unstrained morning bowel movement without coffee driving it</td>
-    </tr>
-    <tr>
-      <td>Weeks 4\u20136 \u2014 maintenance</td>
-      <td>1/2\u20131 tsp or 1000\u20131500 mg</td>
-      <td>Same time nightly</td>
-      <td>Less post-meal heaviness; less bloating by evening; steadier appetite</td>
-    </tr>
-    <tr>
-      <td>Weeks 7\u20138 \u2014 assess</td>
-      <td>Hold steady</td>
-      <td>Same</td>
-      <td>Skin, energy consistency, tolerance to meals that used to wreck you</td>
-    </tr>
-    <tr>
-      <td>Week 9 onward</td>
-      <td>Maintenance dose</td>
-      <td>Nightly, or 5 nights a week</td>
-      <td>Nothing dramatic. That is the goal.</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Two rules that make or break this. First, change one thing at a time \u2014 if you start triphala, a new probiotic and a new eating window in the same week, you will learn nothing about any of them. Second, write down your baseline before you start: how often you go, how complete it feels, how heavy you feel two hours after dinner, on a 1\u201310 scale. Digestive improvement is gradual enough that you will forget how bad it was, and then conclude the formula did nothing.</p>
-
-<p>Triphala is unglamorous. It tastes bad, works slowly, and the best-case outcome is that you stop thinking about your digestion at all. That is roughly what two thousand years of continuous use buys you \u2014 not a miracle, just a floor.</p>
-
-<p>How your gut responds to triphala depends on your dominant dosha. <a href="/quiz">Take the free dosha quiz</a> to find your type and learn how to use triphala for your specific digestion.</p>
-
-<p>To go further, read the Ayurvedic explanation of <a href="/blog/why-am-i-always-bloated">why you feel bloated</a>, and the practical steps to <a href="/blog/how-to-improve-digestion-naturally">improve digestion naturally</a>.</p>
+<p>Not sure which applies to you? <a href="/quiz">Take the free dosha quiz</a> to find your type and see how it shapes your digestion. If bloating is your main complaint, read <a href="/blog/why-am-i-always-bloated">why you feel bloated</a>.</p>
 
 <h2 id="faq">FAQ</h2>
-<h3>What are the main benefits of triphala?</h3>
-<p>Triphala is a gentle, non-habit-forming bowel regulator with useful antioxidant and prebiotic activity and a slow, cumulative benefit to the gut lining. It supports regularity and digestion rather than acting as a detox or fat burner.</p>
-<h3>How long does triphala take to work?</h3>
-<p>Its effect on regularity can appear within a few days, but the deeper benefits to the gut lining and microbiome are cumulative and usually take four to twelve weeks of nightly use.</p>
-<h3>Is it safe to take triphala every day?</h3>
-<p>For most healthy adults it is traditionally taken nightly and is non-habit-forming, unlike stimulant laxatives. Avoid it in pregnancy, reduce the dose if you get loose stools, and check with a clinician if you have a gut condition or take medication.</p>
-<h3>Does triphala help with weight loss?</h3>
-<p>Not directly, because it is not a fat burner. By improving digestion and regularity it can help you feel less heavy and bloated, but it will not outrun a poor diet.</p>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the main benefits of triphala?","acceptedAnswer":{"@type":"Answer","text":"Triphala is a gentle, non-habit-forming bowel regulator with useful antioxidant and prebiotic activity and a slow, cumulative benefit to the gut lining. It supports regularity and digestion rather than acting as a detox or fat burner."}},{"@type":"Question","name":"How long does triphala take to work?","acceptedAnswer":{"@type":"Answer","text":"Its effect on regularity can appear within a few days, but the deeper benefits to the gut lining and microbiome are cumulative and usually take four to twelve weeks of nightly use."}},{"@type":"Question","name":"Is it safe to take triphala every day?","acceptedAnswer":{"@type":"Answer","text":"For most healthy adults it is traditionally taken nightly and is non-habit-forming, unlike stimulant laxatives. Avoid it in pregnancy, reduce the dose if you get loose stools, and check with a clinician if you have a gut condition or take medication."}},{"@type":"Question","name":"Does triphala help with weight loss?","acceptedAnswer":{"@type":"Answer","text":"Not directly, because it is not a fat burner. By improving digestion and regularity it can help you feel less heavy and bloated, but it will not outrun a poor diet."}}]}</script>`,
+<h3>What is triphala good for?</h3>
+<p>Triphala is mainly used for regularity and digestion. It is a gentle, non-habit-forming bowel regulator that can ease constipation, reduce heaviness after meals, and support the gut over time. It is not a detox or a weight loss product.</p>
+<h3>Should I take triphala in the morning or at night?</h3>
+<p>Night is the traditional default, especially for constipation, because it works overnight and supports a bowel movement on waking. Morning on an empty stomach is the alternative if it feels too active at night. Keep the same time for at least three weeks.</p>
+<h3>What does 1:1:1 triphala mean?</h3>
+<p>It means the three fruits, amalaki, bibhitaki and haritaki, are blended in equal parts by weight. That is the classical ratio and what most products contain.</p>
+<h3>Is triphala churna better than capsules?</h3>
+<p>Churna is the traditional form and includes the bitter taste, which Ayurveda treats as part of how it works. Capsules skip the taste but are easier to take consistently. The best form is the one you will actually take, from a brand that tests for heavy metals.</p>
+<h3>How much triphala should I take?</h3>
+<p>Amounts vary by product, so follow the label and check with a clinician. Loose stools or cramping usually mean the amount is too high.</p>
+<h3>Who should not take triphala?</h3>
+<p>Avoid it, or check with a doctor first, if you are pregnant or breastfeeding, have chronic diarrhoea or inflammatory bowel disease, or take regular medication.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is triphala good for?","acceptedAnswer":{"@type":"Answer","text":"Triphala is mainly used for regularity and digestion. It is a gentle, non-habit-forming bowel regulator that can ease constipation, reduce heaviness after meals, and support the gut over time. It is not a detox or a weight loss product."}},{"@type":"Question","name":"Should I take triphala in the morning or at night?","acceptedAnswer":{"@type":"Answer","text":"Night is the traditional default, especially for constipation, because it works overnight and supports a bowel movement on waking. Morning on an empty stomach is the alternative if it feels too active at night. Keep the same time for at least three weeks."}},{"@type":"Question","name":"What does 1:1:1 triphala mean?","acceptedAnswer":{"@type":"Answer","text":"It means the three fruits, amalaki, bibhitaki and haritaki, are blended in equal parts by weight. That is the classical ratio and what most products contain."}},{"@type":"Question","name":"Is triphala churna better than capsules?","acceptedAnswer":{"@type":"Answer","text":"Churna is the traditional form and includes the bitter taste, which Ayurveda treats as part of how it works. Capsules skip the taste but are easier to take consistently. The best form is the one you will actually take, from a brand that tests for heavy metals."}},{"@type":"Question","name":"How much triphala should I take?","acceptedAnswer":{"@type":"Answer","text":"Amounts vary by product, so follow the label and check with a clinician. Loose stools or cramping usually mean the amount is too high."}},{"@type":"Question","name":"Who should not take triphala?","acceptedAnswer":{"@type":"Answer","text":"Avoid it, or check with a doctor first, if you are pregnant or breastfeeding, have chronic diarrhoea or inflammatory bowel disease, or take regular medication."}}]}</script>`,
   },
   {
     slug: "vata-pitta-dosha",
@@ -1177,6 +1095,8 @@ export const posts: Post[] = [
 <p>For what to eat at each meal \u2014 plus a sample daily menu \u2014 see the <a href="/blog/vata-diet-plan">Vata diet plan</a>.</p>
 
 <p>Not sure whether Vata is really your dominant dosha, or whether Pitta or Kapha is also in play? <a href="/quiz">Take the free dosha quiz</a> to find your type and get a grounding plan matched to your constitution.</p>
+
+<p>Diet is usually the quickest lever: start with the <a href="/blog/vata-foods-to-avoid">Vata foods to avoid</a> and the <a href="/blog/best-tea-for-vata">best tea for Vata dosha</a>.</p>
 
 <h2 id="faq">FAQ</h2>
 <h3>What are the most common signs of Vata imbalance?</h3>
@@ -2298,7 +2218,7 @@ export const posts: Post[] = [
     title: "Best Tea for Stress: What Ayurveda Recommends Beyond Chamomile",
     date: "May 30, 2026",
     excerpt: "The best teas for stress depend on the type \u2014 Vata needs ashwagandha and brahmi, Pitta needs rose and brahmi, Kapha needs tulsi and ginger. The complete Ayurvedic stress tea guide.",
-    seoTitle: "Best Tea for Stress",
+    seoTitle: "Best Tea for Stress: Ayurvedic Teas by Dosha | DoshaFlow",
     seoDescription: "The best teas for stress depend on the type \u2014 Vata needs ashwagandha and brahmi, Pitta needs rose and brahmi, Kapha needs tulsi and ginger. The complete",
     content: `<h2>The Problem With Standard Stress Teas</h2>
 <p>Choosing the best tea for stress is not as simple as reaching for chamomile. Most Western stress teas are chamomile-based. Chamomile works for some people, but if you're still wired after a cup, you're probably not using the right herb for your constitution. Ayurveda recognizes that stress manifests differently depending on your dosha, and the herbs that address one type of stress can actually worsen another.</p>
@@ -2352,7 +2272,7 @@ export const posts: Post[] = [
     title: "Best Tea for Vata Dosha: Warming Teas That Calm Anxiety & Digestion",
     date: "May 29, 2026",
     excerpt: "Cold hands, a racing mind and a gut that can\u2019t decide between bloating and constipation \u2014 that\u2019s Vata. Here are the teas that actually suit it, when to drink each one, and what the evidence says.",
-    seoTitle: "Best Tea for Vata: Warming Teas by Time of Day | DoshaFlow",
+    seoTitle: "Best Tea for Vata Dosha: Warming Teas by Time of Day | DoshaFlow",
     seoDescription: "The best teas for Vata dosha \u2014 ginger, tulsi, cardamom, chamomile and more \u2014 what each does, when to drink it, and what the evidence actually says.",
     content: `
 <p>If your mind races the moment your head hits the pillow, your digestion swings between bloating and constipation, and your hands and feet are always cold, that\u2019s classic Vata. The best tea for Vata is warm, gently spiced, a little sweet, and low in caffeine \u2014 the opposite of Vata\u2019s cold, dry, restless nature.</p>
@@ -2432,6 +2352,17 @@ export const posts: Post[] = [
 
 <p>Pair your tea with the rest of the picture: the full <a href="/blog/ayurvedic-tea-guide">Ayurvedic tea guide</a>, the <a href="/blog/vata-diet-plan">Vata diet plan</a>, the <a href="/blog/vata-foods-to-avoid">Vata foods to avoid</a>, and the <a href="/blog/best-ayurvedic-tea-anxiety">best Ayurvedic teas for anxiety</a>.</p>
 <p>Ashwagandha isn\u2019t suitable in pregnancy, and you should check with a doctor before taking it if you have a thyroid or autoimmune condition, liver problems, or take sedatives or other regular medication. The same goes for adding any herb regularly if you\u2019re pregnant, breastfeeding or on prescription medicines.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What is the best tea for Vata dosha?</h3>
+<p>Warm, sweet and gently spiced teas suit Vata best: ginger and cardamom in the morning, tulsi or fennel in the afternoon, cumin, coriander and fennel after meals, and chamomile or warm spiced milk in the evening. The common thread is warmth and grounding.</p>
+<h3>Is green tea good for Vata?</h3>
+<p>Go easy on it. Green tea contains caffeine and has a drying, astringent quality, both of which can unsettle Vata. If you enjoy it, drink it earlier in the day, with food, and keep it to a cup.</p>
+<h3>Is chamomile tea good for Vata?</h3>
+<p>Yes, chamomile is a gentle evening option for Vata. It is warm, mild and calming, and suits winding down before bed, though its effects are modest rather than dramatic.</p>
+<h3>Should Vata drink iced tea?</h3>
+<p>It is better to drink tea warm. Cold drinks are one of the most common Vata aggravators, so iced tea works against the warming, grounding effect you are drinking tea for in the first place.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best tea for Vata dosha?","acceptedAnswer":{"@type":"Answer","text":"Warm, sweet and gently spiced teas suit Vata best: ginger and cardamom in the morning, tulsi or fennel in the afternoon, cumin, coriander and fennel after meals, and chamomile or warm spiced milk in the evening. The common thread is warmth and grounding."}},{"@type":"Question","name":"Is green tea good for Vata?","acceptedAnswer":{"@type":"Answer","text":"Go easy on it. Green tea contains caffeine and has a drying, astringent quality, both of which can unsettle Vata. If you enjoy it, drink it earlier in the day, with food, and keep it to a cup."}},{"@type":"Question","name":"Is chamomile tea good for Vata?","acceptedAnswer":{"@type":"Answer","text":"Yes, chamomile is a gentle evening option for Vata. It is warm, mild and calming, and suits winding down before bed, though its effects are modest rather than dramatic."}},{"@type":"Question","name":"Should Vata drink iced tea?","acceptedAnswer":{"@type":"Answer","text":"It is better to drink tea warm. Cold drinks are one of the most common Vata aggravators, so iced tea works against the warming, grounding effect you are drinking tea for in the first place."}}]}</script>
 `,
   },
   {
@@ -2628,6 +2559,17 @@ export const posts: Post[] = [
 <p>Keep a one-line daily note on morning grogginess, afternoon energy, congestion and cravings. After three weeks, reintroduce one food at a time.</p>
 <p>For what to eat at each meal \u2014 plus a full 7-day plan \u2014 see the <a href="/blog/kapha-diet-plan">Kapha diet plan</a>.</p>
 <p>If fatigue is persistent or severe, or you have unexplained weight gain, low mood, or feel cold all the time, see your doctor \u2014 thyroid and iron problems can look a lot like a Kapha imbalance and are worth ruling out.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What foods should Kapha avoid?</h3>
+<p>Kapha is aggravated by heavy, cold, sweet and oily foods: cheese, ice cream and cold milk, wheat and refined flour, added sugar and sweet drinks, fried food, frozen food, dense fruits, and too much salt and nuts. Overeating and snacking matter as much as the foods themselves.</p>
+<h3>Is dairy bad for Kapha?</h3>
+<p>Heavy and cold dairy is one of the biggest Kapha aggravators. If you keep some dairy, small amounts of warm milk with ginger or diluted buttermilk are usually tolerated better than cheese, yogurt or ice cream.</p>
+<h3>What grains are best for Kapha?</h3>
+<p>Lighter, drier grains suit Kapha better than wheat: barley, millet, buckwheat and quinoa. Small portions of basmati rice are fine for most people.</p>
+<h3>What should Kapha eat instead?</h3>
+<p>Light, warm, dry and well-spiced food: steamed or roasted vegetables, bitter greens, legumes, lighter grains, and plenty of ginger and black pepper. Eat when genuinely hungry and keep dinner small and early.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What foods should Kapha avoid?","acceptedAnswer":{"@type":"Answer","text":"Kapha is aggravated by heavy, cold, sweet and oily foods: cheese, ice cream and cold milk, wheat and refined flour, added sugar and sweet drinks, fried food, frozen food, dense fruits, and too much salt and nuts. Overeating and snacking matter as much as the foods themselves."}},{"@type":"Question","name":"Is dairy bad for Kapha?","acceptedAnswer":{"@type":"Answer","text":"Heavy and cold dairy is one of the biggest Kapha aggravators. If you keep some dairy, small amounts of warm milk with ginger or diluted buttermilk are usually tolerated better than cheese, yogurt or ice cream."}},{"@type":"Question","name":"What grains are best for Kapha?","acceptedAnswer":{"@type":"Answer","text":"Lighter, drier grains suit Kapha better than wheat: barley, millet, buckwheat and quinoa. Small portions of basmati rice are fine for most people."}},{"@type":"Question","name":"What should Kapha eat instead?","acceptedAnswer":{"@type":"Answer","text":"Light, warm, dry and well-spiced food: steamed or roasted vegetables, bitter greens, legumes, lighter grains, and plenty of ginger and black pepper. Eat when genuinely hungry and keep dinner small and early."}}]}</script>
 `,
   },
   {
@@ -2702,6 +2644,17 @@ export const posts: Post[] = [
 <p>Keep a one-line daily note on bloating, bowel regularity, sleep and afternoon anxiety. After three weeks, reintroduce one food at a time and see what changes. That tells you more than any list can.</p>
 <p>For what to eat at each meal \u2014 plus a sample daily menu \u2014 see the <a href="/blog/vata-diet-plan">Vata diet plan</a>.</p>
 <p>If you have ongoing constipation, unexplained weight loss, blood in your stool, or anxiety that is interfering with daily life, talk to your doctor \u2014 diet changes support care, they don\u2019t replace it.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What foods should Vata avoid?</h3>
+<p>Vata does worst with cold, raw, dry and light foods: iced drinks, big raw salads, dry crunchy snacks, carbonated drinks, unsoaked dried fruit, and heavy gas-forming beans. Irregular, rushed eating aggravates Vata as much as any single food.</p>
+<h3>Can Vata eat salad?</h3>
+<p>A small salad at lunch, with an oil-based dressing and alongside something warm and cooked, is usually fine. Large raw salads as a whole meal, especially in the evening or in cold weather, tend to cause bloating and gas.</p>
+<h3>Are beans bad for Vata?</h3>
+<p>Heavy, gas-forming beans can be hard on Vata digestion. Split mung beans and red lentils are the easiest. Soaking legumes and cooking them well with spices such as cumin, ginger and asafoetida makes them much easier to digest.</p>
+<h3>What should Vata eat instead?</h3>
+<p>Warm, cooked, moist and lightly oily foods: soups, stews, cooked grains, root vegetables, ghee, soaked nuts and warming spices, eaten at regular times. The Vata diet plan has a full daily menu.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What foods should Vata avoid?","acceptedAnswer":{"@type":"Answer","text":"Vata does worst with cold, raw, dry and light foods: iced drinks, big raw salads, dry crunchy snacks, carbonated drinks, unsoaked dried fruit, and heavy gas-forming beans. Irregular, rushed eating aggravates Vata as much as any single food."}},{"@type":"Question","name":"Can Vata eat salad?","acceptedAnswer":{"@type":"Answer","text":"A small salad at lunch, with an oil-based dressing and alongside something warm and cooked, is usually fine. Large raw salads as a whole meal, especially in the evening or in cold weather, tend to cause bloating and gas."}},{"@type":"Question","name":"Are beans bad for Vata?","acceptedAnswer":{"@type":"Answer","text":"Heavy, gas-forming beans can be hard on Vata digestion. Split mung beans and red lentils are the easiest. Soaking legumes and cooking them well with spices such as cumin, ginger and asafoetida makes them much easier to digest."}},{"@type":"Question","name":"What should Vata eat instead?","acceptedAnswer":{"@type":"Answer","text":"Warm, cooked, moist and lightly oily foods: soups, stews, cooked grains, root vegetables, ghee, soaked nuts and warming spices, eaten at regular times. The Vata diet plan has a full daily menu."}}]}</script>
 `,
   },
   {
@@ -3002,7 +2955,9 @@ export const posts: Post[] = [
 <p><strong>Week 2:</strong> Add an evening cup \u2014 chamomile for Pitta, warm milk with ashwagandha for Vata (if it\u2019s safe for you), tulsi for Kapha.</p>
 <p><strong>Weeks 3\u20134:</strong> Keep both, and rate your anxiety from 1 to 10 each evening. Herbs like ashwagandha and brahmi take several weeks to show their full effect, so judge at week four, not day four.</p>
 <p>If anxiety is interfering with work, sleep or relationships, or you\u2019re having panic attacks, talk to a doctor or mental health professional. And check with your clinician before adding ashwagandha, brahmi or tulsi if you\u2019re pregnant, breastfeeding, or taking any medication.</p>
-    `,
+
+<p>If stress rather than anxiety is the main issue, read the guide to the <a href="/blog/best-tea-for-stress">best tea for stress</a>, which matches teas to Vata, Pitta and Kapha stress.</p>
+`,
   },
   {
     slug: "kapha-diet-plan",
@@ -3306,7 +3261,18 @@ export const posts: Post[] = [
   <p style="margin:0;font-size:15px;line-height:1.7;color:#4a3728;text-align:center;">Pitta accumulates in the heat of summer, so this is the season to lean hardest into cooling food \u2014 more raw salads, more coconut water, more sweet fruit, and far less spice, alcohol, and grilling. If your symptoms flare reliably from June to September, that is not a coincidence; it is Pitta meeting its own season. Ease off the fire and let the food do the cooling.</p>
 </div><p>None of this requires perfection. Cool the plate, keep lunch sacred, drop the hot sauce and the daily ACV, and let summer be the season you slow down rather than push harder. Do that consistently and the reflux, the breakouts, and the short fuse tend to settle on their own.</p>
 
-<p>For more, see the <a href="/blog/signs-of-pitta-imbalance">signs of Pitta imbalance</a> and, if you run hot and heavy at once, the <a href="/blog/pitta-kapha-dosha">Pitta-Kapha guide</a>. Not sure of your type? Take the <a href="/quiz">free dosha quiz</a>.</p><p style="font-size:13px;color:#8a7a5a;font-style:italic;">This article is educational wellness information, not medical advice. If you have a diagnosed digestive or liver condition, or persistent reflux, speak with a qualified healthcare professional before making significant dietary changes.</p>`,
+<p>For more, see the <a href="/blog/signs-of-pitta-imbalance">signs of Pitta imbalance</a> and, if you run hot and heavy at once, the <a href="/blog/pitta-kapha-dosha">Pitta-Kapha guide</a>. Not sure of your type? Take the <a href="/quiz">free dosha quiz</a>.</p><h2 id="faq">FAQ</h2>
+<h3>What should a Pitta diet plan include?</h3>
+<p>A Pitta diet plan leans on cooling, sweet, bitter and astringent foods: basmati rice, cucumber, leafy greens, courgette, coconut, sweet fruits, milder legumes and moderate ghee. Meals should be regular, with lunch as the main meal.</p>
+<h3>What foods should Pitta avoid?</h3>
+<p>Reduce chilli and hot sauce, vinegar, alcohol, fried food, and very sour or fermented foods, and cut back on coffee. These all add heat, which is the quality Pitta already has too much of.</p>
+<h3>Is coffee bad for Pitta?</h3>
+<p>Coffee is heating and acidic, so it tends to aggravate Pitta, especially on an empty stomach. If you keep it, have one cup after food rather than several through the day.</p>
+<h3>When should Pitta eat its biggest meal?</h3>
+<p>At midday. Ayurveda considers digestion strongest around noon, so a substantial lunch suits Pitta best. Skipping meals is a common Pitta mistake, because hunger quickly turns into irritability.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a Pitta diet plan include?","acceptedAnswer":{"@type":"Answer","text":"A Pitta diet plan leans on cooling, sweet, bitter and astringent foods: basmati rice, cucumber, leafy greens, courgette, coconut, sweet fruits, milder legumes and moderate ghee. Meals should be regular, with lunch as the main meal."}},{"@type":"Question","name":"What foods should Pitta avoid?","acceptedAnswer":{"@type":"Answer","text":"Reduce chilli and hot sauce, vinegar, alcohol, fried food, and very sour or fermented foods, and cut back on coffee. These all add heat, which is the quality Pitta already has too much of."}},{"@type":"Question","name":"Is coffee bad for Pitta?","acceptedAnswer":{"@type":"Answer","text":"Coffee is heating and acidic, so it tends to aggravate Pitta, especially on an empty stomach. If you keep it, have one cup after food rather than several through the day."}},{"@type":"Question","name":"When should Pitta eat its biggest meal?","acceptedAnswer":{"@type":"Answer","text":"At midday. Ayurveda considers digestion strongest around noon, so a substantial lunch suits Pitta best. Skipping meals is a common Pitta mistake, because hunger quickly turns into irritability."}}]}</script>
+
+<p style="font-size:13px;color:#8a7a5a;font-style:italic;">This article is educational wellness information, not medical advice. If you have a diagnosed digestive or liver condition, or persistent reflux, speak with a qualified healthcare professional before making significant dietary changes.</p>`,
   },
   {
     slug: "vata-diet-plan",
@@ -4182,7 +4148,9 @@ export const posts: Post[] = [
   <li><strong>Skipping morning movement.</strong> The morning is Kapha's most important window for stimulation \u2014 sleeping in works against you.</li>
   <li><strong>Grazing and late dinners.</strong> Constant snacking and heavy evening meals are particularly burdensome for Kapha digestion.</li>
   <li><strong>Ignoring the emotional side.</strong> Kapha imbalance can show as comfort eating; addressing it gently matters more than willpower.</li>
-</ul><p>For a Kapha body, the path is not less of everything \u2014 it is more warmth, more movement, more rhythm, and more stimulation, applied consistently. Confirm your constitution with the <a href="/quiz">dosha quiz</a>, read the full <a href="/kapha">Kapha guide</a>, and build the energising daily rhythm that this resilient, powerful constitution was designed to thrive on.</p><p>For what to eat at each meal \u2014 plus a full 7-day plan \u2014 see the <a href="/blog/kapha-diet-plan">Kapha diet plan</a>.</p><p style="font-size:13px;color:#8a7a5a;font-style:italic;">This article is educational wellness information, not medical advice. For persistent weight or metabolic concerns, please consult a qualified healthcare professional.</p>`,
+</ul><p>For a Kapha body, the path is not less of everything \u2014 it is more warmth, more movement, more rhythm, and more stimulation, applied consistently. Confirm your constitution with the <a href="/quiz">dosha quiz</a>, read the full <a href="/kapha">Kapha guide</a>, and build the energising daily rhythm that this resilient, powerful constitution was designed to thrive on.</p><p>For what to eat at each meal \u2014 plus a full 7-day plan \u2014 see the <a href="/blog/kapha-diet-plan">Kapha diet plan</a>.</p><p>For the specific foods that keep Kapha heavy and sluggish, and what to swap them for, see the <a href="/blog/kapha-foods-to-avoid">Kapha foods to avoid</a>.</p>
+
+<p style="font-size:13px;color:#8a7a5a;font-style:italic;">This article is educational wellness information, not medical advice. For persistent weight or metabolic concerns, please consult a qualified healthcare professional.</p>`,
   },
   {
     slug: "vata-anxiety-guide",
@@ -5254,7 +5222,10 @@ export const posts: Post[] = [
     <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:16px;font-size:13px;color:#c4a882;"><strong style="color:#b5763a;">Trikatu before meals</strong> \u2014 the three-pepper blend that stokes digestive fire. Particularly effective for Kapha weight and congestion</div>
     <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:16px;font-size:13px;color:#c4a882;"><strong style="color:#b5763a;">Dry brushing daily</strong> \u2014 stimulates the lymphatic system, which is characteristically sluggish in Kapha excess</div>
   </div>
-</div><h2>The Recovery Timeline</h2><p>Kapha imbalance responds slowly to intervention, but when the right interventions are in place, it shifts reliably. Most people experience noticeable change within 2-3 weeks of consistent practice of the Kapha-clearing protocol. Within 6-8 weeks, the transformation is usually significant. Weight begins to shift, congestion clears, motivation returns, and the heaviness that felt permanent resolves.</p><p>The key is that the interventions must be consistent and they must be stimulating. Intermittent effort will not clear established Kapha excess. But sustained vigorous action \u2014 early waking, daily exercise, digestive support through Trikatu or similar heating spices, seasonal cleansing \u2014 reliably restores Kapha balance.</p><p>Kapha imbalance is the most reversible of the imbalances if addressed correctly. The system responds to the right provocation with remarkable consistency. But nothing will change without action. The medicine for Kapha is always effort. Always heat. Always movement. Never more rest.</p><p>For what to eat at each meal \u2014 plus a full 7-day plan \u2014 see the <a href="/blog/kapha-diet-plan">Kapha diet plan</a>.</p>`
+</div><h2>The Recovery Timeline</h2><p>Kapha imbalance responds slowly to intervention, but when the right interventions are in place, it shifts reliably. Most people experience noticeable change within 2-3 weeks of consistent practice of the Kapha-clearing protocol. Within 6-8 weeks, the transformation is usually significant. Weight begins to shift, congestion clears, motivation returns, and the heaviness that felt permanent resolves.</p><p>The key is that the interventions must be consistent and they must be stimulating. Intermittent effort will not clear established Kapha excess. But sustained vigorous action \u2014 early waking, daily exercise, digestive support through Trikatu or similar heating spices, seasonal cleansing \u2014 reliably restores Kapha balance.</p><p>Kapha imbalance is the most reversible of the imbalances if addressed correctly. The system responds to the right provocation with remarkable consistency. But nothing will change without action. The medicine for Kapha is always effort. Always heat. Always movement. Never more rest.</p><p>For what to eat at each meal \u2014 plus a full 7-day plan \u2014 see the <a href="/blog/kapha-diet-plan">Kapha diet plan</a>.</p>
+
+<p>If your symptoms point to Kapha, start with the <a href="/blog/kapha-foods-to-avoid">Kapha foods to avoid</a>, which is where most of the heaviness begins.</p>
+`
   },
   {
     slug: "panchakarma-guide",
@@ -5567,7 +5538,10 @@ export const posts: Post[] = [
     <a href="/blog/best-ayurvedic-tea-anxiety" style="font-size:14px;color:#4a3728;text-decoration:none;border-bottom:1px solid #b5763a;padding-bottom:6px;">Tea can be medicine for a dysregulated nervous system \u2192 Which herbs calm which stress patterns</a>
     <a href="/quiz" style="font-size:14px;color:#4a3728;text-decoration:none;border-bottom:1px solid #b5763a;padding-bottom:6px;">Understanding your dosha reveals why you stress the way you do \u2192 Take the quiz to identify your constitutional stress response</a>
   </div>
-</div>`
+</div>
+
+<p>For the teas that match each type of stress, see the guide to the <a href="/blog/best-tea-for-stress">best tea for stress</a>.</p>
+`
   },
   {
     slug: "ayurveda-intermittent-fasting",

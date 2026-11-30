@@ -179,6 +179,11 @@ export default function KaphaPage() {
             </h2>
             <div className="space-y-3">
               <p className="text-muted-foreground">
+                <Link href="/blog/kapha-foods-to-avoid" className="text-[#C97F3D] hover:underline font-medium">
+                  Kapha Foods to Avoid
+                </Link>
+              </p>
+              <p className="text-muted-foreground">
                 <Link href="/blog/kapha-weight-loss-guide" className="text-[#C97F3D] hover:underline font-medium">
                   Why Weight Loss Isn't Working: The Kapha Factor
                 </Link>
