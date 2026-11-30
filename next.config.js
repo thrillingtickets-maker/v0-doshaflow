@@ -105,7 +105,7 @@ const nextConfig = {
       },
       {
         source: '/blog/traveling-the-ayurvedic-way',
-        destination: '/blog/traveling-ayurvedic-way',
+        destination: '/blog/ayurveda-for-travel',
         permanent: true,
       },
       {
@@ -195,7 +195,7 @@ const nextConfig = {
       },
       {
         source: '/blog/vata-winter-grounding',
-        destination: '/blog/vata-pacifying-foods',
+        destination: '/blog/vata-diet-plan',
         permanent: true,
       },
       {
@@ -561,6 +561,31 @@ const nextConfig = {
       {
         source: '/blog/vata-nervous-system-running-on-empty',
         destination: '/blog/signs-of-vata-imbalance',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurvedic-gut-healing',
+        destination: '/blog/ayurvedic-gut-health',
+        permanent: true,
+      },
+      {
+        source: '/blog/traveling-ayurvedic-way',
+        destination: '/blog/ayurveda-for-travel',
+        permanent: true,
+      },
+      {
+        source: '/blog/vata-pacifying-foods',
+        destination: '/blog/vata-diet-plan',
+        permanent: true,
+      },
+      {
+        source: '/blog/pitta-pacifying-foods',
+        destination: '/blog/pitta-diet-plan',
+        permanent: true,
+      },
+      {
+        source: '/blog/kapha-pacifying-foods',
+        destination: '/blog/kapha-diet-plan',
         permanent: true,
       },
     ]
