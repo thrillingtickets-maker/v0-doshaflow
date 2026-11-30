@@ -112,8 +112,8 @@ const content = `<p>Most people notice it in the shower, or in the extra strands
 <p><strong>Consider studied adaptogens — carefully.</strong> Herbs such as ashwagandha and bhringraj appear frequently in traditional hair formulas, and ashwagandha has modern research on stress and cortisol. These are not magic, interactions exist, and they are not appropriate for everyone — so treat them as something to discuss with a qualified practitioner, not to self-prescribe.</p>
 
 <div style="background:#f5f0e8;border-radius:12px;padding:36px;margin:40px 0;border-left:4px solid #c49a6c;">
-  <div style="font-size:11px;letter-spacing:0.15em;color:#b5763a;text-transform:uppercase;margin-bottom:12px;">When to see a professional</div>
-  <p style="margin:0;font-size:15px;color:#4a3728;line-height:1.75;">Hair loss that is sudden, patchy, comes out in clumps, or arrives with fatigue, weight change, or scalp irritation deserves medical evaluation. Thyroid issues, iron deficiency, and autoimmune conditions all cause shedding and are very treatable once identified. Ayurveda complements that care — it does not replace it.</p>
+  <div style="font-size:11px;letter-spacing:0.15em;color:#b5763a;text-transform:uppercase;margin-bottom:12px;">When to see a doctor</div>
+  <p style="margin:0;font-size:15px;color:#4a3728;line-height:1.75;">See a doctor if your hair loss is sudden, patchy, comes out in clumps, or is paired with fatigue, weight change, or scalp irritation. Thyroid issues, iron deficiency, and autoimmune conditions all cause shedding and are treatable once identified. Ayurveda complements that care — it does not replace it.</p>
 </div>
 
 <h2>The Reassuring Part</h2>
