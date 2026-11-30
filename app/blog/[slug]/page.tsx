@@ -19,7 +19,12 @@ import Link from "next/link"
 
 // Slugs rendered by their own app/blog/<slug>/page.tsx. If these were prerendered
 // here too, Vercel would serve this route's static HTML over the dedicated page.
-const DEDICATED_ROUTE_SLUGS = new Set(["why-you-wake-up-at-3am"])
+const DEDICATED_ROUTE_SLUGS = new Set([
+  "why-you-wake-up-at-3am",
+  "stress-hair-loss-ayurveda",
+  "shatavari-benefits",
+  "dopamine-detox-vs-ayurveda",
+])
 
 export async function generateStaticParams() {
   const posts = getAllPosts()

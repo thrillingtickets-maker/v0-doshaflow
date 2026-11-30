@@ -12,7 +12,7 @@ import { postLastModified } from "@/lib/post-lastmod"
 export const dynamic = "force-dynamic"
 
 const TITLE = "Shatavari: The Cooling Adaptogen for When Ashwagandha Isn't Working"
-const CATEGORY = "Tea & Herbs"
+const CATEGORY = "Herbs"
 const DATE = "June 24, 2026"
 const AUTHOR = "Alex"
 const DESCRIPTION =
