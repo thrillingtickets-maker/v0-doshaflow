@@ -17,11 +17,17 @@ import { ArrowLeft } from "lucide-react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 
+// Slugs rendered by their own app/blog/<slug>/page.tsx. If these were prerendered
+// here too, Vercel would serve this route's static HTML over the dedicated page.
+const DEDICATED_ROUTE_SLUGS = new Set(["why-you-wake-up-at-3am"])
+
 export async function generateStaticParams() {
   const posts = getAllPosts()
-  return posts.map((post) => ({
-    slug: post.slug,
-  }))
+  return posts
+    .filter((post) => !DEDICATED_ROUTE_SLUGS.has(post.slug))
+    .map((post) => ({
+      slug: post.slug,
+    }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

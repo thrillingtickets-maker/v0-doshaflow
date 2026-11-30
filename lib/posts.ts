@@ -1197,59 +1197,8 @@ export const posts: Post[] = [
     excerpt: "Waking up at 3am and can't get back to sleep? There's a specific Ayurvedic explanation \u2014 and it overlaps in interesting ways with what modern research says about cortisol and the nervous system.",
     seoTitle: "Why You Wake Up at 3am: The Ayurvedic Explanation | DoshaFlow",
     seoDescription: "Waking at 3am and can't get back to sleep? Ayurveda has a specific explanation, and it maps onto what science knows about cortisol and the nervous system.",
-    content: `<p>The internet has a standard answer for waking up at 3am: sleep hygiene. Blue light. Room temperature. Consistent bedtime. You have probably tried all of it. You may even be doing all of it. And you are still waking up at 3am, often with your heart slightly elevated and a mind that wants to review everything that happened in the past week.</p>
-
-<p>The mainstream answer is incomplete. There is a more specific explanation \u2014 one that Ayurveda has had for centuries and that maps remarkably well onto what modern physiology now understands about cortisol, circadian rhythm, and the autonomic nervous system.</p>
-
-<h2 id="the-ayurvedic-clock">The Ayurvedic Clock</h2>
-
-<p>Ayurveda divides the 24-hour day into six four-hour windows, each governed by one of the three doshas. These windows repeat twice: once during waking hours, once during sleep.</p>
-
-<p>The window from 2am to 6am is Vata time. Vata governs the nervous system, movement, and the qualities of air and space \u2014 lightness, dryness, mobility, sensitivity. During Vata hours, the body and mind naturally become lighter, more mobile, and more sensitive. When you are sleeping well and your nervous system is regulated, you move through this window unconsciously. When your nervous system is dysregulated \u2014 when Vata is elevated \u2014 the body wakes up into the very phase of the night it is most susceptible to.</p>
-
-<p>The window from 10pm to 2am is Pitta time. Pitta governs transformation and heat. The body uses this window for its deep repair work: cellular regeneration, liver processing, metabolic consolidation. If you are still awake during this window \u2014 working late, scrolling, running hot \u2014 your body cannot complete this repair cycle properly. By 2am, when Vata takes over, the nervous system is already depleted and waking becomes likely.</p>
-
-<h2 id="why-3am-specifically">Why 3am Specifically</h2>
-
-<p>The 3am waking is not random. It is the peak of Vata time. A few things converge at this hour.</p>
-
-<p>Cortisol begins to rise. Cortisol \u2014 the primary stress hormone \u2014 follows a circadian curve that starts climbing around 2\u20133am, peaking around 8am. In a well-regulated nervous system, this rise is gradual and you sleep through it. In an elevated Vata system, the nervous system is already sensitised, and the cortisol rise triggers full waking. This is the physiological mechanism behind what Ayurveda identified as Vata's early-morning disturbance \u2014 the ancient observation and the modern measurement are pointing at the same thing.</p>
-
-<p>Liver processing peaks between 1\u20133am. If liver heat is elevated \u2014 from alcohol, processed food, or accumulated Pitta \u2014 this activity can manifest as restlessness or a racing mind leading directly into the Vata wake window.</p>
-
-<p>Blood sugar drops. If dinner was too light or too early, blood sugar can fall low enough in the early morning to trigger the stress response and wake you up. Vata types are particularly susceptible to this because their digestive fire is irregular and their reserves deplete more quickly.</p>
-
-<h2 id="what-your-3am-mind-is-doing">What Your 3am Mind Is Doing</h2>
-
-<p>The quality of the waking tells you something about the cause.</p>
-
-<p>Racing, reviewing, catastrophising \u2014 this is classic Vata. The thoughts are often disproportionate to reality, worst-case, and circular. Vata at 3am revisits the past and projects disaster into the future. If this is your pattern, the <a href="/blog/vata-anxiety-guide">guide to Vata anxiety</a> goes deeper into why the Vata mind spirals and how to steady it.</p>
-
-<p>Hot, problem-solving, planning \u2014 this is Pitta bleeding into Vata time. The mind is sharp and wants to work. The thoughts are purposeful but still unwanted.</p>
-
-<p>Vague anxiety without content \u2014 this is Vata in the body rather than the mind. A sense of unease, slightly elevated heart rate, or physical restlessness without a specific thought driving it. The nervous system is dysregulated at a physiological level.</p>
-
-<h2 id="what-actually-helps">What Actually Helps</h2>
-
-<p>The wrong approach is trying to fall back asleep by force. Vata responds to grounding, not to effort. The more you try, the more alert the nervous system becomes.</p>
-
-<p>The first intervention is the night before. Finishing dinner 2\u20133 hours before bed, ideally by early evening, reduces the blood sugar instability that contributes to early waking. Ending screen exposure by 9pm reduces Pitta stimulation during the critical repair window. Getting into bed by 10pm \u2014 before Pitta time ends \u2014 means the body completes its repair cycle and enters Vata time with more resources.</p>
-
-<p>Warm oil on the feet before bed is the most underrated Vata intervention. Sesame oil, worked into the soles of the feet for two to three minutes, grounds the nervous system directly. The fat-soluble compounds absorb transdermally and the dense nerve endings in the feet respond to warmth and pressure. It sounds too simple. It works.</p>
-
-<p>Ashwagandha taken nightly normalises cortisol over time. The research is consistent: eight to twelve weeks of daily use reduces the cortisol dysregulation that drives the 3am spike. It does not sedate \u2014 it resets the baseline over weeks. The <a href="/blog/ashwagandha-benefits">full guide to ashwagandha</a> covers dosing and what the clinical trials actually show.</p>
-
-<p>If you wake up, the Ayurvedic guidance is not to lie in bed fighting wakefulness. Get up briefly, drink warm water or warm milk with a pinch of nutmeg, sit quietly for ten minutes without screens, and return to bed. Nutmeg contains myristicin, which has mild sedative properties in small doses \u2014 this is not folklore; it is pharmacology. A calming <a href="/blog/best-ayurvedic-tea-sleep">Ayurvedic tea before bed</a> can serve the same grounding purpose.</p>
-
-<p>Brahmi (Bacopa monnieri) taken in the evening calms the Vata mind more directly than ashwagandha. Where ashwagandha addresses the body's stress response, Brahmi quiets the mental hyperactivity that keeps Vata awake. It is one of several options in the <a href="/blog/best-herbs-for-anxiety">guide to the best herbs for anxiety</a>.</p>
-
-<h2 id="the-pattern-that-keeps-it-going">The Pattern That Keeps It Going</h2>
-
-<p>The most important thing to understand about 3am waking is that it is self-reinforcing. The anticipatory anxiety of "will I wake up again" is itself Vata-aggravating, which increases the likelihood of waking. The interrupted sleep increases Vata the following day, which increases nighttime Vata, which increases waking.</p>
-
-<p>Breaking the loop requires addressing the daytime as much as the nighttime \u2014 reducing stimulation, eating grounding food, creating predictable structure, and slowing down the pace of your days. A steady <a href="/blog/ayurvedic-morning-routine">Ayurvedic morning routine</a> is one of the most effective daytime anchors for calming Vata.</p>
-
-<p>Most people who implement these changes consistently report meaningful improvement within three to four weeks. The 3am waking becomes occasional rather than nightly, then rare, then stops.</p>`
+    // Body lives in app/blog/why-you-wake-up-at-3am/page.tsx; this entry only feeds listings, sitemap and feed.
+    content: "",
   },
   {
     slug: "best-morning-routine-for-energy",
