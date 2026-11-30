@@ -200,7 +200,7 @@ const nextConfig = {
       },
       {
         source: '/blog/ayurvedic-blood-cleansing',
-        destination: '/blog/ayurveda-liver-health',
+        destination: '/blog/ayurvedic-spring-cleanse',
         permanent: true,
       },
       {
@@ -395,7 +395,7 @@ const nextConfig = {
       },
       {
         source: '/blog/menopause-transition',
-        destination: '/blog/ayurveda-for-menopause',
+        destination: '/ayurveda-for-women',
         permanent: true,
       },
       {
