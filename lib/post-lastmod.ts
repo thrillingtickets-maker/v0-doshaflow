@@ -35,7 +35,7 @@ export const postLastModified: Record<string, string> = {
   "ayurveda-inflammation": "2026-10-08",
   "ayurveda-intermittent-fasting": "2026-11-30",
   "ayurveda-meat-fish": "2026-05-31",
-  "ayurveda-no-time": "2026-11-30",
+  "ayurveda-no-time": "2026-06-02",
   "ayurveda-pms": "2026-10-02",
   "ayurveda-sex": "2026-05-31",
   "ayurveda-vs-keto": "2026-10-02",
