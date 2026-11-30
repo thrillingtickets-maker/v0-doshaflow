@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Free Dosha Quiz: Discover Your Ayurvedic Body Type | DoshaFlow",
+  title: { absolute: "Free Dosha Quiz (No Email Required) | DoshaFlow" },
   description:
-    "Take our free dosha quiz — a quick ayurvedic body type quiz to discover whether you're Vata, Pitta, or Kapha. 25 questions, personalized results, about 3 minutes. No email required to start.",
+    "No email, no sign-up: take the free dosha quiz to discover whether you're Vata, Pitta, or Kapha. 25 questions, instant personalized results, about 3 minutes.",
   keywords: [
     "dosha quiz",
     "free dosha quiz",
