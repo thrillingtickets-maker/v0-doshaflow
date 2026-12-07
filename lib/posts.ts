@@ -33,6 +33,128 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "pitta-foods-to-avoid",
+    title: "Pitta Foods to Avoid: What Fuels the Fire (and What to Eat Instead)",
+    date: "December 7, 2026",
+    category: "Doshas",
+    excerpt: "The Pitta foods to avoid aren't random \u2014 they all share heat, sourness, salt or sharpness. Learn the pattern once and you won't need to memorise a list.",
+    seoTitle: "Pitta Foods to Avoid: What Fuels the Fire | DoshaFlow",
+    seoDescription: "The Pitta foods to avoid \u2014 and why. Heat, sour, salt and alcohol drive the burn. A practical list with swaps, a comparison table and a 3-week reset.",
+    content: `
+<p>Most lists of Pitta foods to avoid read like a random set of rules: no tomatoes, no vinegar, go easy on the coffee. They make far more sense once you see the pattern. Pitta is the dosha of heat, sharpness and intensity, and nearly every food on the avoid list either adds heat, adds sourness, or sharpens digestion that's already running hot.</p>
+
+<p>Learn that one principle and you can judge any food yourself \u2014 including the ones that never make it onto a list.</p>
+
+<h2 id="why-these-foods">Why certain foods aggravate Pitta</h2>
+
+<p>Ayurveda describes Pitta as hot, sharp, light, oily and slightly liquid. It's associated with digestion, metabolism and the body's heat \u2014 and when it's in excess, it tends to show up as heat in the wrong places: acid reflux, inflammation, skin flare-ups, irritability, waking hot at night.</p>
+
+<p>Foods are classified by taste. Three tastes increase Pitta: <strong>pungent</strong> (spicy), <strong>sour</strong>, and <strong>salty</strong>. Three calm it: <strong>sweet</strong>, <strong>bitter</strong> and <strong>astringent</strong>. That's the whole framework.</p>
+
+<div class="stat-callout"><span class="stat-number">3</span><span class="stat-label">Tastes that aggravate Pitta: pungent, sour and salty</span></div>
+
+<p>This overlaps neatly with what modern heartburn advice already says. Spicy food, alcohol, coffee, citrus, tomato and fatty fried food are the triggers most commonly named for reflux. Whatever framework you prefer, the practical list ends up looking similar.</p>
+
+<h2 id="the-list">The Pitta foods to avoid, by category</h2>
+
+<table>
+<thead><tr><th>Category</th><th>Reduce or avoid</th><th>Why</th><th>Better swap</th></tr></thead>
+<tbody>
+<tr><td>Spices</td><td>Chilli, cayenne, raw garlic, hot mustard, excess black pepper</td><td>Pungent and heating</td><td>Coriander, fennel, cardamom, mint, turmeric in moderation</td></tr>
+<tr><td>Sour foods</td><td>Vinegar, pickles, sour yoghurt, ketchup, unripe fruit</td><td>Sour taste increases heat and acidity</td><td>Lime in small amounts, fresh herbs, sweet chutneys</td></tr>
+<tr><td>Nightshades</td><td>Tomatoes (especially cooked down into sauces), hot peppers</td><td>Sour and heating, and concentrated when cooked</td><td>Squash-based sauces, pesto with basil and coriander</td></tr>
+<tr><td>Drinks</td><td>Alcohol (especially red wine and spirits), coffee, energy drinks</td><td>Heating, sharp and acidic</td><td>Coconut water, mint or fennel tea, room-temperature water</td></tr>
+<tr><td>Dairy</td><td>Aged and salty cheese, sour cream, sour yoghurt</td><td>Sour and salty</td><td>Ghee, fresh soft cheese, sweet lassi, milk if tolerated</td></tr>
+<tr><td>Fats and cooking</td><td>Deep-fried food, sesame oil, heavy browning and charring</td><td>Heat combined with oiliness</td><td>Ghee, coconut oil, sunflower oil; steaming, light saut\u00e9ing</td></tr>
+<tr><td>Meat and fish</td><td>Red meat, shellfish, salty cured meats</td><td>Heating and dense</td><td>Chicken, turkey, freshwater fish, or plant protein</td></tr>
+<tr><td>Salt</td><td>Salty snacks, processed food, soy sauce in quantity</td><td>Salty taste builds heat and retention</td><td>Herbs and lime to lift flavour</td></tr>
+</tbody>
+</table>
+
+<h2 id="biggest-offenders">The four biggest offenders</h2>
+
+<p>If you only change a few things, these give the largest return, because they're both strongly heating and eaten often.</p>
+
+<h3 id="alcohol">1. Alcohol</h3>
+<p>Alcohol is sour, heating and sharp \u2014 Pitta's three problem qualities in one glass. It's also the trigger most Pitta types underestimate, because the effect often lands at night: falling asleep fine, then waking hot and alert in the early hours. Ayurveda calls 10pm\u20132am the Pitta period of the night, when the body is meant to be doing its metabolic clean-up, and alcohol loads that window directly. See <a href="/blog/ayurveda-alcohol">Ayurveda and alcohol</a> for the full picture, and <a href="/blog/pitta-anger-sleep">Pitta, anger and sleep</a> for the night-waking pattern.</p>
+
+<h3 id="coffee">2. Coffee</h3>
+<p>Coffee is bitter (fine for Pitta) but also acidic and strongly stimulating \u2014 and the stimulation is the problem. Pitta types tend to run on intensity already; coffee pushes harder on an accelerator that's already down. You don't have to quit, but one cup, after food, before noon, is a very different load from three on an empty stomach. More in <a href="/blog/ayurveda-coffee">Ayurveda and coffee</a>.</p>
+
+<h3 id="chilli">3. Chilli and hot sauce</h3>
+<p>Chilli is the purest example of a pungent, heating food. Pitta types often love it \u2014 intensity attracts intensity \u2014 which is exactly why it's worth watching. If you notice reflux, flushing or irritability after spicy meals, that's the pattern showing itself.</p>
+
+<h3 id="tomatoes">4. Tomatoes and vinegar</h3>
+<p>These are sour, and they hide in everything: pasta sauces, ketchup, dressings, pickles, curries. Cooked-down tomato sauce is more concentrated, which is why a raw tomato in a salad is rarely the issue but a rich rag\u00f9 can be.</p>
+
+<div class="stat-callout"><span class="stat-number">10pm\u20132am</span><span class="stat-label">The Pitta period of the night in Ayurveda \u2014 when late heating food and alcohol tend to show up as waking hot</span></div>
+
+<h2 id="what-to-eat">What Pitta types should eat instead</h2>
+
+<p>The goal isn't bland food. It's food that's cooling, satisfying and calm on the stomach. Sweet, bitter and astringent tastes do that.</p>
+
+<ul>
+<li><strong>Sweet (in the Ayurvedic sense)</strong> \u2014 rice, oats, wheat, sweet potatoes, ripe fruit, dates, milk, ghee. "Sweet" here means nourishing and grounding, not sugar.</li>
+<li><strong>Bitter</strong> \u2014 leafy greens, rocket, dandelion, kale, bitter gourd. Bitter is the most cooling taste.</li>
+<li><strong>Astringent</strong> \u2014 lentils, chickpeas, beans, pomegranate, apples, cauliflower. The drying, slightly puckering taste.</li>
+<li><strong>Cooling fruit and veg</strong> \u2014 cucumber, courgette, melon, coconut, pears, sweet grapes.</li>
+<li><strong>Cooling herbs</strong> \u2014 coriander, mint, fennel, cardamom.</li>
+</ul>
+
+<p>For a full weekly structure, see the <a href="/blog/pitta-diet-plan">Pitta diet plan</a>.</p>
+
+<h2 id="how-you-eat">How you eat matters as much as what</h2>
+
+<p>Pitta types have strong digestion, which means they feel it acutely when a meal is late or skipped. That "hangry" edge is a Pitta signature: the digestive fire has nothing to work on and turns irritable.</p>
+
+<table>
+<thead><tr><th>Habit</th><th>Why it aggravates Pitta</th><th>The fix</th></tr></thead>
+<tbody>
+<tr><td>Skipping or delaying meals</td><td>Strong digestion with no food creates acidity and irritability</td><td>Eat at consistent times; don't push lunch past 1:30pm</td></tr>
+<tr><td>Eating while working or arguing</td><td>Intensity at the table sharpens digestion further</td><td>Ten calm minutes away from the screen</td></tr>
+<tr><td>Late, heavy dinners</td><td>Loads the 10pm\u20132am Pitta window</td><td>Lighter dinner, finished 2\u20133 hours before bed</td></tr>
+<tr><td>Eating in the midday heat outdoors</td><td>External heat stacks on internal heat</td><td>Eat in the shade or indoors in summer</td></tr>
+</tbody>
+</table>
+
+<h2 id="season">Season changes the list</h2>
+
+<p>Pitta accumulates in hot weather, so summer is when this list matters most. In midwinter, a Pitta type can usually handle more warming spice and the occasional tomato sauce without consequences. If you feel fine, there's no need to be strict in cold months \u2014 the list is a tool for when heat signs appear, not a permanent ban. See <a href="/blog/ayurvedic-seasonal-eating">Ayurvedic seasonal eating</a>.</p>
+
+<h2 id="protocol">A 3-week Pitta cool-down</h2>
+
+<p>If you have clear heat signs \u2014 reflux, skin flare-ups, waking hot, short temper \u2014 this sequence removes the biggest triggers first, so you can tell what's actually helping.</p>
+
+<h3 id="week-1">Week 1: Cut the big four</h3>
+<ul>
+<li>No alcohol.</li>
+<li>Coffee down to one cup, after breakfast, before noon.</li>
+<li>No chilli or hot sauce.</li>
+<li>Swap tomato sauces and vinegar dressings for herb-based alternatives.</li>
+</ul>
+
+<h3 id="week-2">Week 2: Fix the timing</h3>
+<ul>
+<li>Three meals at consistent times; lunch as the main meal.</li>
+<li>Dinner finished at least 2\u20133 hours before bed.</li>
+<li>Add one cooling drink a day \u2014 fennel or mint tea, or coconut water.</li>
+</ul>
+
+<h3 id="week-3">Week 3: Add the cooling foods</h3>
+<ul>
+<li>Bitter greens at least once a day.</li>
+<li>Replace one heating oil with ghee or coconut oil.</li>
+<li>Then reintroduce one removed food at a time and watch for 2\u20133 days. That tells you which triggers are yours.</li>
+</ul>
+
+<div class="stat-callout"><span class="stat-number">1 at a time</span><span class="stat-label">Reintroduce removed foods one by one, a few days apart, so you can see which ones actually affect you</span></div>
+
+<p>Most people notice reflux and night waking ease first, often within the first one to two weeks. Skin tends to take longer \u2014 closer to a month.</p>
+
+<p>If you have persistent reflux, an inflammatory condition, or are taking medication for either, check with your clinician before relying on dietary changes alone.</p>
+`,
+  },
+  {
     slug: "vata-kapha-dosha",
     title: "Vata Kapha Dosha: How to Balance the Cold Constitution",
     date: "December 7, 2026",

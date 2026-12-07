@@ -514,11 +514,6 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/blog/pitta-foods-to-avoid',
-        destination: '/blog/pitta-diet-plan',
-        permanent: true,
-      },
-      {
         source: '/blog/tired-but-wired-at-night',
         destination: '/blog/ayurveda-for-insomnia',
         permanent: true,
