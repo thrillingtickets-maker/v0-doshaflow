@@ -33,6 +33,147 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "ayurvedic-winter-routine",
+    title: "Ayurvedic Winter Routine: How to Stay Warm, Steady and Well Until Spring",
+    date: "December 7, 2026",
+    category: "Daily Practices",
+    excerpt: "Ayurveda splits winter into two seasons \u2014 an early one that dries you out and a late one that weighs you down. An Ayurvedic winter routine that treats them differently works far better than one plan for four months.",
+    seoTitle: "Ayurvedic Winter Routine: Stay Warm & Steady | DoshaFlow",
+    seoDescription: "An Ayurvedic winter routine for cold, dark months: why early winter dries you out, late winter weighs you down, and what to change in each phase.",
+    content: `
+<p>An Ayurvedic winter routine starts from an idea most winter wellness advice misses: winter isn't one season. Ayurveda divides it in two. Early winter (Hemanta) is cold, dry and windy, and tends to aggravate Vata. Late winter (Shishira) stays cold but turns damp and heavy, and that's when Kapha builds up \u2014 the build-up that becomes the colds, congestion and sluggishness of early spring.</p>
+
+<p>That split explains a familiar pattern: feeling dry, restless and poorly slept in December, then heavy, flat and unmotivated by February. Same winter, two different problems, two different fixes.</p>
+
+<svg viewBox="0 0 800 260" style="width:100%;height:auto;margin:32px 0;" role="img" aria-label="Timeline of the Ayurvedic winter seasons in the Northern Hemisphere. Early winter, Hemanta, runs from roughly mid-November to mid-January and is cold and dry, aggravating Vata. Late winter, Shishira, runs from roughly mid-January to mid-March and is cold and damp, accumulating Kapha. Spring, Vasanta, follows, when accumulated Kapha tends to surface as congestion.">
+  <rect x="0" y="0" width="800" height="260" fill="#FBF9F5" rx="8"/>
+  <text x="40" y="42" font-family="Lora, serif" font-size="20" fill="#2c1a0e">The two winters (Northern Hemisphere, approximate)</text>
+  <line x1="40" y1="70" x2="760" y2="70" stroke="#e8d9c5" stroke-width="1"/>
+  <text x="40" y="96" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#8a7660">Nov</text>
+  <text x="184" y="96" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#8a7660">Dec</text>
+  <text x="328" y="96" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#8a7660">Jan</text>
+  <text x="472" y="96" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#8a7660">Feb</text>
+  <text x="616" y="96" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#8a7660">Mar</text>
+  <rect x="112" y="112" width="288" height="44" fill="#c49a6c" rx="6"/>
+  <text x="126" y="139" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#ffffff" font-weight="600">Hemanta \u00b7 early winter</text>
+  <rect x="400" y="112" width="288" height="44" fill="#8a7660" rx="6"/>
+  <text x="414" y="139" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#ffffff" font-weight="600">Shishira \u00b7 late winter</text>
+  <rect x="688" y="112" width="72" height="44" fill="#e8d9c5" rx="6"/>
+  <text x="696" y="139" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#2c1a0e">Spring</text>
+  <text x="126" y="186" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#2c1a0e">Cold, dry, windy</text>
+  <text x="126" y="206" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#8a7660">Vata aggravated \u00b7 digestion strong</text>
+  <text x="414" y="186" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#2c1a0e">Cold, damp, heavy</text>
+  <text x="414" y="206" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#8a7660">Kapha accumulates</text>
+  <text x="40" y="242" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8a7660">In the Southern Hemisphere, shift by six months (roughly mid-May to mid-September).</text>
+</svg>
+
+<h2 id="why-winter-is-different">Why winter needs its own routine</h2>
+
+<p>Ayurveda's core rule is that like increases like, and opposites balance. Winter is cold, and cold is a quality shared by both Vata and Kapha \u2014 so winter tends to push both of them up, just at different stages.</p>
+
+<p>There's one upside. Ayurveda holds that digestive fire (agni) is strongest in early winter, as the body conserves heat internally. That's why traditional winter food is rich and warming, and why you may notice you're genuinely hungrier in December. The routine works with that, not against it.</p>
+
+<div class="stat-callout"><span class="stat-number">2</span><span class="stat-label">Ayurvedic winter seasons \u2014 Hemanta (early) and Shishira (late) \u2014 each needing a different emphasis</span></div>
+
+<h2 id="early-vs-late">Early winter vs late winter at a glance</h2>
+
+<table>
+<thead><tr><th></th><th>Early winter (Hemanta)</th><th>Late winter (Shishira)</th></tr></thead>
+<tbody>
+<tr><td>Weather quality</td><td>Cold, dry, windy</td><td>Cold, damp, heavy</td></tr>
+<tr><td>Dosha to watch</td><td>Vata</td><td>Kapha</td></tr>
+<tr><td>Common signs</td><td>Dry skin and lips, restlessness, light sleep, stiff joints, constipation</td><td>Congestion, lethargy, oversleeping, low mood, weight creeping up</td></tr>
+<tr><td>Food emphasis</td><td>Nourishing, warm, moist \u2014 stews, root veg, ghee, warm milk</td><td>Warm but lighter \u2014 soups, legumes, more spice, less dairy and sugar</td></tr>
+<tr><td>Movement</td><td>Steady and moderate</td><td>More vigorous \u2014 enough to sweat a little</td></tr>
+<tr><td>Self-care</td><td>Daily warm oil massage</td><td>Dry brushing, steam, warming drinks</td></tr>
+</tbody>
+</table>
+
+<h2 id="morning">The winter morning</h2>
+
+<p>Winter mornings are dark, and the temptation is to sleep in. Ayurveda advises against sleeping well past dawn, because the early-morning hours (roughly 6\u201310am) are Kapha time \u2014 linger in bed through them and the heaviness tends to follow you all day.</p>
+
+<ul>
+<li><strong>Wake at a consistent time</strong>, even if it's later than your summer alarm. Consistency matters more than earliness in the darkest weeks.</li>
+<li><strong>Get light early.</strong> Morning light is one of the strongest signals for the body clock, and in winter there's far less of it. Open the curtains straight away, and get outside within the first hour if you can. Some people use a light box in the darkest months; if low winter mood is a real pattern for you, that's worth discussing with a clinician.</li>
+<li><strong>Warm water or ginger tea first</strong>, before coffee. It warms digestion gently before you ask anything of it.</li>
+<li><strong>Warm oil massage (abhyanga).</strong> Five to ten minutes with warm sesame oil before a shower. In early winter this is probably the single most useful Vata practice there is, because it directly counters dryness and cold. See <a href="/blog/abhyanga-benefits">abhyanga benefits</a>.</li>
+<li><strong>Move before 10am</strong> to clear the Kapha heaviness of the morning.</li>
+</ul>
+
+<p>The full sequence is in the <a href="/blog/ayurvedic-morning-routine">Ayurvedic morning routine</a>.</p>
+
+<h2 id="food">Winter food: eat warm, and eat enough</h2>
+
+<p>This is the season where Ayurveda is most relaxed about rich food \u2014 in early winter, at least. Strong digestion can handle soups with ghee, root vegetables, whole grains, nuts, and warm spiced milk. Cold food and drinks are the thing to cut, at every stage of winter: they put out the digestive fire the season relies on. (More on why in <a href="/blog/ayurveda-ice-water">Ayurveda and ice water</a>.)</p>
+
+<p>As winter turns damp and heavy, shift the balance: keep everything warm, but go lighter. More soups and legumes, more ginger and black pepper, less cheese, sugar and bread. That's the move that heads off the spring congestion many people assume is inevitable.</p>
+
+<p>For a detailed season-by-season food list, see <a href="/blog/ayurvedic-seasonal-eating">Ayurvedic seasonal eating</a>.</p>
+
+<div class="stat-callout"><span class="stat-number">0</span><span class="stat-label">Iced drinks, smoothies or fridge-cold meals \u2014 the one winter rule that applies to every dosha</span></div>
+
+<h2 id="by-dosha">Adjusting the routine for your dosha</h2>
+
+<table>
+<thead><tr><th>Dosha</th><th>Winter tendency</th><th>Main focus</th></tr></thead>
+<tbody>
+<tr><td>Vata</td><td>Struggles most in early winter \u2014 dryness, anxiety, poor sleep</td><td>Routine, warmth, oil, nourishing food, early nights</td></tr>
+<tr><td>Pitta</td><td>Often feels best in winter; the cold offsets their heat</td><td>Enjoy it \u2014 but don't overdo rich food, and keep exercising</td></tr>
+<tr><td>Kapha</td><td>Struggles most in late winter \u2014 lethargy, congestion, weight gain</td><td>Daily vigorous movement, lighter meals, no daytime naps</td></tr>
+</tbody>
+</table>
+
+<p>Not sure which applies to you? <a href="/quiz">Take the dosha quiz</a>. Dual types should follow both rows, leaning toward whichever half is causing symptoms.</p>
+
+<h2 id="evening">The winter evening</h2>
+
+<p>Long dark evenings make it easy to drift later \u2014 more screens, later dinners, a later bedtime than your body wants. A few anchors help:</p>
+
+<ul>
+<li><strong>Light, early dinner.</strong> Warm and simple, ideally 2\u20133 hours before bed.</li>
+<li><strong>Dim the lights after dinner.</strong> Your body clock takes its cue from light in both directions.</li>
+<li><strong>Warm feet before bed.</strong> A little warm oil rubbed into the soles of the feet is a traditional Vata practice for sleep, and warm feet genuinely make it easier to fall asleep.</li>
+<li><strong>Bed by around 10:30pm.</strong> Winter is the season the body asks for more sleep, not less. Earlier nights pay you back in the morning.</li>
+</ul>
+
+<p>If winter is when your sleep falls apart, see <a href="/blog/ayurvedic-sleep-hygiene">Ayurvedic sleep hygiene</a>.</p>
+
+<h2 id="immunity">Winter immunity: build resilience, don't chase cures</h2>
+
+<p>Ayurveda's approach to winter colds isn't a remedy you take once you're ill; it's keeping digestion strong and sleep sufficient, so the body's resilience (ojas) is high going into the cold months. Practically that means warm food, consistent sleep, daily movement, and managing stress \u2014 the same basics that modern immunity advice points to. More in <a href="/blog/immune-system-ojas">immunity and ojas</a> and <a href="/blog/ayurveda-for-immunity">Ayurveda for immunity</a>.</p>
+
+<h2 id="protocol">Your winter plan, phase by phase</h2>
+
+<h3 id="phase-1">Mid-November to mid-January: early winter</h3>
+<ul>
+<li>Daily warm oil massage before showering.</li>
+<li>Warm, nourishing meals with healthy fat; largest meal at midday.</li>
+<li>No cold food or drinks.</li>
+<li>Consistent wake and sleep times, bed by 10:30pm.</li>
+<li>Moderate daily movement \u2014 walking, yoga, strength work.</li>
+</ul>
+
+<h3 id="phase-2">Mid-January to mid-March: late winter</h3>
+<ul>
+<li>Keep everything warm, but lighten meals: more soups and legumes, less dairy, sugar and bread.</li>
+<li>Step exercise up to something that makes you sweat lightly.</li>
+<li>Add more ginger, black pepper and cinnamon.</li>
+<li>Don't sleep in or nap through the afternoon.</li>
+</ul>
+
+<h3 id="phase-3">Into spring</h3>
+<ul>
+<li>As the weather warms, keep the lighter diet going. This is when accumulated Kapha tends to surface as congestion and fatigue.</li>
+<li>Consider a gentle seasonal reset \u2014 see the <a href="/blog/ayurvedic-spring-cleanse">Ayurvedic spring cleanse</a>.</li>
+</ul>
+
+<div class="stat-callout"><span class="stat-number">Mid-Jan</span><span class="stat-label">Roughly when to switch from nourishing to lighter winter eating in the Northern Hemisphere</span></div>
+
+<p>If you take medication, are pregnant, or have a diagnosed condition \u2014 including low winter mood that affects daily life \u2014 check with your clinician before making significant changes.</p>
+`,
+  },
+  {
     slug: "pitta-foods-to-avoid",
     title: "Pitta Foods to Avoid: What Fuels the Fire (and What to Eat Instead)",
     date: "December 7, 2026",
