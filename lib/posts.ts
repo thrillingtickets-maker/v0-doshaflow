@@ -33,6 +33,157 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "vata-kapha-dosha",
+    title: "Vata Kapha Dosha: How to Balance the Cold Constitution",
+    date: "December 7, 2026",
+    category: "Doshas",
+    excerpt: "Vata Kapha is the only dual dosha that's cold on both sides \u2014 which is why you can feel wired and sluggish in the same afternoon. Here's what that combination actually means, and how to eat and live so neither half takes over.",
+    seoTitle: "Vata Kapha Dosha: Traits, Imbalance & Diet | DoshaFlow",
+    seoDescription: "Vata Kapha dosha is cold on both sides \u2014 dry and heavy at once. Learn the signs, the foods that help, and a daily routine built for this dual type.",
+    content: `
+<p>If your quiz came back Vata Kapha dosha, you probably recognised yourself in both descriptions and neither. Vata Kapha is the dual constitution that confuses people most, because its two doshas look like opposites \u2014 one light and restless, the other heavy and steady \u2014 yet they share the one quality that matters most for how you feel day to day: cold.</p>
+
+<p>That shared coldness is the key to this whole article. Most advice for Vata tells you to slow down and ground; most advice for Kapha tells you to speed up and lighten. Follow either one alone and you make the other half worse. Follow the thread they have in common \u2014 warmth \u2014 and most of the contradictions resolve.</p>
+
+<h2 id="what-vata-kapha-means">What Vata Kapha actually means</h2>
+
+<p>Ayurveda describes each dosha by its qualities (gunas). Vata is cold, dry, light, rough and mobile. Kapha is cold, moist, heavy, smooth and stable. Put them together and you get one quality in common and several in direct opposition.</p>
+
+<table>
+<thead><tr><th>Quality</th><th>Vata</th><th>Kapha</th><th>What it means for you</th></tr></thead>
+<tbody>
+<tr><td>Temperature</td><td>Cold</td><td>Cold</td><td>Shared \u2014 the thing you correct first, always</td></tr>
+<tr><td>Moisture</td><td>Dry</td><td>Oily / moist</td><td>Opposed \u2014 dry skin and congestion can co-exist</td></tr>
+<tr><td>Weight</td><td>Light</td><td>Heavy</td><td>Opposed \u2014 erratic appetite but easy weight gain</td></tr>
+<tr><td>Movement</td><td>Mobile</td><td>Stable</td><td>Opposed \u2014 bursts of restlessness, then inertia</td></tr>
+<tr><td>Texture</td><td>Rough</td><td>Smooth</td><td>Opposed \u2014 usually expressed in skin and joints</td></tr>
+</tbody>
+</table>
+
+<div class="stat-callout"><span class="stat-number">1</span><span class="stat-label">Quality Vata and Kapha share \u2014 cold. Warmth is the one correction that helps both halves at once.</span></div>
+
+<p>Compare that with the other dual types. <a href="/blog/vata-pitta-dosha">Vata Pitta</a> shares lightness and mobility; <a href="/blog/pitta-kapha-dosha">Pitta Kapha</a> shares moisture. Vata Kapha is the only pairing where the common ground is temperature, which is why this type tends to feel the cold more than anyone and to have the slowest-starting digestion.</p>
+
+<h2 id="signs">Signs you're Vata Kapha</h2>
+
+<p>Constitution shows up as a pattern over years, not a single bad week. Typical Vata Kapha traits:</p>
+
+<ul>
+<li><strong>Always cold.</strong> Cold hands and feet, a strong preference for warm weather, and winters that genuinely knock you down.</li>
+<li><strong>Slow, irregular digestion.</strong> Appetite that comes and goes (Vata), plus heaviness after meals (Kapha). Mornings are often the weakest.</li>
+<li><strong>Energy in waves.</strong> Bursts of enthusiasm and ideas, followed by stretches where getting started feels impossible.</li>
+<li><strong>A steady temperament with an anxious edge.</strong> Generally calm and loyal, but prone to worry when routine breaks down.</li>
+<li><strong>Mixed skin and body signals.</strong> Dry skin or cracking joints alongside sinus congestion or water retention.</li>
+</ul>
+
+<p>The giveaway is the combination. A pure Kapha type rarely has dry skin and erratic appetite; a pure Vata rarely gains weight easily. If both sets ring true, the dual type explains you better than either alone. If you haven't confirmed it, <a href="/quiz">take the dosha quiz</a> before reorganising your diet around it.</p>
+
+<h2 id="which-half">Which half is out of balance right now?</h2>
+
+<p>Your constitution is fixed; your current imbalance isn't. On any given week, one half is usually louder. That matters, because the fix differs.</p>
+
+<table>
+<thead><tr><th></th><th>Vata is aggravated</th><th>Kapha is aggravated</th></tr></thead>
+<tbody>
+<tr><td>Mind</td><td>Racing, anxious, scattered, poor sleep</td><td>Foggy, flat, unmotivated, oversleeping</td></tr>
+<tr><td>Digestion</td><td>Gas, bloating, constipation, skipped meals</td><td>Heaviness, slow digestion, no morning appetite</td></tr>
+<tr><td>Body</td><td>Dry skin, stiff joints, weight loss</td><td>Congestion, puffiness, weight gain</td></tr>
+<tr><td>Typical trigger</td><td>Travel, irregular schedule, cold wind, stress</td><td>Inactivity, rich food, damp cold, oversleeping</td></tr>
+<tr><td>Lean toward</td><td>Warm, moist, grounding, regular</td><td>Warm, light, stimulating, active</td></tr>
+</tbody>
+</table>
+
+<p>For the detailed symptom lists, see <a href="/blog/signs-of-vata-imbalance">signs of Vata imbalance</a> and <a href="/blog/signs-of-kapha-imbalance">signs of Kapha imbalance</a>. The rule of thumb: <strong>keep everything warm, then adjust moisture and weight toward whichever half is complaining.</strong></p>
+
+<h2 id="diet">The Vata Kapha diet: warm, cooked, lightly spiced</h2>
+
+<p>Taste is Ayurveda's main dietary lever. Vata is calmed by sweet, sour and salty tastes; Kapha is calmed by pungent, bitter and astringent. The overlap that suits both is <strong>pungent (warming spices)</strong>, used in cooked, warm food. Pungent heat counters the shared cold without adding Kapha's heaviness, and cooking makes food easier to digest for Vata.</p>
+
+<h3 id="favour">Favour</h3>
+<ul>
+<li><strong>Warm, cooked meals</strong> \u2014 soups, stews, kitchari, roasted vegetables. Cooking does part of the digestive work up front, which helps slow, irregular digestion.</li>
+<li><strong>Warming spices</strong> \u2014 ginger, black pepper, cumin, cinnamon, cardamom, mustard seed. These help both halves without trading one problem for another.</li>
+<li><strong>Lighter grains</strong> \u2014 quinoa, basmati rice, millet, buckwheat. Enough substance for Vata without wheat's density.</li>
+<li><strong>Moderate healthy fat</strong> \u2014 a spoon of ghee or olive oil in cooked food. Enough to counter Vata's dryness; not so much that Kapha gets heavy.</li>
+<li><strong>Warm drinks through the day</strong> \u2014 fresh ginger tea is close to the ideal Vata Kapha drink.</li>
+</ul>
+
+<h3 id="reduce">Reduce</h3>
+<ul>
+<li><strong>Anything cold</strong> \u2014 iced drinks, smoothies, salads as a main meal, food straight from the fridge. Cold is the one quality both halves share, so it hits twice. (More on this in <a href="/blog/ayurveda-ice-water">why Ayurveda avoids ice water</a>.)</li>
+<li><strong>Heavy dairy</strong> \u2014 cheese, ice cream, large glasses of cold milk. Too heavy for Kapha, and cold dairy is hard on Vata digestion.</li>
+<li><strong>Dry, raw snacks</strong> \u2014 crackers, rice cakes, raw vegetables. Fine for Kapha in principle, but they aggravate Vata.</li>
+<li><strong>Large, late dinners</strong> \u2014 digestion is weakest in the evening for this type, and a heavy meal shows up as morning grogginess.</li>
+</ul>
+
+<div class="stat-callout"><span class="stat-number">Midday</span><span class="stat-label">Make lunch your largest meal. Ayurveda holds that digestive fire peaks between about 10am and 2pm.</span></div>
+
+<p>The diet guides for each half go deeper: <a href="/blog/vata-diet-plan">Vata diet plan</a> and <a href="/blog/kapha-diet-plan">Kapha diet plan</a>. Use them as reference, but filter every suggestion through the "is it warm?" test first.</p>
+
+<h2 id="routine">Daily routine for Vata Kapha</h2>
+
+<p>Vata needs regularity; Kapha needs stimulation. A good Vata Kapha routine gives you both: <strong>the same times every day, with energising content in those slots.</strong></p>
+
+<table>
+<thead><tr><th>Time</th><th>What to do</th><th>Why it works for this type</th></tr></thead>
+<tbody>
+<tr><td>Wake by 6:30am</td><td>Get up before the Kapha period (roughly 6\u201310am) gets going</td><td>Waking late into Kapha time is the classic recipe for a heavy, sluggish morning</td></tr>
+<tr><td>Morning</td><td>Warm water or ginger tea, <a href="/blog/tongue-scraping-benefits">tongue scraping</a>, brief self-massage with warm sesame oil</td><td>Heat and movement for Kapha; oil and ritual for Vata</td></tr>
+<tr><td>Before 10am</td><td>Moderate exercise \u2014 brisk walking, yoga flows, cycling</td><td>Morning movement clears Kapha stagnation; keeping it moderate avoids depleting Vata</td></tr>
+<tr><td>Breakfast</td><td>Small and warm, or skip it if you're truly not hungry</td><td>Kapha mornings often have no appetite \u2014 don't force a big meal</td></tr>
+<tr><td>12\u20131pm</td><td>Largest meal of the day</td><td>Matches the strongest digestion of the day</td></tr>
+<tr><td>Afternoon</td><td>Short walk after lunch; avoid long naps</td><td>Napping feeds Kapha heaviness; a walk aids digestion</td></tr>
+<tr><td>Evening</td><td>Light, early dinner by 7pm; wind down with screens off</td><td>Protects sleep (Vata) and prevents morning heaviness (Kapha)</td></tr>
+<tr><td>Bed by 10:30pm</td><td>Consistent bedtime</td><td>Regular sleep is the single most stabilising thing for Vata</td></tr>
+</tbody>
+</table>
+
+<p>For the morning in more detail, see the <a href="/blog/ayurvedic-morning-routine">Ayurvedic morning routine</a> and <a href="/blog/abhyanga-benefits">why abhyanga (oil massage) works</a>.</p>
+
+<h2 id="exercise">Exercise: steady, warming, and not too much</h2>
+
+<p>Kapha benefits from vigorous exercise; Vata depletes easily with it. The Vata Kapha sweet spot is <strong>consistent, moderate exercise that generates heat</strong> \u2014 brisk walking, hiking, strength training with full rest between sets, dynamic yoga. Daily 30\u201345 minutes beats three exhausting sessions a week, because consistency suits Vata and frequency keeps Kapha from settling.</p>
+
+<p>A practical tell: you should finish feeling warm and clear-headed. If you finish wired and depleted, Vata got overdone. If you skip it entirely for a week and feel heavier and flatter, that's Kapha accumulating.</p>
+
+<h2 id="seasons">Seasons: why winter is your hardest time</h2>
+
+<p>Because both doshas are cold, Vata Kapha types tend to struggle most from late autumn to early spring. Early winter is cold, dry and windy \u2014 Vata's weather. Late winter is cold, damp and heavy \u2014 Kapha's weather. You get both in sequence.</p>
+
+<p>That's the time to be strictest about warmth: warm food, warm drinks, warm clothes, a heated room for oil massage. In summer, this type often feels at its best, and can relax the rules. For the season-by-season approach, see <a href="/blog/ayurvedic-seasonal-eating">Ayurvedic seasonal eating</a>.</p>
+
+<h2 id="protocol">A 3-week Vata Kapha reset</h2>
+
+<p>If you feel both halves acting up \u2014 anxious and sluggish, bloated and congested \u2014 this sequencing works because it starts with the shared fix and only then adds the specific ones.</p>
+
+<h3 id="week-1">Week 1: Remove the cold</h3>
+<ul>
+<li>No iced drinks, no smoothies, no fridge-cold food. Warm water or ginger tea throughout the day.</li>
+<li>Every meal cooked and eaten warm.</li>
+<li>Fixed wake time, before 6:30am.</li>
+</ul>
+
+<h3 id="week-2">Week 2: Fix the timing</h3>
+<ul>
+<li>Largest meal at midday; light dinner by 7pm.</li>
+<li>Add 30 minutes of moderate morning exercise.</li>
+<li>Fixed bedtime, screens off 45 minutes before.</li>
+</ul>
+
+<h3 id="week-3">Week 3: Adjust to the louder half</h3>
+<ul>
+<li>If Vata symptoms remain (anxiety, dryness, constipation): add warm sesame oil self-massage and slightly more healthy fat in meals.</li>
+<li>If Kapha symptoms remain (heaviness, congestion, low motivation): increase exercise intensity a little, reduce dairy and wheat further, and add more ginger and black pepper.</li>
+</ul>
+
+<div class="stat-callout"><span class="stat-number">3 weeks</span><span class="stat-label">A reasonable window to notice changes in digestion and energy from a consistent routine</span></div>
+
+<p>Most people notice digestion settling first \u2014 usually within the first week of removing cold food \u2014 with energy and sleep following as the routine becomes habit. If you want to know what timeline is realistic, see <a href="/blog/how-long-does-ayurveda-take-to-work">how long Ayurveda takes to work</a>.</p>
+
+<p>If you have a diagnosed condition affecting digestion, thyroid function or mood, or you're pregnant, talk to your clinician before making significant changes to diet or exercise.</p>
+`,
+  },
+  {
     slug: "adrenal-fatigue-ayurveda",
     title: "Adrenal Fatigue and Ayurveda: What's Really Going On When You're Running on Empty",
     date: "September 23, 2026",
