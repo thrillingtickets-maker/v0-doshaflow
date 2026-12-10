@@ -208,7 +208,7 @@ export default function VataPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
-                <Link href="/blog/vata-anxiety-guide" className="text-[#C97F3D] hover:underline font-medium">
+                <Link href="/blog/ayurveda-for-anxiety" className="text-[#C97F3D] hover:underline font-medium">
                   The Complete Guide to Vata Anxiety
                 </Link>
               </p>

@@ -186,7 +186,7 @@ export const relatedArticleMap: Record<string, { title: string; href: string }[]
   "vata": [
     { title: "Pitta Dosha Guide", href: "/pitta" },
     { title: "Kapha Dosha Guide", href: "/kapha" },
-    { title: "Anxiety and Vata", href: "/blog/vata-anxiety-guide" },
+    { title: "Anxiety and Vata", href: "/blog/ayurveda-for-anxiety" },
     { title: "Sleep for Vata Types", href: "/blog/best-ayurvedic-tea-sleep" },
     { title: "Doshas and Relationships", href: "/blog/doshas-and-relationships" },
     { title: "Take the Dosha Quiz", href: "/quiz" },
