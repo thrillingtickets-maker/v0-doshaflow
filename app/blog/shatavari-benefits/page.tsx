@@ -2,6 +2,7 @@ import { Navigation } from "@/components/navigation"
 import { ArticleHero } from "@/components/article-hero"
 import { ArticleEmailCapture } from "@/components/article-email-capture"
 import { ArticleQuizCta } from "@/components/article-quiz-cta"
+import { QuizCta, withQuizLine } from "@/components/QuizCta"
 import { processArticleContent, splitArticleIntro } from "@/lib/process-article-content"
 import { calculateReadingTime, formatReadingTime } from "@/lib/reading-time"
 import { RelatedReading } from "@/components/related-reading"
@@ -612,9 +613,11 @@ export default function ShatavariBenefitsPage() {
               <div
                 className="article-body-continued"
                 style={{ color: "#2c1a0e", lineHeight: 1.85 }}
-                dangerouslySetInnerHTML={{ __html: body }}
+                dangerouslySetInnerHTML={{ __html: withQuizLine(body, CATEGORY, "shatavari-benefits") }}
               />
             )}
+
+            <QuizCta sourceSlug="shatavari-benefits" />
 
             {/* Email Capture Section - near end, before related reading */}
             <ArticleEmailCapture articleTitle={TITLE} />
