@@ -61,7 +61,6 @@ export const collections: GuideCollection[] = [
     links: [
       { title: "Why Am I Always Bloated?", href: "/blog/why-am-i-always-bloated" },
       { title: "Leaky Gut & Ayurveda", href: "/blog/leaky-gut-ayurveda" },
-      { title: "Improve Digestion Naturally", href: "/blog/how-to-improve-digestion-naturally" },
       { title: "Ayurveda for Gut Health", href: "/blog/ayurvedic-gut-health" },
       { title: "Ayurvedic Herbs for Digestion", href: "/blog/ayurvedic-herbs-guide#digestion" },
     ],

@@ -296,7 +296,7 @@ export default function AyurvedaForWomenPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
-                <Link href="/blog/ayurveda-for-menopause" className="text-[#C97F3D] hover:underline">
+                <Link href="/blog/perimenopause-ayurveda" className="text-[#C97F3D] hover:underline">
                   Ayurveda and Menopause: Navigating the Vata Shift with Nourishment and Wisdom
                 </Link>
               </p>

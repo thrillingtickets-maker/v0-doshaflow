@@ -194,7 +194,7 @@ export default function KaphaPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
-                <Link href="/blog/ayurveda-depression-anxiety" className="text-[#C97F3D] hover:underline font-medium">
+                <Link href="/blog/ayurveda-for-depression" className="text-[#C97F3D] hover:underline font-medium">
                   Kapha, Depression, and Low Motivation
                 </Link>
               </p>

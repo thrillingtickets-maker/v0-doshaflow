@@ -38,6 +38,51 @@ const nextConfig = {
         permanent: true,
       })),
       {
+        source: '/blog/how-to-improve-digestion-naturally',
+        destination: '/blog/ayurvedic-gut-health',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurvedic-sleep-hygiene',
+        destination: '/blog/how-to-fix-sleep-schedule',
+        permanent: true,
+      },
+      {
+        source: '/blog/mens-sleep-guide-ayurveda',
+        destination: '/blog/how-to-fix-sleep-schedule',
+        permanent: true,
+      },
+      {
+        source: '/blog/vata-anxiety-guide',
+        destination: '/blog/ayurveda-for-anxiety',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-for-sobriety',
+        destination: '/blog/ayurveda-alcohol-recovery',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-for-jet-lag',
+        destination: '/blog/ayurveda-for-travel',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-depression-anxiety',
+        destination: '/blog/ayurveda-for-depression',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-for-libido',
+        destination: '/blog/ayurveda-and-sex',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-for-menopause',
+        destination: '/blog/perimenopause-ayurveda',
+        permanent: true,
+      },
+      {
         source: '/blog/heart-health-circulation',
         destination: '/blog/ayurveda-for-heart-health',
         permanent: true,
@@ -215,7 +260,7 @@ const nextConfig = {
       },
       {
         source: '/blog/digestive-agni-fire',
-        destination: '/blog/how-to-improve-digestion-naturally',
+        destination: '/blog/ayurvedic-gut-health',
         permanent: true,
       },
       {
@@ -380,7 +425,7 @@ const nextConfig = {
       },
       {
         source: '/blog/mens-sexual-vitality',
-        destination: '/blog/ayurveda-for-libido',
+        destination: '/blog/ayurveda-and-sex',
         permanent: true,
       },
       {
@@ -395,7 +440,7 @@ const nextConfig = {
       },
       {
         source: '/blog/menopause-transition',
-        destination: '/blog/ayurveda-for-menopause',
+        destination: '/blog/perimenopause-ayurveda',
         permanent: true,
       },
       {
