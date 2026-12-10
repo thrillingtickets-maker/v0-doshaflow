@@ -1,8 +1,6 @@
 import Link from "next/link"
 import { quizHrefForArticle } from "@/lib/analytics"
 
-const QUIZ_LINE_CATEGORIES = new Set(["Doshas", "Digestion", "Sleep", "Stress & Anxiety"])
-
 const BODY_FONT = "var(--font-inter), 'Inter', system-ui, sans-serif"
 
 // Article pages style `article div h2/p/a` globally (h2 underline, drop-cap
@@ -11,9 +9,6 @@ const BODY_FONT = "var(--font-inter), 'Inter', system-ui, sans-serif"
 const RESET_CSS = `
 aside.quiz-cta h2.quiz-cta-heading::after { content: none; display: none; }
 aside.quiz-cta p.quiz-cta-text::first-letter { font-size: inherit; font-weight: inherit; color: inherit; }
-article div .quiz-cta-line { margin: 0 0 28px 0; font-family: ${BODY_FONT}; font-size: 16px; line-height: 1.6; color: #5a4a3a; }
-article div .quiz-cta-line a { font-weight: 600; }
-article div h2 + .quiz-cta-line + p { font-style: italic; }
 @media (max-width: 640px) {
   aside.quiz-cta { padding: 24px 20px !important; }
   aside.quiz-cta a.quiz-cta-button { display: flex !important; justify-content: center; width: 100%; box-sizing: border-box; }
@@ -93,18 +88,4 @@ export function QuizCta({ sourceSlug }: { sourceSlug: string }) {
       </Link>
     </aside>
   )
-}
-
-/**
- * Inserts the one-line quiz prompt right after the first </h2> of an article's
- * HTML, only for categories where the quiz is the natural next step.
- */
-export function withQuizLine(html: string, category: string, sourceSlug: string): string {
-  if (!QUIZ_LINE_CATEGORIES.has(category)) return html
-  const headingEnd = html.search(/<\/h2>/i)
-  if (headingEnd === -1) return html
-  const cut = headingEnd + "</h2>".length
-  // A div (not a p) so the article's p:first-of-type / nth-of-type styling is unaffected.
-  const line = `<div class="quiz-cta-line">Find your dosha in a few minutes &#8594; <a href="${quizHrefForArticle(sourceSlug)}">Take the free quiz</a></div>`
-  return html.slice(0, cut) + line + html.slice(cut)
 }

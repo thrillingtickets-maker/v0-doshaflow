@@ -3,7 +3,7 @@ import { Navigation } from "@/components/navigation"
 import { ArticleHero } from "@/components/article-hero"
 import { ArticleEmailCapture } from "@/components/article-email-capture"
 import { ArticleQuizCta } from "@/components/article-quiz-cta"
-import { QuizCta, withQuizLine } from "@/components/QuizCta"
+import { QuizCta } from "@/components/QuizCta"
 import { SourcesEvidence } from "@/components/sources-evidence"
 import { getArticleSources } from "@/lib/article-sources"
 import { quizHrefForArticle } from "@/lib/analytics"
@@ -532,7 +532,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div
               className="article-body-continued"
               style={{ color: "#2c1a0e", lineHeight: 1.85 }}
-              dangerouslySetInnerHTML={{ __html: withQuizLine(body, post.category, slug) }}
+              dangerouslySetInnerHTML={{ __html: body }}
             />
           )}
 

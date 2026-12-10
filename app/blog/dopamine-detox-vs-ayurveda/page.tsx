@@ -2,7 +2,7 @@ import { Navigation } from "@/components/navigation"
 import { ArticleHero } from "@/components/article-hero"
 import { ArticleEmailCapture } from "@/components/article-email-capture"
 import { ArticleQuizCta } from "@/components/article-quiz-cta"
-import { QuizCta, withQuizLine } from "@/components/QuizCta"
+import { QuizCta } from "@/components/QuizCta"
 import { processArticleContent, splitArticleIntro } from "@/lib/process-article-content"
 import { calculateReadingTime, formatReadingTime } from "@/lib/reading-time"
 import { RelatedReading } from "@/components/related-reading"
@@ -472,7 +472,7 @@ export default function DopamineDetoxPage() {
               <div
                 className="article-body-continued"
                 style={{ color: "#2c1a0e", lineHeight: 1.85 }}
-                dangerouslySetInnerHTML={{ __html: withQuizLine(body, CATEGORY, "dopamine-detox-vs-ayurveda") }}
+                dangerouslySetInnerHTML={{ __html: body }}
               />
             )}
 
