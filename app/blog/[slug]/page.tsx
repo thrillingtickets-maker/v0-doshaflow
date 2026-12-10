@@ -3,6 +3,7 @@ import { Navigation } from "@/components/navigation"
 import { ArticleHero } from "@/components/article-hero"
 import { ArticleEmailCapture } from "@/components/article-email-capture"
 import { ArticleQuizCta } from "@/components/article-quiz-cta"
+import { QuizCta } from "@/components/QuizCta"
 import { SourcesEvidence } from "@/components/sources-evidence"
 import { getArticleSources } from "@/lib/article-sources"
 import { quizHrefForArticle } from "@/lib/analytics"
@@ -536,6 +537,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           )}
 
           <SourcesEvidence sources={getArticleSources(slug)} />
+
+          <QuizCta sourceSlug={slug} />
 
           {/* Email Capture Section - near end, before related reading */}
           <ArticleEmailCapture articleTitle={post.title} />

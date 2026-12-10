@@ -2,6 +2,7 @@ import { Navigation } from "@/components/navigation"
 import { ArticleHero } from "@/components/article-hero"
 import { ArticleEmailCapture } from "@/components/article-email-capture"
 import { ArticleQuizCta } from "@/components/article-quiz-cta"
+import { QuizCta } from "@/components/QuizCta"
 import { processArticleContent, splitArticleIntro } from "@/lib/process-article-content"
 import { calculateReadingTime, formatReadingTime } from "@/lib/reading-time"
 import { RelatedReading } from "@/components/related-reading"
@@ -613,6 +614,8 @@ export default function WhyYouWakeUpAt3amPage() {
                 dangerouslySetInnerHTML={{ __html: body }}
               />
             )}
+
+            <QuizCta sourceSlug="why-you-wake-up-at-3am" />
 
             {/* Email Capture Section - near end, before related reading */}
             <ArticleEmailCapture articleTitle={TITLE} />

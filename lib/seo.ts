@@ -14,6 +14,7 @@ export const NOINDEX_SLUGS: ReadonlySet<string> = new Set([
   "ayurveda-for-eczema",
   "thyroid-metabolism",
   "chronic-pain-management",
+  "ayurveda-for-grief",
 ])
 
 export function isNoindexSlug(slug: string): boolean {
