@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import Script from 'next/script'
 import './globals.css'
 
 const inter = Inter({ 
@@ -95,6 +96,12 @@ export default function RootLayout({
         />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        {/* Rampify visit tracker: cookie-free, sessionStorage only */}
+        <Script
+          src="https://www.rampify.dev/tracker.js"
+          data-site-id="6df0eea7-b3dc-43a0-9d35-27714b47c0bf"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
