@@ -5,10 +5,10 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Dosha Diet Plans: Vata, Pitta & Kapha Nutrition Guide",
-  description: "Complete diet guides for each dosha. Learn what to eat based on your constitution for optimal digestion, energy, and health.",
+  description: "How to eat for your dosha: diet guides for Vata, Pitta and Kapha, the principles that apply to every type, and how to start without overhauling everything at once.",
   openGraph: {
     title: "Dosha Diet Plans: Vata, Pitta & Kapha Nutrition Guide",
-    description: "Complete diet guides for each dosha. Learn what to eat based on your constitution for optimal digestion, energy, and health.",
+    description: "How to eat for your dosha: diet guides for Vata, Pitta and Kapha, the principles that apply to every type, and how to start without overhauling everything at once.",
     type: "website",
     url: "https://www.doshaflow.com/dosha-diets",
   },
@@ -16,6 +16,45 @@ export const metadata: Metadata = {
 }
 
 export const dynamic = 'force-dynamic'
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does eating for your dosha mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means matching your food to your constitution using the rule that like increases like and opposites balance. Vata types favour warm, oily, grounding food, Pitta types favour cooling, calming food, and Kapha types favour light, warm, stimulating food."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know which dosha to eat for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with your dominant dosha from a constitution assessment, then adjust for what is currently aggravated. Most people are a blend, so you eat mainly for your lead dosha while easing whichever one is flaring right now."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should each dosha avoid eating?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vata is aggravated by cold, dry, raw food; Pitta by spicy, sour, fried and salty food; and Kapha by heavy, oily, sweet and cold food. Cutting the biggest aggravator usually helps faster than adding new foods."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to follow the dosha diet perfectly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The guidelines are starting points, not rigid rules. Timing, consistency and enjoying your food matter as much as the exact list, so aim for the general direction rather than perfection."
+      }
+    }
+  ]
+}
 
 export default function DoshaDietsPage() {
   return (
@@ -53,6 +92,9 @@ export default function DoshaDietsPage() {
                 Vata types need warming, grounding foods to balance their naturally mobile and light nature. Pitta types need cooling, calming foods to balance their inherent heat and intensity. Kapha types need stimulating, lightening foods to counter their naturally heavy and slow nature.
               </p>
               <p>
+                The rule behind it is simple: like increases like, and opposites balance. Foods carry qualities too. A cold smoothie is cold, wet and light; hot ginger tea is hot and dry. Whatever qualities you eat increase in your body, so if you already run cold and dry, more cold, dry food pushes you further out of balance. The fix is to eat the opposite qualities.
+              </p>
+              <p>
                 Eating according to your dosha is not about following a diet trend. It is about creating internal balance through food choices that match your individual biology. The result is better digestion, more stable energy, clearer skin, sounder sleep, and a body that naturally maintains its optimal weight.
               </p>
             </div>
@@ -77,6 +119,10 @@ export default function DoshaDietsPage() {
                 <p className="text-muted-foreground mb-6">
                   Vata types thrive on warm, cooked, nourishing foods. Learn which foods calm your nervous system, stabilize your energy, and support deep digestion.
                 </p>
+                <ul className="text-sm text-muted-foreground mb-6 space-y-2">
+                  <li><span className="font-medium text-foreground">Favour:</span> Warm soups and stews, cooked grains, root vegetables, ghee and warming spices, at the same times each day.</li>
+                  <li><span className="font-medium text-foreground">Ease off:</span> Cold smoothies, raw salads, and dry, light snacks like crackers and popcorn.</li>
+                </ul>
                 <Link 
                   href="/blog/vata-diet-plan" 
                   className="inline-flex items-center text-[#C97F3D] hover:text-[#A0662E] font-medium transition-colors"
@@ -98,6 +144,10 @@ export default function DoshaDietsPage() {
                 <p className="text-muted-foreground mb-6">
                   Pitta types need cooling, gentle foods to balance your natural intensity. Learn which foods reduce inflammation, cool your system, and support steady energy without burnout.
                 </p>
+                <ul className="text-sm text-muted-foreground mb-6 space-y-2">
+                  <li><span className="font-medium text-foreground">Favour:</span> Coconut, leafy greens, sweet ripe fruit, basmati rice, and cooling spices like fennel, coriander and cardamom.</li>
+                  <li><span className="font-medium text-foreground">Ease off:</span> Alcohol, and spicy, sour and fried food. Make lunch the main meal and keep dinner light.</li>
+                </ul>
                 <Link 
                   href="/blog/pitta-diet-plan" 
                   className="inline-flex items-center text-[#C97F3D] hover:text-[#A0662E] font-medium transition-colors"
@@ -119,6 +169,10 @@ export default function DoshaDietsPage() {
                 <p className="text-muted-foreground mb-6">
                   Kapha types need warming, stimulating foods to build metabolic fire. Learn which foods increase energy, support weight management, and keep you feeling light and motivated.
                 </p>
+                <ul className="text-sm text-muted-foreground mb-6 space-y-2">
+                  <li><span className="font-medium text-foreground">Favour:</span> Light grains like barley and millet, legumes, leafy greens, and warming spices like ginger and black pepper.</li>
+                  <li><span className="font-medium text-foreground">Ease off:</span> Heavy, oily and sweet food, large breakfasts and late, heavy dinners.</li>
+                </ul>
                 <Link 
                   href="/blog/kapha-diet-plan" 
                   className="inline-flex items-center text-[#C97F3D] hover:text-[#A0662E] font-medium transition-colors"
@@ -127,6 +181,85 @@ export default function DoshaDietsPage() {
                 </Link>
               </div>
             </div>
+          </section>
+
+          {/* Principles for every dosha */}
+          <section>
+            <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground mb-6">
+              Principles That Apply to Every Dosha
+            </h2>
+            <ul className="list-disc pl-6 space-y-3 text-lg leading-relaxed text-muted-foreground">
+              <li>Eat at consistent times. Irregular eating weakens agni, the digestive fire.</li>
+              <li>Make lunch your main meal. Digestion is strongest between about 11am and 2pm.</li>
+              <li>Eat when you are genuinely hungry, and not while stressed or distracted.</li>
+              <li>Favour warm, cooked food. Cold food is harder to digest.</li>
+              <li>Finish dinner two to three hours before bed, ideally in the early evening.</li>
+              <li>Stop before you are completely full, leaving about a quarter of the stomach free.</li>
+              <li>Eat with the seasons: more warming food in winter, more cooling food in summer.</li>
+            </ul>
+          </section>
+
+          {/* How to start */}
+          <section>
+            <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground mb-6">
+              How to Start Without Overhauling Everything
+            </h2>
+            <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                Change one thing a week. Small changes stick; a full overhaul usually gets abandoned.
+              </p>
+              <ol className="list-decimal pl-6 space-y-2">
+                <li><span className="font-medium text-foreground">Week 1:</span> make lunch your main meal.</li>
+                <li><span className="font-medium text-foreground">Week 2:</span> add the warming or cooling spices that suit your dosha.</li>
+                <li><span className="font-medium text-foreground">Week 3:</span> swap one cold or raw habit, such as a morning smoothie, for something warm.</li>
+                <li><span className="font-medium text-foreground">Week 4:</span> settle into consistent meal times.</li>
+              </ol>
+              <p>
+                After about four weeks most people find this way of eating becomes automatic, because digestion and energy feel steadier.
+              </p>
+            </div>
+          </section>
+
+          {/* Common mistakes */}
+          <section>
+            <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground mb-6">
+              Common Mistakes
+            </h2>
+            <ul className="list-disc pl-6 space-y-3 text-lg leading-relaxed text-muted-foreground">
+              <li><span className="font-medium text-foreground">Changing everything at once.</span> It leads to overwhelm and giving up.</li>
+              <li><span className="font-medium text-foreground">Ignoring timing.</span> The right food at the wrong time often does not help. A large salad suits Pitta, but not at 8pm when digestion is weak.</li>
+              <li><span className="font-medium text-foreground">Ignoring individual variation.</span> The dosha guidelines are starting points, not absolute rules, and two people of the same type can tolerate different foods.</li>
+              <li><span className="font-medium text-foreground">Making it rigid.</span> Ayurvedic eating is about understanding what supports your body, not about losing the enjoyment of food.</li>
+            </ul>
+          </section>
+
+          {/* FAQ */}
+          <section id="faq">
+            <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground mb-6">
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-6">
+              <div>
+                <h3 className="font-serif text-xl text-foreground mb-2">What does eating for your dosha mean?</h3>
+                <p className="text-muted-foreground leading-relaxed">It means matching your food to your constitution using the rule that like increases like and opposites balance. Vata types favour warm, oily, grounding food, Pitta types favour cooling, calming food, and Kapha types favour light, warm, stimulating food.</p>
+              </div>
+              <div>
+                <h3 className="font-serif text-xl text-foreground mb-2">How do I know which dosha to eat for?</h3>
+                <p className="text-muted-foreground leading-relaxed">Start with your dominant dosha from a constitution assessment, then adjust for what is currently aggravated. Most people are a blend, so you eat mainly for your lead dosha while easing whichever one is flaring right now.</p>
+              </div>
+              <div>
+                <h3 className="font-serif text-xl text-foreground mb-2">What should each dosha avoid eating?</h3>
+                <p className="text-muted-foreground leading-relaxed">Vata is aggravated by cold, dry, raw food; Pitta by spicy, sour, fried and salty food; and Kapha by heavy, oily, sweet and cold food. Cutting the biggest aggravator usually helps faster than adding new foods.</p>
+              </div>
+              <div>
+                <h3 className="font-serif text-xl text-foreground mb-2">Do I have to follow the dosha diet perfectly?</h3>
+                <p className="text-muted-foreground leading-relaxed">No. The guidelines are starting points, not rigid rules. Timing, consistency and enjoying your food matter as much as the exact list, so aim for the general direction rather than perfection.</p>
+              </div>
+            </div>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+            />
           </section>
 
           {/* Supporting Articles */}

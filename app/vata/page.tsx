@@ -193,8 +193,8 @@ export default function VataPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
-                <Link href="/blog/best-tea-for-stress" className="text-[#C97F3D] hover:underline font-medium">
-                  Best Tea for Stress
+                <Link href="/blog/best-ayurvedic-tea-anxiety" className="text-[#C97F3D] hover:underline font-medium">
+                  Best Tea for Anxiety and Stress
                 </Link>
               </p>
               <p className="text-muted-foreground">

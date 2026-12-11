@@ -408,8 +408,8 @@ export default function AyurvedaForMenPage() {
 
             <div className="space-y-3">
               <p className="text-muted-foreground">
-                <Link href="/blog/ayurveda-and-sex" className="text-[#C97F3D] hover:underline">
-                  Ayurveda and Libido: Understanding Shukra Dhatu and the Path to Sexual Vitality
+                <Link href="/blog/ayurveda-sex" className="text-[#C97F3D] hover:underline">
+                  Ayurveda and Libido: Shukra Dhatu, Vajikarana and Sexual Vitality
                 </Link>
               </p>
               <p className="text-muted-foreground">

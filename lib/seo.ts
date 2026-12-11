@@ -10,7 +10,6 @@ export const NOINDEX_SLUGS: ReadonlySet<string> = new Set([
   "perimenopause-ayurveda",
   "ayurveda-liver-health",
   "leaky-gut-ayurveda",
-  "ayurveda-and-sex",
   "ayurveda-for-eczema",
   "thyroid-metabolism",
   "chronic-pain-management",
