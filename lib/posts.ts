@@ -2995,7 +2995,7 @@ export const posts: Post[] = [
 <p><strong>Days 4\u20137:</strong> Swap wheat and refined flour for a lighter grain at one meal a day. Cut sweet drinks entirely.</p>
 <p><strong>Days 8\u201314:</strong> Stop snacking between meals, eat only when genuinely hungry, and add ginger or black pepper to every meal. Move your body for 20 minutes after lunch \u2014 even a walk blunts the post-meal slump.</p>
 <p>Keep a one-line daily note on morning grogginess, afternoon energy, congestion and cravings. After three weeks, reintroduce one food at a time.</p>
-<p>For what to eat at each meal \u2014 plus a full 7-day plan \u2014 see the <a href="/blog/kapha-diet-plan">Kapha diet plan</a>.</p>
+<p>For what to eat at each meal \u2014 plus a full 7-day plan \u2014 see the <a href="/blog/kapha-diet-plan">Kapha diet plan</a>. Not sure Kapha is your main dosha? The <a href="/quiz">free dosha quiz</a> takes about 3 minutes.</p>
 <p>If fatigue is persistent or severe, or you have unexplained weight gain, low mood, or feel cold all the time, see your doctor \u2014 thyroid and iron problems can look a lot like a Kapha imbalance and are worth ruling out.</p>
 
 <h2 id="faq">FAQ</h2>
@@ -3414,7 +3414,7 @@ export const posts: Post[] = [
 <p><strong>Weeks 3\u20134:</strong> Keep both, and rate your anxiety from 1 to 10 each evening. Herbs like ashwagandha and brahmi take several weeks to show their full effect, so judge at week four, not day four.</p>
 <p>If anxiety is interfering with work, sleep or relationships, or you\u2019re having panic attacks, talk to a doctor or mental health professional. And check with your clinician before adding ashwagandha, brahmi or tulsi if you\u2019re pregnant, breastfeeding, or taking any medication.</p>
 
-<p>If stress rather than anxiety is the main issue, read the guide to the <a href="/blog/best-tea-for-stress">best tea for stress</a>, which matches teas to Vata, Pitta and Kapha stress.</p>
+<p>If stress rather than anxiety is the main issue, read the guide to the <a href="/blog/best-tea-for-stress">best tea for stress</a>, which matches teas to Vata, Pitta and Kapha stress. Not sure which dosha blend fits you? The <a href="/quiz">free dosha quiz</a> takes about 3 minutes.</p>
 `,
   },
   {

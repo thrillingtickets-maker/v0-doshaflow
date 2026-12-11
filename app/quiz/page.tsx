@@ -599,6 +599,9 @@ export default function QuizPage() {
         .quiz-content p { font-size: 1.05rem; line-height: 1.75; color: #55483a; margin: 0 0 1.25rem; }
         .quiz-content p:last-child { margin-bottom: 0; }
         .quiz-content p strong { color: #3d2e1e; font-weight: 700; }
+        .quiz-content a { color: #8a4f1c; text-decoration: underline; text-underline-offset: 2px; }
+        .quiz-content ul { font-size: 1.05rem; line-height: 1.75; color: #55483a; margin: 0 0 1.25rem; padding-left: 1.25rem; }
+        .quiz-content li { margin-bottom: 0.4rem; }
         .quiz-faq-item { margin-bottom: 1.75rem; }
         .quiz-faq-item:last-child { margin-bottom: 0; }
         .quiz-faq-item h3 { font-size: 1.1rem; font-weight: 700; color: #3d2e1e; margin: 0 0 0.5rem; letter-spacing: -0.2px; }
@@ -616,9 +619,11 @@ export default function QuizPage() {
             Kapha (earth and water). Most people are a combination, with one dominant.
           </p>
           <p>
-            This free dosha quiz asks about your digestion, sleep, energy patterns, stress
-            response, and physical build to identify your primary dosha — and what it means for
-            your diet, daily routine, and recovery. No sign-up and no email required to start.
+            If you have ever wondered &ldquo;what is my dosha?&rdquo;, this free dosha test asks
+            about your digestion, sleep, energy patterns, stress response, and physical build to
+            identify your primary dosha — and what it means for your diet, daily routine, and
+            recovery. Answer for how you have been for most of your life, not just this week. No
+            sign-up and no email required to start.
           </p>
         </div>
       </section>
@@ -956,6 +961,52 @@ export default function QuizPage() {
             dosha so you get guidance that reflects your actual pattern, not a generic type.
           </p>
 
+          <h2>What Your Result Includes</h2>
+          <ul>
+            <li>Your Vata, Pitta, and Kapha percentages, out of 100.</li>
+            <li>Your result type: a single dosha, a two-dosha type, or tridoshic (all three close).</li>
+            <li>What that pattern tends to look like in digestion, sleep, energy, and stress.</li>
+            <li>What tends to throw your type off balance.</li>
+            <li>Starting guidance on your morning routine, food, sleep, stress, movement, and herbs.</li>
+            <li>Three things to try this week.</li>
+          </ul>
+          <p>
+            You see all of it on screen straight away. Emailing yourself the full plan is optional.
+          </p>
+
+          <h2>If You Get a Two-Dosha Result</h2>
+          <p>
+            When your top two doshas land within 15 points of each other, the quiz gives you a
+            two-dosha type instead of a single one. Each pairing has its own guide:
+          </p>
+          <p>
+            <strong>Vata-Pitta:</strong> quick, driven, and prone to burning out on an irregular
+            schedule. Read the <a href="/blog/vata-pitta-dosha">Vata-Pitta guide</a>.
+          </p>
+          <p>
+            <strong>Vata-Kapha:</strong> runs cold, with slow-starting digestion and energy that
+            swings between restless and heavy. Read the{" "}
+            <a href="/blog/vata-kapha-dosha">Vata-Kapha guide</a>.
+          </p>
+          <p>
+            <strong>Pitta-Kapha:</strong> strong and steady, but prone to heat and heaviness at
+            once. Read the <a href="/blog/pitta-kapha-dosha">Pitta-Kapha guide</a>.
+          </p>
+          <p>
+            If all three land within 15 points, your result is tridoshic. The{" "}
+            <a href="/blog/vata-pitta-kapha-explained">guide to Vata, Pitta, and Kapha</a> explains
+            how the three work together.
+          </p>
+
+          <h2>How This Quiz Was Made</h2>
+          <p>
+            The 25 questions were written in-house at DoshaFlow from the traditional Ayurvedic
+            descriptions of each dosha. Each answer points to Vata, Pitta, or Kapha, and your
+            percentages are simply how your answers split between the three. Our{" "}
+            <a href="/transparency">transparency page</a> explains how we write and review
+            content, and where our evidence comes from.
+          </p>
+
           <h2>Dosha Quiz: Frequently Asked Questions</h2>
           <div className="quiz-faq-item">
             <h3>How accurate is the dosha quiz?</h3>
@@ -972,7 +1023,9 @@ export default function QuizPage() {
             <p>
               Your core constitution (prakriti) stays consistent throughout your life. Your current
               state (vikriti) shifts with stress, diet, season, and lifestyle. This free dosha quiz
-              captures your current pattern, which is what you can actively rebalance.
+              estimates your prakriti, so answer for your lifelong patterns. If a dosha feels much
+              stronger than usual right now, that is your current imbalance, and it is the part you
+              can actively rebalance.
             </p>
           </div>
           <div className="quiz-faq-item">
@@ -1016,7 +1069,7 @@ export default function QuizPage() {
                 name: "Can my dosha change?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Your core constitution (prakriti) stays consistent throughout your life. Your current state (vikriti) shifts with stress, diet, season, and lifestyle. This free dosha quiz captures your current pattern, which is what you can actively rebalance.",
+                  text: "Your core constitution (prakriti) stays consistent throughout your life. Your current state (vikriti) shifts with stress, diet, season, and lifestyle. This free dosha quiz estimates your prakriti, so answer for your lifelong patterns. If a dosha feels much stronger than usual right now, that is your current imbalance, and it is the part you can actively rebalance.",
                 },
               },
               {
