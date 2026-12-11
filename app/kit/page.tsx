@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { KIT_CHECKOUT_URL, KIT_PRICE } from "@/lib/kit"
+import { KIT_PRICE } from "@/lib/kit"
+import { BuyButton } from "./buy-button"
 import { TeaWaitlist } from "./tea-waitlist"
 
 const inside = [
@@ -90,17 +91,6 @@ const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-}
-
-function BuyButton({ className = "" }: { className?: string }) {
-  return (
-    <a
-      href={KIT_CHECKOUT_URL}
-      className={`inline-block rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-sm hover:opacity-90 ${className}`}
-    >
-      Get My Dosha Kit for {KIT_PRICE}
-    </a>
-  )
 }
 
 export default function KitPage() {
