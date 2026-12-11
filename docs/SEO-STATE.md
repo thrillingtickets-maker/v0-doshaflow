@@ -6,14 +6,14 @@ Read this before changing robots.txt, the sitemap, redirects, post slugs, or noi
 - public/robots.txt must stay exactly:
   User-agent: *
   Allow: /
-  Disallow: /*?dpl=
   Sitemap: https://www.doshaflow.com/sitemap.xml
-  Never add "Disallow: /_next/". It blocks Google from CSS, JS and images and breaks rendering. This file flipped four times in late September; every change forces Google to re-evaluate the site.
+  Never add "Disallow: /_next/" or "Disallow: /*?dpl=". Next.js loads the site's CSS and fonts from URLs ending in ?dpl=<deployment id>, so either rule blocks Google from CSS, JS or fonts and breaks rendering. The ?dpl= rule was removed on 2026-11-16 for this reason. This file flipped four times in late September; every change forces Google to re-evaluate the site.
 - Non-production hosts (e.g. *.vercel.app previews) get an X-Robots-Tag: noindex header from next.config.js. Keep it.
 - lib/seo.ts NOINDEX_SLUGS lists 18 medical-condition posts that are deliberately noindexed and excluded from the sitemap. Don't remove entries without a decision from the owner.
 
 ## Redirect rules (next.config.js)
-- About 84 permanent redirects exist. Never create a chain (A -> B -> C) or a loop. When adding a redirect, check whether the destination is itself a redirect source.
+- About 133 permanent redirects exist (December 2026). Never create a chain (A -> B -> C) or a loop. When adding a redirect, check whether the destination is itself a redirect source.
+- Never point a redirect at a post listed in lib/seo.ts NOINDEX_SLUGS. Send it to the closest indexed post instead.
 - Never leave a live post whose slug is also a redirect source; the redirect wins and the post becomes unreachable.
 - When removing or merging a post, delete it from lib/posts.ts, add a permanent redirect to the best surviving page, and update every internal link to point straight at the final URL.
 - The alcohol article lives at /blog/ayurveda-alcohol; /blog/alcohol-ayurveda redirects to it. Leave this as is.
@@ -29,6 +29,12 @@ Read this before changing robots.txt, the sitemap, redirects, post slugs, or noi
 - Late Sept 2026: Google Search Console showed about 152 "Crawled - currently not indexed" pages and indexed pages falling from about 225 (July) to about 100. Response: removed 42 one-sentence stub posts, merged duplicate hub posts and topic clusters, removed duplicate journal pages, fixed sitemap lastmod dates, expanded thin posts in place.
 - Nov 2026: merged why-am-i-always-tired, why-am-i-always-exhausted and ayurveda-for-energy into why-you-feel-tired-all-the-time, and vata-nervous-system-running-on-empty into signs-of-vata-imbalance, based on Search Console data showing zero or near-zero impressions.
 - 2026-11-30: merged ayurvedic-gut-healing into ayurvedic-gut-health, traveling-ayurvedic-way into ayurveda-for-travel, and vata/pitta/kapha-pacifying-foods into the matching vata/pitta/kapha-diet-plan (308 redirects; the older traveling-the-ayurvedic-way and vata-winter-grounding redirects now point straight at the kept pages).
+
+- 2026-12-10: merged 10 duplicate posts into 8 (PR #721); noindexed ayurveda-for-grief (PR #722).
+- 2026-12-11: repointed 13 redirects that led to noindexed posts so they land on the closest indexed post. Then started a URL freeze (below).
+
+## URL freeze: December 11, 2026 to February 5, 2027
+No new URLs, slug changes, merges, deletions, new redirects or robots.txt edits during this window, so Google can re-evaluate a stable site. Improving existing posts in place (same slug) is fine and encouraged. Only break the freeze for a real error, such as a page returning 404 or 500.
 
 ## Pending (owner decides timing)
 - About 30 meta descriptions are over 160 characters; fix them in the same batch.

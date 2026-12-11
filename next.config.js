@@ -69,27 +69,27 @@ const nextConfig = {
       },
       {
         source: '/blog/ayurveda-depression-anxiety',
-        destination: '/blog/ayurveda-for-depression',
+        destination: '/blog/ayurveda-for-anxiety',
         permanent: true,
       },
       {
         source: '/blog/ayurveda-for-libido',
-        destination: '/blog/ayurveda-and-sex',
+        destination: '/blog/ayurveda-sex',
         permanent: true,
       },
       {
         source: '/blog/ayurveda-for-menopause',
-        destination: '/blog/perimenopause-ayurveda',
+        destination: '/blog/ayurveda-hormones-women',
         permanent: true,
       },
       {
         source: '/blog/heart-health-circulation',
-        destination: '/blog/ayurveda-for-heart-health',
+        destination: '/blog/ayurveda-for-longevity',
         permanent: true,
       },
       {
         source: '/blog/liver-detoxification',
-        destination: '/blog/ayurveda-liver-health',
+        destination: '/blog/ayurvedic-spring-cleanse',
         permanent: true,
       },
       {
@@ -245,7 +245,7 @@ const nextConfig = {
       },
       {
         source: '/blog/ayurvedic-blood-cleansing',
-        destination: '/blog/ayurveda-liver-health',
+        destination: '/blog/ayurvedic-spring-cleanse',
         permanent: true,
       },
       {
@@ -335,7 +335,7 @@ const nextConfig = {
       },
       {
         source: '/blog/sugar-metabolism-doshas',
-        destination: '/blog/ayurveda-blood-sugar',
+        destination: '/blog/kapha-diet-plan',
         permanent: true,
       },
       {
@@ -350,7 +350,7 @@ const nextConfig = {
       },
       {
         source: '/blog/leaky-gut-recovery',
-        destination: '/blog/leaky-gut-ayurveda',
+        destination: '/blog/ayurvedic-gut-health',
         permanent: true,
       },
       {
@@ -370,7 +370,7 @@ const nextConfig = {
       },
       {
         source: '/blog/eczema-psoriasis-protocol',
-        destination: '/blog/ayurveda-for-eczema',
+        destination: '/blog/ayurvedic-skin-guide',
         permanent: true,
       },
       {
@@ -390,7 +390,7 @@ const nextConfig = {
       },
       {
         source: '/blog/joint-mobility-aging',
-        destination: '/blog/ayurveda-for-arthritis',
+        destination: '/blog/ayurveda-inflammation',
         permanent: true,
       },
       {
@@ -420,12 +420,12 @@ const nextConfig = {
       },
       {
         source: '/blog/hormone-balance-fertility',
-        destination: '/blog/ayurveda-for-fertility',
+        destination: '/blog/ayurveda-hormones-women',
         permanent: true,
       },
       {
         source: '/blog/mens-sexual-vitality',
-        destination: '/blog/ayurveda-and-sex',
+        destination: '/blog/ayurveda-sex',
         permanent: true,
       },
       {
@@ -440,7 +440,7 @@ const nextConfig = {
       },
       {
         source: '/blog/menopause-transition',
-        destination: '/blog/perimenopause-ayurveda',
+        destination: '/blog/ayurveda-hormones-women',
         permanent: true,
       },
       {
