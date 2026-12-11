@@ -9,7 +9,7 @@ interface ArticleHeroProps {
 }
 
 import { getCategoryColor } from "@/lib/article-colors"
-import { isCategory, categoryToSlug } from "@/lib/categories"
+import { isCategory, categoryHref } from "@/lib/categories"
 import { formatPostDate } from "@/lib/dates"
 import Link from "next/link"
 
@@ -55,7 +55,7 @@ export function ArticleHero({
         {isCategory(category) && (
           <div className="mb-6">
             <Link
-              href={`/blog/category/${categoryToSlug(category)}`}
+              href={categoryHref(category)}
               className="inline-block px-3 py-1 rounded-full text-xs font-medium capitalize transition-opacity hover:opacity-80"
               style={{ backgroundColor: `${accentColor}15`, color: accentColor }}
             >

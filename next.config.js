@@ -499,6 +499,12 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // /journal is the Retreat Journal listing; the category page listed the same posts.
+        source: '/blog/category/retreat-journal',
+        destination: '/journal',
+        permanent: true,
+      },
+      {
         source: '/journal/retreat-day-:day',
         destination: '/blog/retreat-day-:day',
         permanent: true,
