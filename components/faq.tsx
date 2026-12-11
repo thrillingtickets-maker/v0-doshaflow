@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Plus, Minus } from "lucide-react"
 import { faqItems } from "@/lib/faq-data"
 
@@ -12,7 +12,7 @@ export function FAQ({ withHeader = true }: { withHeader?: boolean }) {
     <section id="faq" className="px-6 py-24 md:py-32 bg-secondary/30">
       <div className="max-w-3xl mx-auto">
         {withHeader && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -25,7 +25,7 @@ export function FAQ({ withHeader = true }: { withHeader?: boolean }) {
             <h2 className="font-serif text-4xl md:text-5xl font-medium text-foreground mb-6 text-balance">
               Questions, answered honestly
             </h2>
-          </motion.div>
+          </m.div>
         )}
 
         <div className="space-y-3">

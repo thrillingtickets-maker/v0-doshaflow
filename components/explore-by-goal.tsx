@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Link from "next/link"
 
 const goalCards = [
@@ -16,7 +16,7 @@ export function ExploreByGoal() {
   return (
     <section className="px-6 py-14 md:py-18">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -29,11 +29,11 @@ export function ExploreByGoal() {
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
             Most people don't know their dosha yet. They know how they want to feel.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-items-center lg:justify-items-start">
           {goalCards.map((card, index) => (
-            <motion.div
+            <m.div
               key={card.href}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +52,7 @@ export function ExploreByGoal() {
                   <span className="text-sm text-muted-foreground tracking-wide">Explore</span>
                 </div>
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

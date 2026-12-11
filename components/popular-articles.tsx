@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Link from "next/link"
 
 const articles = [
@@ -30,7 +30,7 @@ export function PopularArticles() {
   return (
     <section className="px-6 py-24 md:py-32">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -43,11 +43,11 @@ export function PopularArticles() {
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
             The most-read guides on digestion, sleep, stress, and recovery.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-4 gap-6">
           {articles.map((article, index) => (
-            <motion.div
+            <m.div
               key={article.href}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -68,7 +68,7 @@ export function PopularArticles() {
                   <span className="text-sm text-muted-foreground">Read more →</span>
                 </div>
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

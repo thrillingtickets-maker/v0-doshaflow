@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 const workouts = [
   { type: "Vata", focus: "Grounding & Gentle", activities: ["Yoga", "Walking", "Swimming"], color: "bg-blue-100 text-blue-700" },
@@ -13,7 +13,7 @@ export function Workouts() {
     <section className="px-6 py-24 md:py-32">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -22,7 +22,7 @@ export function Workouts() {
           >
             <div className="space-y-4">
               {workouts.map((workout, index) => (
-                <motion.div
+                <m.div
                   key={workout.type}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -50,11 +50,11 @@ export function Workouts() {
                       </span>
                     ))}
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -71,10 +71,10 @@ export function Workouts() {
                   <p className="text-xs text-muted-foreground">Adjusted for your energy levels</p>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -93,7 +93,7 @@ export function Workouts() {
             <p className="text-lg text-muted-foreground leading-relaxed">
               DoshaFlow suggests types of movement and walking habits that suit your constitution — helping you feel energized rather than exhausted after exercise.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

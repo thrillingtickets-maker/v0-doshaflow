@@ -1,14 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { goals } from "./guides-data"
 
 export function GoalFinder() {
   return (
     <section className="px-6 py-20 md:py-28 bg-secondary/30">
       <div className="max-w-4xl mx-auto text-center">
-        <motion.h2
+        <m.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -16,8 +16,8 @@ export function GoalFinder() {
           className="font-serif text-4xl md:text-5xl font-medium text-foreground mb-4 text-balance"
         >
           What brings you here today?
-        </motion.h2>
-        <motion.p
+        </m.h2>
+        <m.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -25,11 +25,11 @@ export function GoalFinder() {
           className="text-muted-foreground leading-relaxed mb-10 max-w-xl mx-auto"
         >
           Pick what you're working on and we'll point you to the right collection.
-        </motion.p>
+        </m.p>
 
         <div className="flex flex-wrap justify-center gap-3">
           {goals.map((goal, index) => (
-            <motion.div
+            <m.div
               key={goal.label}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -42,7 +42,7 @@ export function GoalFinder() {
               >
                 {goal.label}
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

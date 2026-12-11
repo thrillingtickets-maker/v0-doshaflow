@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Check } from "lucide-react"
 
 const mealPlanFeatures = [
@@ -17,7 +17,7 @@ export function MealPlans() {
     <section className="px-6 py-24 md:py-32 bg-secondary/30">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -35,7 +35,7 @@ export function MealPlans() {
 
             <ul className="space-y-4">
               {mealPlanFeatures.map((feature, index) => (
-                <motion.li
+                <m.li
                   key={feature}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -47,12 +47,12 @@ export function MealPlans() {
                     <Check className="w-3.5 h-3.5 text-primary" />
                   </span>
                   <span className="text-foreground">{feature}</span>
-                </motion.li>
+                </m.li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -103,7 +103,7 @@ export function MealPlans() {
             {/* Decorative elements */}
             <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl" />
             <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-accent/10 rounded-full blur-2xl" />
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

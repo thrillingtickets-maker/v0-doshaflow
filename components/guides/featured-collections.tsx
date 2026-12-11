@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import { collections } from "./guides-data"
 
@@ -9,7 +9,7 @@ export function FeaturedCollections() {
   return (
     <section className="px-6 py-20 md:py-28">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -22,11 +22,11 @@ export function FeaturedCollections() {
           <h2 className="font-serif text-4xl md:text-5xl font-medium text-foreground text-balance">
             Find your way in by theme
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {collections.map((collection, index) => (
-            <motion.div
+            <m.div
               key={collection.id}
               id={`collection-${collection.id}`}
               initial={{ opacity: 0, y: 20 }}
@@ -56,7 +56,7 @@ export function FeaturedCollections() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

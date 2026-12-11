@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
@@ -66,7 +66,7 @@ export function SymptomPathways() {
     <section className="px-6 py-24 md:py-40 bg-background">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -79,12 +79,12 @@ export function SymptomPathways() {
           <p className="text-lg text-muted-foreground max-w-2xl">
             What brought you here? Your path through DoshaFlow starts with how you feel right now.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Pathways Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {pathways.map((pathway, index) => (
-            <motion.div
+            <m.div
               key={pathway.symptom}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -120,7 +120,7 @@ export function SymptomPathways() {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

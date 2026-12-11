@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 
 export interface GuideArticleCard {
@@ -23,7 +23,7 @@ export function GuidesArticleGrid({ eyebrow, heading, articles, tinted = false }
   return (
     <section className={`px-6 py-20 md:py-28 ${tinted ? "bg-secondary/30" : ""}`}>
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -34,11 +34,11 @@ export function GuidesArticleGrid({ eyebrow, heading, articles, tinted = false }
             {eyebrow}
           </span>
           <h2 className="font-serif text-4xl md:text-5xl font-medium text-foreground text-balance">{heading}</h2>
-        </motion.div>
+        </m.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {articles.map((article, index) => (
-            <motion.article
+            <m.article
               key={article.href}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -64,7 +64,7 @@ export function GuidesArticleGrid({ eyebrow, heading, articles, tinted = false }
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
               </Link>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>

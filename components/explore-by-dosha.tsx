@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Link from "next/link"
 
 const doshaCards = [
@@ -28,7 +28,7 @@ export function ExploreByDosha() {
   return (
     <section className="px-6 py-20 md:py-28">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -41,11 +41,11 @@ export function ExploreByDosha() {
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
             Understand your body type and get personalized guidance.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {doshaCards.map((card, index) => (
-            <motion.div
+            <m.div
               key={card.href}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -69,7 +69,7 @@ export function ExploreByDosha() {
                   <span className="text-sm text-muted-foreground tracking-wide">Read more</span>
                 </div>
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

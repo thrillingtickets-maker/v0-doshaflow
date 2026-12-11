@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { getAllPosts } from "@/lib/posts"
@@ -15,7 +15,7 @@ export function StartHereEditorials() {
     <section className="px-6 py-24 md:py-40 bg-background/50">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -28,12 +28,12 @@ export function StartHereEditorials() {
           <p className="text-lg text-muted-foreground max-w-2xl">
             Read the essays that shaped how we think about Ayurveda, safety, and building for overwhelmed people.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Essays */}
         <div className="grid grid-cols-1 gap-16">
           {editorialEssays.map((essay, index) => (
-            <motion.div
+            <m.div
               key={essay.slug}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -68,12 +68,12 @@ export function StartHereEditorials() {
                 {/* Divider */}
                 <div className="mt-8 h-px bg-border/30 group-hover:bg-border/50 transition-colors duration-400" />
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* Link to all editorial essays */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -87,7 +87,7 @@ export function StartHereEditorials() {
             <span>View all essays and guides</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

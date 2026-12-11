@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Leaf, FlaskConical, Info } from "lucide-react"
 
 const ayurvedaContributes = [
@@ -21,7 +21,7 @@ export function ScientificIntegrity() {
   return (
     <section id="evidence" className="px-6 py-24 md:py-32 bg-secondary/30">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -39,10 +39,10 @@ export function ScientificIntegrity() {
             people for centuries, and honesty about what current research can and
             cannot confirm.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -63,9 +63,9 @@ export function ScientificIntegrity() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -86,10 +86,10 @@ export function ScientificIntegrity() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -102,7 +102,7 @@ export function ScientificIntegrity() {
             research. Recommendations are educational and not intended to diagnose,
             treat, cure, or prevent disease.
           </p>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

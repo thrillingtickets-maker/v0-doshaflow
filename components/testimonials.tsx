@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Image from "next/image"
 
 // Only display testimonials from verified real users who have explicitly provided permission.
@@ -66,7 +66,7 @@ export function Testimonials() {
   return (
     <section className="px-6 py-24 md:py-32">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -85,11 +85,11 @@ export function Testimonials() {
           <p className="text-xs text-muted-foreground mt-2 opacity-75">
             Shared with permission. Individual experiences vary.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-2 gap-6">
           {verifiedTestimonials.map((testimonial, index) => (
-            <motion.div
+            <m.div
               key={testimonial.name}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -138,7 +138,7 @@ export function Testimonials() {
                   {testimonial.dosha}
                 </span>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

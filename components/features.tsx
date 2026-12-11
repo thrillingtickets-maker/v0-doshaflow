@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Utensils, Footprints, Activity, Moon } from "lucide-react"
 
 const features = [
@@ -34,7 +34,7 @@ export function Features() {
   return (
     <section id="how-it-works" className="px-6 py-24 md:py-32">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -50,11 +50,11 @@ export function Features() {
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
             Your body is unique. Your wellness routine should be too. DoshaFlow combines traditional Ayurvedic guidance with an evidence-aware approach to create personalized wellness guidance.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {features.map((feature, index) => (
-            <motion.div
+            <m.div
               key={feature.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -78,7 +78,7 @@ export function Features() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

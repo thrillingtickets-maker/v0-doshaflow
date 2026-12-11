@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { ShieldCheck, Lock, Server, BookOpen, UserCheck } from "lucide-react"
 
 const signals = [
@@ -15,7 +15,7 @@ export function TrustBar() {
   return (
     <section className="px-6 py-10 md:py-12 bg-secondary/40 border-y border-border/60">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -38,7 +38,7 @@ export function TrustBar() {
               </div>
             )
           })}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

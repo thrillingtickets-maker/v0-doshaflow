@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Link from "next/link"
 
 export function StartHereHero() {
@@ -8,7 +8,7 @@ export function StartHereHero() {
     <section className="px-6 py-32 md:py-48 pt-24 md:pt-32 bg-gradient-to-b from-background via-background to-background/80">
       <div className="max-w-3xl mx-auto text-center">
         {/* Main Headline */}
-        <motion.h1
+        <m.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
@@ -19,30 +19,30 @@ export function StartHereHero() {
           </span>
           <br />
           <span className="text-muted-foreground">You're probably overwhelmed.</span>
-        </motion.h1>
+        </m.h1>
 
         {/* Subheadline */}
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6"
         >
           Modern life can leave you overstimulated and depleted. Ayurveda doesn't try to fix you—it offers a framework for recovering better.
-        </motion.p>
+        </m.p>
 
         {/* Descriptor */}
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-base text-muted-foreground leading-relaxed max-w-xl mx-auto mb-12 font-light"
         >
           If you're exhausted, anxious, bloated, burned out, or just unsure where to begin—this page is for you.
-        </motion.p>
+        </m.p>
 
         {/* CTAs */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
@@ -60,10 +60,10 @@ export function StartHereHero() {
           >
             Read the Beginner's Guide
           </Link>
-        </motion.div>
+        </m.div>
 
         {/* Divider */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.5 }}

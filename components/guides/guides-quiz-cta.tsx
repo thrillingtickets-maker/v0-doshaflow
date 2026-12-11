@@ -1,14 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { ArrowRight, Sparkles } from "lucide-react"
 
 export function GuidesQuizCta() {
   return (
     <section className="px-6 py-20 md:py-28">
       <div className="max-w-5xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -43,7 +43,7 @@ export function GuidesQuizCta() {
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </Link>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )
