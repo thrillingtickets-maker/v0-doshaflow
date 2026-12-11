@@ -12,7 +12,7 @@ export const staticLastModified: Record<string, string> = {
   "vata": "2026-10-02",
   "pitta": "2026-10-02",
   "kapha": "2026-11-11",
-  "dosha-diets": "2026-09-26",
+  "dosha-diets": "2026-12-11",
   "ayurveda-for-men": "2026-10-02",
   "ayurveda-for-women": "2026-10-02",
   "start-here": "2026-06-25",
