@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 
 export function Waitlist() {
@@ -41,7 +41,7 @@ export function Waitlist() {
   return (
     <section id="waitlist" className="px-6 py-24 md:py-32 bg-primary text-primary-foreground">
       <div className="max-w-4xl mx-auto text-center">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -56,9 +56,9 @@ export function Waitlist() {
           <p className="max-w-2xl mx-auto text-lg text-primary-foreground/80 leading-relaxed mb-12">
             Join our waitlist for early access. We'll notify you when DoshaFlow is ready — plus early members get 3 months free.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -98,9 +98,9 @@ export function Waitlist() {
               )}
             </form>
           )}
-        </motion.div>
+        </m.div>
 
-        <motion.p
+        <m.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -108,7 +108,7 @@ export function Waitlist() {
           className="mt-6 text-sm text-primary-foreground/60"
         >
           No spam, ever. Unsubscribe anytime.
-        </motion.p>
+        </m.p>
       </div>
     </section>
   )

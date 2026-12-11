@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { usePathname } from "next/navigation"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Menu, X } from "lucide-react"
 
 export function Navigation() {
@@ -32,7 +32,7 @@ export function Navigation() {
 
   return (
     <>
-      <motion.header
+      <m.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
@@ -106,7 +106,7 @@ export function Navigation() {
 
           {/* Mobile Navigation */}
           {isOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -138,10 +138,10 @@ export function Navigation() {
                   Take the Quiz →
                 </a>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </nav>
-      </motion.header>
+      </m.header>
     </>
   )
 }

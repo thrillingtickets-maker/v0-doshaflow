@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Linkedin, Instagram, Mail } from "lucide-react"
 
 export function Footer() {
@@ -70,7 +70,7 @@ export function Footer() {
           </div>
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -91,7 +91,7 @@ export function Footer() {
               <Instagram className="w-5 h-5" aria-hidden="true" />
             </a>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </footer>
   )

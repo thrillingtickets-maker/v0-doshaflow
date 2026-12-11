@@ -1,13 +1,13 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 export function WhyAyurvedaHelped() {
   return (
     <section className="px-6 py-24 md:py-40 bg-background">
       <div className="max-w-3xl mx-auto">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -17,10 +17,10 @@ export function WhyAyurvedaHelped() {
           <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-8 leading-tight">
             What Ayurveda Actually Helped Me Understand
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Content - Editorial Paragraphs */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -46,7 +46,7 @@ export function WhyAyurvedaHelped() {
           <p className="text-lg text-muted-foreground leading-relaxed font-light">
             You're not broken. You're just overloaded. And the path back to calm is simpler than you think.
           </p>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

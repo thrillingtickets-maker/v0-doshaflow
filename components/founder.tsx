@@ -1,12 +1,12 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 export function Founder() {
   return (
     <section id="founder" className="px-6 py-24 md:py-32 bg-background">
       <div className="max-w-3xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -19,9 +19,9 @@ export function Founder() {
           <h1 className="font-serif text-4xl md:text-5xl font-medium text-foreground mb-6 text-balance">
             Built by someone who needed it first
           </h1>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -59,7 +59,7 @@ export function Founder() {
               anything that needs one.
             </p>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

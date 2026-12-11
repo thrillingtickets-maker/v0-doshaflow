@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { ArrowRight, BookOpen } from "lucide-react"
 
 export function GuidesHero() {
@@ -19,7 +19,7 @@ export function GuidesHero() {
       />
 
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
@@ -50,9 +50,9 @@ export function GuidesHero() {
               Read the Beginner's Guide
             </Link>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.1 }}
@@ -68,7 +68,7 @@ export function GuidesHero() {
               className="object-cover"
             />
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

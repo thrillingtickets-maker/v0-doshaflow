@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { ClipboardList, CalendarClock, BookOpen, Sparkles, Stethoscope, AlertTriangle } from "lucide-react"
 
 const steps = [
@@ -35,7 +35,7 @@ export function SafetyFramework() {
   return (
     <section id="how-it-works" className="px-6 py-24 md:py-32 bg-background">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -52,13 +52,13 @@ export function SafetyFramework() {
             A transparent, repeatable process — so you always know where guidance
             comes from and where its limits are.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-12">
           {steps.map((step, index) => {
             const Icon = step.icon
             return (
-              <motion.div
+              <m.div
                 key={step.title}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -78,12 +78,12 @@ export function SafetyFramework() {
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {step.description}
                 </p>
-              </motion.div>
+              </m.div>
             )
           })}
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -96,7 +96,7 @@ export function SafetyFramework() {
             professional</strong> before making significant changes involving
             supplements, medications, or health conditions.
           </p>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

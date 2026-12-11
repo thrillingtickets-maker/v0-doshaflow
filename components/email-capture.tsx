@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 
 export function EmailCapture() {
@@ -36,7 +36,7 @@ export function EmailCapture() {
 
   return (
     <section className="px-6 py-24 md:py-32 bg-background/50">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -74,29 +74,29 @@ export function EmailCapture() {
 
         {/* Status Messages */}
         {status === "success" && (
-          <motion.p
+          <m.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="mt-4 text-sm text-green-600"
           >
             Thank you. You'll hear from us soon.
-          </motion.p>
+          </m.p>
         )}
         {status === "error" && (
-          <motion.p
+          <m.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="mt-4 text-sm text-red-600"
           >
             Something went wrong. Please try again.
-          </motion.p>
+          </m.p>
         )}
 
         {/* Privacy Note */}
         <p className="text-xs text-muted-foreground/60 mt-6 font-light">
           We respect your inbox. No spam, no aggressive marketing.
         </p>
-      </motion.div>
+      </m.div>
     </section>
   )
 }

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Plus, Minus } from "lucide-react"
 import { guidesFaqs } from "./guides-data"
 
@@ -11,7 +11,7 @@ export function GuidesFaq() {
   return (
     <section id="faq" className="px-6 py-20 md:py-28">
       <div className="max-w-3xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -24,7 +24,7 @@ export function GuidesFaq() {
           <h2 className="font-serif text-4xl md:text-5xl font-medium text-foreground text-balance">
             Ayurveda questions, answered
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="space-y-3">
           {guidesFaqs.map((item, index) => {

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Check } from "lucide-react"
 
 export function GuidesEmailSignup() {
@@ -36,7 +36,7 @@ export function GuidesEmailSignup() {
   return (
     <section className="px-6 py-20 md:py-28 bg-secondary/30">
       <div className="max-w-4xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -100,7 +100,7 @@ export function GuidesEmailSignup() {
               Educational wellness content, not medical advice.
             </p>
           </form>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

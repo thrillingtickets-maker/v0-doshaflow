@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import Link from "next/link"
 import { getAllPosts } from "@/lib/posts"
 import { parsePostDate, formatPostDate } from "@/lib/dates"
@@ -20,7 +20,7 @@ export function LatestArticles() {
   return (
     <section className="px-6 py-24 md:py-32 bg-muted/30">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -33,13 +33,13 @@ export function LatestArticles() {
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
             Fresh from the journal — our most recent guides on doshas, digestion, sleep, and everything in between.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {latest.map((post, index) => {
             const accent = getCategoryColor(post.category)
             return (
-              <motion.article
+              <m.article
                 key={post.slug}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -76,7 +76,7 @@ export function LatestArticles() {
                 >
                   Read more →
                 </Link>
-              </motion.article>
+              </m.article>
             )
           })}
         </div>

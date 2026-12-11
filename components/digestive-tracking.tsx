@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 const digestiveStats = [
   { label: "Energy Level", value: 72, trend: "up" },
@@ -18,7 +18,7 @@ export function DigestiveTracking() {
   return (
     <section className="px-6 py-24 md:py-32 bg-secondary/30">
       <div className="max-w-6xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -34,10 +34,10 @@ export function DigestiveTracking() {
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
             Learn to notice how different foods affect your digestion, energy, and overall wellbeing. Spot patterns and make informed choices about what you eat.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-2 gap-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -58,7 +58,7 @@ export function DigestiveTracking() {
                     </span>
                   </div>
                   <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <motion.div
+                    <m.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${stat.value}%` }}
                       viewport={{ once: true }}
@@ -83,9 +83,9 @@ export function DigestiveTracking() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -95,7 +95,7 @@ export function DigestiveTracking() {
             <h3 className="font-serif text-xl font-medium text-foreground mb-6">Recent Logs</h3>
             <div className="space-y-4">
               {recentLogs.map((log, index) => (
-                <motion.div
+                <m.div
                   key={log.time}
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -111,14 +111,14 @@ export function DigestiveTracking() {
                   </div>
                   <p className="font-medium text-foreground text-sm">{log.meal}</p>
                   <p className="text-xs text-muted-foreground mt-1">Energy: {log.energy}</p>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
             <button className="w-full mt-6 py-3 text-sm font-medium text-primary border border-primary/20 rounded-full hover:bg-primary/5 transition-colors">
               Log a meal
             </button>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
