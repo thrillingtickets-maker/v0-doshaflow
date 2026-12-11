@@ -8,6 +8,7 @@ export type AnalyticsEvent =
   | "quiz_result_view"
   | "email_capture_view"
   | "email_capture_submit"
+  | "kit_offer_click"
 
 type PropertyValue = string | number | boolean | null | undefined
 export type EventProperties = Record<string, PropertyValue>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { trackEvent, getAttribution, sanitizeSourceSlug } from "@/lib/analytics"
 import { DOSHA_NAMES, DOSHA_PATTERN, DOSHA_PLAN, type DoshaKey } from "@/lib/dosha-plan"
 import { classifyDoshaResult } from "@/lib/dosha-result"
+import { KIT_PRICE } from "@/lib/kit"
 
 const questions = [
   // PHYSICAL CONSTITUTION
@@ -348,6 +349,19 @@ function getResult(v: number, p: number, k: number) {
   return { type, vPct, pPct, kPct, result: results[type] }
 }
 
+// One line under the kit offer, matched to the quiz result. Every kit has all
+// three guides, so dual and tridoshic results are told which ones to start with.
+function kitOfferLine(type: string): string {
+  const names: Record<string, string> = { V: "Vata", P: "Pitta", K: "Kapha" }
+  if (type === "T") {
+    return "You get all three guides, so you can follow whichever dosha needs the most attention this season."
+  }
+  if (type.length === 2) {
+    return `Start with the ${names[type[0]]} and ${names[type[1]]} guides, then use the notes on combining your types.`
+  }
+  return `A 7-day meal guide, shopping list, daily routine and movement sessions written for ${names[type] ?? "your type"}.`
+}
+
 export default function QuizPage() {
   const [showIntro, setShowIntro] = useState(true)
   const [current, setCurrent] = useState(0)
@@ -559,6 +573,13 @@ export default function QuizPage() {
         .kit-cta p { opacity: 0.88; font-size: 0.9rem; margin-bottom: 1.25rem; }
         .email-row { display: flex; gap: 0.5rem; max-width: 400px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
         .email-input { flex: 1; min-width: 200px; padding: 0.7rem 1rem; border-radius: 2rem; border: none; font-size: 0.9rem; outline: none; background: white; color: #2c2218; font-family: inherit; }
+        .kit-offer { background: white; border: 2px solid #b5763a; border-radius: 1.25rem; padding: 1.75rem; text-align: center; margin-bottom: 1rem; }
+        .kit-offer-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7a5c3e; margin-bottom: 0.5rem; }
+        .kit-offer h3 { font-size: 1.3rem; font-weight: 800; color: #3d2e1e; margin-bottom: 0.5rem; }
+        .kit-offer p { font-size: 0.9rem; line-height: 1.6; color: #5a4a3a; margin: 0 auto 1.25rem; max-width: 460px; }
+        .kit-offer-btn { display: inline-block; color: white; font-weight: 700; font-size: 0.95rem; padding: 0.8rem 1.5rem; border-radius: 2rem; text-decoration: none; }
+        .kit-offer-btn:hover { opacity: 0.9; }
+        .kit-offer-note { font-size: 0.78rem; color: #7a6a58; margin: 0.75rem 0 0; }
         .kit-btn { background: white; font-weight: 700; font-size: 0.88rem; padding: 0.7rem 1.25rem; border-radius: 2rem; border: none; cursor: pointer; white-space: nowrap; font-family: inherit; }
         .privacy-note { font-size: 0.72rem; opacity: 0.6; margin-top: 0.75rem; }
         .success-note { font-size: 1rem; font-weight: 600; padding: 0.5rem; }
@@ -868,6 +889,21 @@ export default function QuizPage() {
               <p className="result-disclaimer">
                 Your result describes traditional Ayurvedic tendencies for education and self-understanding. It is not a medical assessment or diagnosis.
               </p>
+
+              <div className="kit-offer">
+                <div className="kit-offer-eyebrow">Your next step</div>
+                <h3>Get your 7-day plan for {result.title}</h3>
+                <p>{kitOfferLine(type)}</p>
+                <a
+                  href="/kit"
+                  className="kit-offer-btn"
+                  style={{ background: result.kitColor }}
+                  onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type })}
+                >
+                  See the Dosha Kit, {KIT_PRICE}
+                </a>
+                <p className="kit-offer-note">Instant PDF download. 14-day refund if it isn&apos;t useful.</p>
+              </div>
 
               <div className="kit-cta" ref={emailCtaRef} style={{ background: `linear-gradient(135deg, ${result.kitColor} 0%, ${result.kitColor}cc 100%)` }}>
                 <h3>Email me my complete DoshaFlow plan</h3>
