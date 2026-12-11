@@ -45,7 +45,7 @@ export const postLastModified: Record<string, string> = {
   "ayurvedic-seasonal-eating": "2026-11-30",
   "ayurvedic-skin-guide": "2026-10-02",
   "ayurvedic-spring-cleanse": "2026-10-08",
-  "ayurvedic-tea-guide": "2026-11-10",
+  "ayurvedic-tea-guide": "2026-12-11",
   "ayurvedic-weight-loss": "2026-11-30",
   "best-ayurvedic-tea-anxiety": "2026-12-11",
   "best-ayurvedic-tea-digestion": "2026-05-31",
