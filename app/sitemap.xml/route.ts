@@ -21,6 +21,7 @@ export async function GET() {
     { loc: "https://www.doshaflow.com/guides", priority: "0.9" },
     { loc: "https://www.doshaflow.com/journal", priority: "0.9" },
     { loc: "https://www.doshaflow.com/samples", priority: "0.7" },
+    { loc: "https://www.doshaflow.com/kit", priority: "0.8" },
     { loc: "https://www.doshaflow.com/vata", priority: "0.8" },
     { loc: "https://www.doshaflow.com/pitta", priority: "0.8" },
     { loc: "https://www.doshaflow.com/kapha", priority: "0.8" },
