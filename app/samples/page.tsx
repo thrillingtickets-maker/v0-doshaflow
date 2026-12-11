@@ -6,25 +6,6 @@ import { Footer } from "@/components/footer"
 
 export default function SamplesPage() {
   const [activeDosha, setActiveDosha] = useState<"vata" | "pitta" | "kapha">("vata")
-  const [emailValues, setEmailValues] = useState({ vata: "", pitta: "", kapha: "" })
-  const [successStates, setSuccessStates] = useState({ vata: false, pitta: false, kapha: false })
-  const [loadingStates, setLoadingStates] = useState({ vata: false, pitta: false, kapha: false })
-
-  async function submitEmail(dosha: "vata" | "pitta" | "kapha") {
-    const email = emailValues[dosha].trim()
-    if (!email || !email.includes("@")) return
-    setLoadingStates(s => ({ ...s, [dosha]: true }))
-    try {
-      await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      })
-      setSuccessStates(s => ({ ...s, [dosha]: true }))
-    } catch {
-      setLoadingStates(s => ({ ...s, [dosha]: false }))
-    }
-  }
 
   return (
     <>
@@ -92,6 +73,7 @@ export default function SamplesPage() {
         .email-input { flex: 1; min-width: 200px; padding: 0.75rem 1.1rem; border-radius: 2rem; border: none; font-size: 0.92rem; outline: none; background: white; color: #2c2218; }
         .btn-unlock { background: #c8843a; color: white; font-weight: 700; font-size: 0.9rem; padding: 0.75rem 1.5rem; border-radius: 2rem; border: none; cursor: pointer; white-space: nowrap; }
         .btn-unlock:hover { background: #b5732a; }
+        a.btn-unlock { display: inline-block; text-decoration: none; }
         .privacy-note { font-size: 0.75rem; opacity: 0.6; margin-top: 0.75rem; }
         .success-msg { font-size: 1.05rem; font-weight: 600; padding: 1rem; }
         .other-doshas { max-width: 860px; margin: 3rem auto 0; padding: 0 2rem 4rem; }
@@ -126,35 +108,35 @@ export default function SamplesPage() {
           <p>Every DoshaFlow report is built for your constitution. Here's a preview of what Vata, Pitta, and Kapha members receive — meal guides, movement, and daily rituals tailored to how your body actually works.</p>
         </div>
 
-        {/* WHAT PEOPLE USUALLY NOTICE SECTION */}
+        {/* WHAT'S IN A TYPICAL WEEK SECTION */}
         <div className="outcomes-section">
           <div className="outcomes-header">
-            <h2>What People Usually Notice</h2>
+            <h2>What's in a Typical Week</h2>
           </div>
           <div className="outcomes-grid">
             <div className="outcome-card">
-              <div className="outcome-headline">Better digestion within 2 weeks</div>
-              <div className="outcome-description">Most people notice more regular, comfortable digestion after following their dosha food plan for 14 days.</div>
+              <div className="outcome-headline">Three simple meals a day</div>
+              <div className="outcome-description">Warm, home-cooked weeknight recipes built around your type, with swaps for vegetarian, vegan and gluten-free.</div>
             </div>
             <div className="outcome-card">
-              <div className="outcome-headline">Deeper sleep</div>
-              <div className="outcome-description">Matching your sleep timing to your dosha type is one of the fastest-acting changes in the protocol.</div>
+              <div className="outcome-headline">One shopping trip</div>
+              <div className="outcome-description">A single list for the whole week, so you shop once on Sunday and cook from it all week.</div>
             </div>
             <div className="outcome-card">
-              <div className="outcome-headline">Less bloating</div>
-              <div className="outcome-description">Understanding your digestive type removes the guesswork from which foods are actually causing the problem.</div>
+              <div className="outcome-headline">20 to 30 minutes of movement</div>
+              <div className="outcome-description">Seven short sessions paced for your type: some slow and held, some strong, one simple walk.</div>
             </div>
             <div className="outcome-card">
-              <div className="outcome-headline">More stable energy</div>
-              <div className="outcome-description">No more 3pm crash. Eating for your dosha stabilises blood sugar and energy through the afternoon.</div>
+              <div className="outcome-headline">A steadier daily rhythm</div>
+              <div className="outcome-description">A routine card for mornings, daytime and evenings, with regular meal times and a wind-down before bed.</div>
             </div>
             <div className="outcome-card">
-              <div className="outcome-headline">Reduced anxiety</div>
-              <div className="outcome-description">Vata types especially notice a quieter nervous system within 3-4 weeks of consistent herbs and routine.</div>
+              <div className="outcome-headline">Kitchen spices, not supplements</div>
+              <div className="outcome-description">Everyday herbs and spices that fit your type, how to cook or steep them, and a safety note for each.</div>
             </div>
             <div className="outcome-card">
-              <div className="outcome-headline">Clearer skin</div>
-              <div className="outcome-description">Skin reflects gut health. When digestion improves, skin usually follows within 4-6 weeks.</div>
+              <div className="outcome-headline">A plan for week two</div>
+              <div className="outcome-description">A Day 7 check-in and a short plan for keeping the parts that worked for you.</div>
             </div>
           </div>
         </div>
@@ -180,15 +162,15 @@ export default function SamplesPage() {
                 <div className="card-body">
                   <div className="meal-row"><div className="meal-time">Morning · 7:30am</div><div className="meal-name">Warm spiced oatmeal</div><div className="meal-desc">Rolled oats with ghee, cinnamon, cardamom, soaked raisins and a drizzle of raw honey.</div><div className="meal-tags"><span className="tag tag-green">Grounding</span><span className="tag tag-blue">Vata-pacifying</span></div></div>
                   <div className="meal-row"><div className="meal-time">Lunch · 12:30pm</div><div className="meal-name">Red lentil dal with basmati rice</div><div className="meal-desc">Soft dal with cumin, ginger, turmeric and ghee. Served warm with steamed carrots.</div><div className="meal-tags"><span className="tag tag-green">Main meal</span></div></div>
-                  <div className="meal-row"><div className="meal-time">Evening · 6:00pm</div><div className="meal-name">Kitchari with roasted root vegetables</div><div className="meal-desc">Split mung beans and rice with warming spices. Deeply settling for the nervous system.</div><div className="meal-tags"><span className="tag tag-blue">Light dinner</span></div></div>
-                  <div className="meal-row"><div className="meal-time">Bedtime · 9:30pm</div><div className="meal-name">Golden milk</div><div className="meal-desc">Warm milk with turmeric, black pepper, ashwagandha, and a pinch of nutmeg.</div></div>
+                  <div className="meal-row"><div className="meal-time">Evening · 6:00pm</div><div className="meal-name">Kitchari with roasted root vegetables</div><div className="meal-desc">Split mung beans and rice with warming spices. Simple, warm and filling.</div><div className="meal-tags"><span className="tag tag-blue">Light dinner</span></div></div>
+                  <div className="meal-row"><div className="meal-time">Bedtime · 9:30pm</div><div className="meal-name">Golden milk</div><div className="meal-desc">Warm milk with turmeric, black pepper, cinnamon, and a pinch of nutmeg.</div></div>
                 </div>
               </div>
               {/* Day 2 */}
               <div className="sample-card">
                 <div className="card-header"><div className="day-label">Day 2 · Tuesday</div><h3>Warm &amp; Steady</h3></div>
                 <div className="card-body">
-                  <div className="meal-row"><div className="meal-time">Morning · 7:30am</div><div className="meal-name">Stewed apple with ghee</div><div className="meal-desc">Sliced apple cooked with ghee, cinnamon and clove. Followed by a soft-boiled egg and warm herbal tea.</div><div className="meal-tags"><span className="tag tag-green">Easy digestion</span></div></div>
+                  <div className="meal-row"><div className="meal-time">Morning · 7:30am</div><div className="meal-name">Stewed apple with ghee</div><div className="meal-desc">Sliced apple cooked with ghee, cinnamon and clove. Followed by a soft-boiled egg and warm herbal tea.</div><div className="meal-tags"><span className="tag tag-green">Warm breakfast</span></div></div>
                   <div className="meal-row"><div className="meal-time">Lunch · 12:30pm</div><div className="meal-name">Vegetable soup with fresh bread</div><div className="meal-desc">Slow-cooked seasonal vegetables, bone or vegetable stock, bay leaf, black pepper.</div><div className="meal-tags"><span className="tag tag-blue">Vata-pacifying</span></div></div>
                   <div className="meal-row"><div className="meal-time">Snack · 4:00pm</div><div className="meal-name">Dates with almond butter</div><div className="meal-desc">3–4 medjool dates with almond butter. Steadies Vata energy in the late afternoon dip.</div><div className="meal-tags"><span className="tag tag-green">Energy bridge</span></div></div>
                   <div className="meal-row"><div className="meal-time">Evening · 6:00pm</div><div className="meal-name">Sesame noodles with sautéed greens</div><div className="meal-desc">Rice noodles, toasted sesame oil, tamari, wilted spinach, ginger, and toasted sesame seeds.</div></div>
@@ -198,20 +180,20 @@ export default function SamplesPage() {
               <div className="sample-card">
                 <div className="card-header"><div className="day-label">Day 3 · Wednesday</div><h3>Rest &amp; Restore</h3></div>
                 <div className="card-body">
-                  <div className="meal-row"><div className="meal-time">Morning · 7:30am</div><div className="meal-name">Warm rice porridge (congee)</div><div className="meal-desc">Slow-cooked white rice with ginger, sesame oil, spring onion. Light on the digestive system.</div><div className="meal-tags"><span className="tag tag-green">Digestive reset</span></div></div>
-                  <div className="meal-row"><div className="meal-time">Lunch · 12:30pm</div><div className="meal-name">Mung bean kitchari</div><div className="meal-desc">Whole mung beans, basmati rice, cumin seeds, mustard seeds, turmeric, and a generous amount of ghee.</div><div className="meal-tags"><span className="tag tag-blue">Cleansing</span><span className="tag tag-green">Balancing</span></div></div>
+                  <div className="meal-row"><div className="meal-time">Morning · 7:30am</div><div className="meal-name">Warm rice porridge (congee)</div><div className="meal-desc">Slow-cooked white rice with ginger, sesame oil, spring onion. A light, warm start.</div><div className="meal-tags"><span className="tag tag-green">Light breakfast</span></div></div>
+                  <div className="meal-row"><div className="meal-time">Lunch · 12:30pm</div><div className="meal-name">Mung bean kitchari</div><div className="meal-desc">Whole mung beans, basmati rice, cumin seeds, mustard seeds, turmeric, and a generous amount of ghee.</div><div className="meal-tags"><span className="tag tag-blue">One pot</span><span className="tag tag-green">Main meal</span></div></div>
                   <div className="meal-row"><div className="meal-time">Evening · 6:00pm</div><div className="meal-name">Stuffed sweet potato</div><div className="meal-desc">Baked sweet potato with black beans, sautéed greens, tahini, cumin and lime.</div><div className="meal-tags"><span className="tag tag-green">Grounding</span></div></div>
                 </div>
               </div>
               {/* Days 4-7 locked */}
               <div className="locked-card">
                 <div className="locked-content">
-                  <div style={{background:"#f5f0e8",padding:"1rem 1.25rem 0.75rem",borderBottom:"1px solid #e0d8cc"}}><div style={{fontSize:"0.7rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7a5c3e",marginBottom:"0.2rem"}}>Days 4–7</div><div style={{fontSize:"1rem",fontWeight:700,color:"#3d2e1e"}}>Sustain &amp; Thrive</div></div>
+                  <div style={{background:"#f5f0e8",padding:"1rem 1.25rem 0.75rem",borderBottom:"1px solid #e0d8cc"}}><div style={{fontSize:"0.7rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7a5c3e",marginBottom:"0.2rem"}}>Days 4–7</div><div style={{fontSize:"1rem",fontWeight:700,color:"#3d2e1e"}}>Simple, Hearty &amp; Spiced</div></div>
                   <div style={{padding:"1rem 1.25rem"}}>
-                    <div style={{marginBottom:"0.7rem",fontSize:"0.85rem",color:"#7a6a58"}}>Day 4 — Digestive fire reset with warming kitchari breakfast, spiced lentil lunch, ginger broth evening</div>
-                    <div style={{marginBottom:"0.7rem",fontSize:"0.85rem",color:"#7a6a58"}}>Day 5 — Protein focus: soaked almonds, egg dishes, well-cooked meats for Vata strength</div>
-                    <div style={{marginBottom:"0.7rem",fontSize:"0.85rem",color:"#7a6a58"}}>Day 6 — Herbal integration: teas, churnas, and the daily supplement routine</div>
-                    <div style={{fontSize:"0.85rem",color:"#7a6a58"}}>Day 7 — Weekly reset meal and planning your second week</div>
+                    <div style={{marginBottom:"0.7rem",fontSize:"0.85rem",color:"#7a6a58"}}>Day 4 — Keep It Simple: one big pot of kitchari, eaten two ways</div>
+                    <div style={{marginBottom:"0.7rem",fontSize:"0.85rem",color:"#7a6a58"}}>Day 5 — Build &amp; Fuel: eggs or tofu, a hearty stew, baked salmon or tofu with roasted roots</div>
+                    <div style={{marginBottom:"0.7rem",fontSize:"0.85rem",color:"#7a6a58"}}>Day 6 — Spice Rack Day: baked pears, coconut vegetable curry, pumpkin soup</div>
+                    <div style={{fontSize:"0.85rem",color:"#7a6a58"}}>Day 7 — Look Back, Plan Ahead: a slow brunch and planning your second week</div>
                   </div>
                 </div>
                 <div className="locked-overlay"><div className="lock-icon">🔒</div><div className="locked-label">Days 4–7 included in your full kit</div></div>
@@ -228,7 +210,7 @@ export default function SamplesPage() {
               <div className="sample-card">
                 <div className="card-header"><div className="day-label">Session 1 · Morning Grounding</div><h3>Root &amp; Settle — 30 min</h3></div>
                 <div className="card-body">
-                  <div className="meal-row"><div className="yoga-time">Opening · 5 min</div><div className="meal-name">Seated breath awareness</div><div className="meal-desc">Three rounds of slow diaphragmatic breathing (4 counts in, 6 counts out). Settles scattered Vata mind.</div></div>
+                  <div className="meal-row"><div className="yoga-time">Opening · 5 min</div><div className="meal-name">Seated breath awareness</div><div className="meal-desc">Three rounds of slow diaphragmatic breathing (4 counts in, 6 counts out). A slow start to the session.</div></div>
                   <div className="meal-row"><div className="yoga-time">Main Practice · 20 min</div><div className="meal-name">Grounding flow sequence</div>
                     <div className="pose-list">
                       <div className="pose-item"><span className="pose-name">Mountain Pose (Tadasana)</span><span className="pose-duration">1 min</span></div>
@@ -245,7 +227,7 @@ export default function SamplesPage() {
               <div className="sample-card">
                 <div className="card-header"><div className="day-label">Session 2 · Midweek Reset</div><h3>Slow Flow — 25 min</h3></div>
                 <div className="card-body">
-                  <div className="meal-row"><div className="yoga-time">Opening · 5 min</div><div className="meal-name">Nadi Shodhana (alternate nostril breathing)</div><div className="meal-desc">10 rounds. The single best pranayama for calming Vata's scattered nervous system.</div></div>
+                  <div className="meal-row"><div className="yoga-time">Opening · 5 min</div><div className="meal-name">Nadi Shodhana (alternate nostril breathing)</div><div className="meal-desc">10 slow rounds, sitting comfortably.</div></div>
                   <div className="meal-row"><div className="yoga-time">Main Practice · 15 min</div><div className="meal-name">Hip &amp; lower back sequence</div>
                     <div className="pose-list">
                       <div className="pose-item"><span className="pose-name">Supine knee hugs</span><span className="pose-duration">2 min</span></div>
@@ -259,10 +241,10 @@ export default function SamplesPage() {
               </div>
               {/* Session 3 */}
               <div className="sample-card">
-                <div className="card-header"><div className="day-label">Session 3 · Evening Wind-Down</div><h3>Nervous System Release — 20 min</h3></div>
+                <div className="card-header"><div className="day-label">Session 3 · Evening</div><h3>Evening Wind-Down — 20 min</h3></div>
                 <div className="card-body">
-                  <div className="meal-row"><div className="yoga-time">Opening · 3 min</div><div className="meal-name">Abhyanga self-massage (optional)</div><div className="meal-desc">Warm sesame oil on feet and lower legs before the sequence. Signals safety to the nervous system.</div></div>
-                  <div className="meal-row"><div className="yoga-time">Main Practice · 15 min</div><div className="meal-name">Yin sequence for sleep</div>
+                  <div className="meal-row"><div className="yoga-time">Opening · 3 min</div><div className="meal-name">Abhyanga self-massage (optional)</div><div className="meal-desc">Warm sesame oil on feet and lower legs before the sequence. A slow, warm start to the evening.</div></div>
+                  <div className="meal-row"><div className="yoga-time">Main Practice · 15 min</div><div className="meal-name">Yin sequence for the evening</div>
                     <div className="pose-list">
                       <div className="pose-item"><span className="pose-name">Dragon pose (hip flexor)</span><span className="pose-duration">3 min each side</span></div>
                       <div className="pose-item"><span className="pose-name">Caterpillar (seated forward fold)</span><span className="pose-duration">4 min</span></div>
@@ -270,7 +252,7 @@ export default function SamplesPage() {
                       <div className="pose-item"><span className="pose-name">Savasana</span><span className="pose-duration">5 min</span></div>
                     </div>
                   </div>
-                  <div className="meal-row"><div className="yoga-time">Kit Add-On</div><div className="meal-desc">Full kit includes a 7-session progression, weekly walks protocol, breath practices for anxiety, and a playlist for each session.</div><div className="meal-tags" style={{marginTop:"0.4rem"}}><span className="tag tag-green">7 sessions total</span><span className="tag tag-blue">Audio included</span></div></div>
+                  <div className="meal-row"><div className="yoga-time">Kit Add-On</div><div className="meal-desc">Full kit includes 7 sessions: strong and steady legs, a weekly walk, hips and back, and a Sunday slow flow.</div><div className="meal-tags" style={{marginTop:"0.4rem"}}><span className="tag tag-green">7 sessions total</span><span className="tag tag-blue">20–30 min each</span></div></div>
                 </div>
               </div>
               {/* Sessions 4-7 locked */}
@@ -278,10 +260,10 @@ export default function SamplesPage() {
                 <div className="locked-content">
                   <div style={{background:"#f5f0e8",padding:"1rem 1.25rem 0.75rem",borderBottom:"1px solid #e0d8cc"}}><div style={{fontSize:"0.7rem",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"#7a5c3e",marginBottom:"0.2rem"}}>Sessions 4–7</div><div style={{fontSize:"1rem",fontWeight:700,color:"#3d2e1e"}}>Full Movement Program</div></div>
                   <div style={{padding:"1rem 1.25rem"}}>
-                    <div style={{marginBottom:"0.6rem",fontSize:"0.83rem",color:"#7a6a58"}}>Session 4 — Building heat safely: warming flow for cold, stiff Vata joints</div>
-                    <div style={{marginBottom:"0.6rem",fontSize:"0.83rem",color:"#7a6a58"}}>Session 5 — Walking protocol: 30-min grounding walk with breath timing</div>
-                    <div style={{marginBottom:"0.6rem",fontSize:"0.83rem",color:"#7a6a58"}}>Session 6 — Strength for Vata: resistance work that grounds without depleting</div>
-                    <div style={{fontSize:"0.83rem",color:"#7a6a58"}}>Session 7 — Weekly integration and building your 30-day routine</div>
+                    <div style={{marginBottom:"0.6rem",fontSize:"0.83rem",color:"#7a6a58"}}>Session 4 — Strong &amp; Steady Legs: chair pose, warriors and slow squats</div>
+                    <div style={{marginBottom:"0.6rem",fontSize:"0.83rem",color:"#7a6a58"}}>Session 5 — Weekly Walk: 30 minutes at a talking pace</div>
+                    <div style={{marginBottom:"0.6rem",fontSize:"0.83rem",color:"#7a6a58"}}>Session 6 — Hips &amp; Back: lunges, pigeon, bridge and twists</div>
+                    <div style={{fontSize:"0.83rem",color:"#7a6a58"}}>Session 7 — Sunday Slow Flow: half-speed sun salutations and a long rest</div>
                   </div>
                 </div>
                 <div className="locked-overlay"><div className="lock-icon">🔒</div><div className="locked-label">Sessions 4–7 in your full kit</div></div>
@@ -291,17 +273,10 @@ export default function SamplesPage() {
             {/* VATA EMAIL CTA */}
             <div className="unlock-cta">
               <div className="unlock-box" style={{background:"linear-gradient(135deg, #4a6741 0%, #354e2d 100%)"}}>
-                <h3>Get your full personalized Vata kit</h3>
-                <p>All 7 days of meals, 7 movement sessions, daily rituals, herbal recommendations, and your dosha breakdown — tailored to you.</p>
-                {!successStates.vata ? (
-                  <div className="email-row">
-                    <input type="email" className="email-input" placeholder="Your email address" value={emailValues.vata} onChange={e => setEmailValues(s => ({...s, vata: e.target.value}))} />
-                    <button className="btn-unlock" onClick={() => submitEmail("vata")} disabled={loadingStates.vata}>{loadingStates.vata ? "..." : "Get the Full Kit →"}</button>
-                  </div>
-                ) : (
-                  <div className="success-msg">✓ You're on the list. Full kit coming your way.</div>
-                )}
-                <p className="privacy-note">No spam. Just your report. Unsubscribe anytime.</p>
+                <h3>Get the full Dosha Kit</h3>
+                <p>All 7 days of meals, 7 movement sessions, a daily routine card and kitchen spice notes. $24, instant PDF, all three doshas included.</p>
+                <a className="btn-unlock" href="/kit">See the Dosha Kit →</a>
+                <p className="privacy-note">Instant PDF download. 14-day refund if it isn't useful.</p>
               </div>
             </div>
 
@@ -312,15 +287,15 @@ export default function SamplesPage() {
                 <div className="dp-card dp-pitta" style={{cursor:"pointer"}} onClick={() => setActiveDosha("pitta")}>
                   <div className="dp-label">Pitta · Fire + Water</div>
                   <div className="dp-title">Cool, Calm &amp; Focused</div>
-                  <div className="dp-desc">Prone to heat, inflammation, and burnout. The Pitta report centers cooling foods and movement that channels fire without burning out.</div>
+                  <div className="dp-desc">Runs hot and driven. The Pitta guide centers cooling foods and movement that stays strong without turning into a competition.</div>
                   <ul className="dp-items"><li>Coconut, cucumber, fennel, coriander</li><li>Moon salutations over sun salutations</li><li>Sitali cooling breath practice</li></ul>
                   <div className="dp-locked-bar">Click to preview Pitta report →</div>
                 </div>
                 <div className="dp-card dp-kapha" style={{cursor:"pointer"}} onClick={() => setActiveDosha("kapha")}>
                   <div className="dp-label">Kapha · Earth + Water</div>
                   <div className="dp-title">Light, Warm &amp; Moving</div>
-                  <div className="dp-desc">Prone to heaviness and sluggishness. The Kapha report uses stimulating foods and vigorous daily movement to create fire and energy.</div>
-                  <ul className="dp-items"><li>Millet, buckwheat, ginger, black pepper</li><li>Brisk morning walks before eating</li><li>Kapalabhati breath to clear and energize</li></ul>
+                  <div className="dp-desc">Steady and easygoing. The Kapha guide uses lighter, well-spiced food and brisk daily movement to keep things moving.</div>
+                  <ul className="dp-items"><li>Millet, buckwheat, ginger, black pepper</li><li>Brisk morning walks before eating</li><li>A strength circuit and a dance session</li></ul>
                   <div className="dp-locked-bar">Click to preview Kapha report →</div>
                 </div>
               </div>
@@ -336,31 +311,24 @@ export default function SamplesPage() {
                 <div className="dp-card dp-pitta">
                   <div className="dp-label">Pitta · 7-Day Meal Guide Preview</div>
                   <div className="dp-title">Cool, Calm &amp; Nourishing</div>
-                  <div className="dp-desc">Pitta runs hot. Your report centers cooling foods, moderate protein, and anti-inflammatory ingredients to balance fire without suppressing it.</div>
-                  <ul className="dp-items"><li>Coconut and cucumber-based cooling breakfasts</li><li>Leafy green salads with lime (allowed for Pitta)</li><li>Basmati rice, fennel, coriander, and sweet vegetables</li><li>Avoiding nightshades, chili, vinegar, and fermented foods</li><li>Pomegranate, coconut water, and rose-based herbal teas</li></ul>
-                  <div className="dp-locked-bar">🔒 Full 7-day guide in your Pitta report</div>
+                  <div className="dp-desc">Pitta runs hot. Your guide centers cooling, fresh food and a real lunch break, every day of the week.</div>
+                  <ul className="dp-items"><li>Coconut and cucumber-based cooling breakfasts</li><li>Leafy green salads with lime (allowed for Pitta)</li><li>Basmati rice, fennel, coriander, and sweet vegetables</li><li>Going easy on very spicy, fried and salty food</li><li>Fennel, mint and coriander seed tea</li></ul>
+                  <div className="dp-locked-bar">🔒 Full 7-day guide in the Dosha Kit</div>
                 </div>
                 <div className="dp-card dp-pitta">
                   <div className="dp-label">Pitta · Movement Guide Preview</div>
                   <div className="dp-title">Release Without Pushing</div>
-                  <div className="dp-desc">Pittas tend to over-exercise and push too hard. Your movement guide channels fire productively while preventing burnout from intensity.</div>
-                  <ul className="dp-items"><li>Moon salutations over sun salutations</li><li>Swimming, cycling, and nature walks (not competitive runs)</li><li>Twisting poses to wring out stored heat in the liver and gut</li><li>Sitali breath (cooling pranayama) before and after sessions</li><li>Mandatory rest days built into the schedule</li></ul>
-                  <div className="dp-locked-bar">🔒 Full 7-session guide in your Pitta report</div>
+                  <div className="dp-desc">Pittas tend to push too hard. Your movement guide keeps effort around 7 out of 10 and leaves a little in the tank.</div>
+                  <ul className="dp-items"><li>Moon salutations over sun salutations</li><li>Swimming, cycling, and nature walks (not competitive runs)</li><li>A hips and shoulders session with gentle twists</li><li>Sitali breath, a cooling breathing practice</li><li>Strength without the ego, plus an evening walk</li></ul>
+                  <div className="dp-locked-bar">🔒 Full 7-session guide in the Dosha Kit</div>
                 </div>
               </div>
               <div className="unlock-cta" style={{padding:0,marginTop:"1.5rem"}}>
                 <div className="unlock-box" style={{background:"linear-gradient(135deg, #9e3e22 0%, #7a2f18 100%)"}}>
-                  <h3>Get your Pitta kit</h3>
-                  <p>7-day cooling meal guide, movement sessions built for fire types, and Pitta-specific herbal and ritual recommendations.</p>
-                  {!successStates.pitta ? (
-                    <div className="email-row">
-                      <input type="email" className="email-input" placeholder="Your email address" value={emailValues.pitta} onChange={e => setEmailValues(s => ({...s, pitta: e.target.value}))} />
-                      <button className="btn-unlock" onClick={() => submitEmail("pitta")} disabled={loadingStates.pitta}>{loadingStates.pitta ? "..." : "Join the Waitlist →"}</button>
-                    </div>
-                  ) : (
-                    <div className="success-msg">✓ You're on the list. Your Pitta kit is coming.</div>
-                  )}
-                  <p className="privacy-note">No spam. Just your report.</p>
+                  <h3>Get the Dosha Kit</h3>
+                  <p>7-day cooling meal guide, 7 movement sessions, a daily routine card and kitchen spice notes. $24, all three doshas included.</p>
+                  <a className="btn-unlock" href="/kit">See the Dosha Kit →</a>
+                  <p className="privacy-note">Instant PDF download. 14-day refund if it isn't useful.</p>
                 </div>
               </div>
             </div>
@@ -375,31 +343,24 @@ export default function SamplesPage() {
                 <div className="dp-card dp-kapha">
                   <div className="dp-label">Kapha · 7-Day Meal Guide Preview</div>
                   <div className="dp-title">Light, Warm &amp; Stimulating</div>
-                  <div className="dp-desc">Kapha runs cool and slow. Your report uses light, dry, spiced foods to kindle digestive fire and prevent the sluggishness Kaphas are prone to.</div>
-                  <ul className="dp-items"><li>Light grains: millet, buckwheat, barley over wheat and rice</li><li>Strong spices: black pepper, ginger, mustard seed, fenugreek</li><li>Bitter greens, legumes, and astringent vegetables</li><li>Avoiding dairy, sugar, cold foods, and heavy oils</li><li>Honey (the only sweetener that doesn't aggravate Kapha)</li></ul>
-                  <div className="dp-locked-bar">🔒 Full 7-day guide in your Kapha report</div>
+                  <div className="dp-desc">Kapha runs cool and steady. Your guide uses lighter, brighter, warmly spiced meals across the week.</div>
+                  <ul className="dp-items"><li>Light grains: millet, buckwheat, barley and quinoa</li><li>Warm spices: black pepper, ginger, mustard seed, cumin</li><li>Bitter greens, legumes, and astringent vegetables</li><li>Going easy on heavy, fried and very sweet food</li><li>Ginger tea at bedtime</li></ul>
+                  <div className="dp-locked-bar">🔒 Full 7-day guide in the Dosha Kit</div>
                 </div>
                 <div className="dp-card dp-kapha">
                   <div className="dp-label">Kapha · Movement Guide Preview</div>
                   <div className="dp-title">Move Every Day, Vary It</div>
-                  <div className="dp-desc">Kaphas need consistent movement more than any other type — vigorous enough to generate heat and break stagnation.</div>
-                  <ul className="dp-items"><li>Brisk morning walks before breakfast (essential for Kapha)</li><li>Dynamic sun salutations and vinyasa flow</li><li>Kapalabhati breath (bellows breathing) to clear congestion</li><li>Strength training to counter Kapha's tendency toward weight gain</li><li>Cold water exposure as a morning wake-up tool</li></ul>
-                  <div className="dp-locked-bar">🔒 Full 7-session guide in your Kapha report</div>
+                  <div className="dp-desc">Kaphas do well with movement every day, brisk enough to get the heart rate up.</div>
+                  <ul className="dp-items"><li>Brisk morning walks before breakfast (essential for Kapha)</li><li>Dynamic sun salutations and vinyasa flow</li><li>A strength circuit with squats, lunges and planks</li><li>A 20-minute dance session to a playlist you love</li><li>Twists and openers to finish the week</li></ul>
+                  <div className="dp-locked-bar">🔒 Full 7-session guide in the Dosha Kit</div>
                 </div>
               </div>
               <div className="unlock-cta" style={{padding:0,marginTop:"1.5rem"}}>
                 <div className="unlock-box" style={{background:"linear-gradient(135deg, #4a6741 0%, #354e2d 100%)"}}>
-                  <h3>Get your Kapha kit</h3>
-                  <p>7-day stimulating meal guide, daily movement sessions built for earth types, and Kapha-specific herbs and morning rituals.</p>
-                  {!successStates.kapha ? (
-                    <div className="email-row">
-                      <input type="email" className="email-input" placeholder="Your email address" value={emailValues.kapha} onChange={e => setEmailValues(s => ({...s, kapha: e.target.value}))} />
-                      <button className="btn-unlock" onClick={() => submitEmail("kapha")} disabled={loadingStates.kapha}>{loadingStates.kapha ? "..." : "Join the Waitlist →"}</button>
-                    </div>
-                  ) : (
-                    <div className="success-msg">✓ You're on the list. Your Kapha kit is coming.</div>
-                  )}
-                  <p className="privacy-note">No spam. Just your report.</p>
+                  <h3>Get the Dosha Kit</h3>
+                  <p>7-day meal guide, 7 movement sessions, a daily routine card and kitchen spice notes. $24, all three doshas included.</p>
+                  <a className="btn-unlock" href="/kit">See the Dosha Kit →</a>
+                  <p className="privacy-note">Instant PDF download. 14-day refund if it isn't useful.</p>
                 </div>
               </div>
             </div>
