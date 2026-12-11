@@ -94,6 +94,23 @@ export const CATEGORY_INTROS: Record<Category, string> = {
 }
 
 // Meta descriptions for category landing pages.
+// Page titles for the category listing pages (50-60 characters, per Rampify).
+// They say "Articles" so a listing page doesn't compete with a guide post.
+export const CATEGORY_SEO_TITLES: Record<Category, string> = {
+  Doshas: "Dosha Articles: Vata, Pitta, Kapha and Dual Types | DoshaFlow",
+  Digestion: "Ayurvedic Digestion Articles: Bloating, Gut and Agni",
+  Sleep: "Ayurvedic Sleep Articles: Insomnia and 3am Waking | DoshaFlow",
+  "Stress & Anxiety": "Ayurveda for Stress, Anxiety and Burnout: All Articles",
+  "Weight Loss": "Ayurvedic Weight Loss Articles for Every Dosha | DoshaFlow",
+  "Skin & Hair": "Ayurveda for Skin and Hair: Acne, Eczema, Hair Loss Articles",
+  "Body & Systems": "Ayurveda for Organs, Hormones and Immunity: All Articles",
+  Herbs: "Ayurvedic Herb Articles: Uses, Evidence and Safety | DoshaFlow",
+  Tea: "Ayurvedic Tea Articles: Herbal Teas for Each Dosha | DoshaFlow",
+  "Daily Practices": "Ayurvedic Daily Routine and Practice Articles | DoshaFlow",
+  Editorial: "Ayurveda and Modern Wellness: Essays and Opinion | DoshaFlow",
+  "Retreat Journal": "Retreat Journal Category: Ayurvedic Retreat Diary | DoshaFlow",
+}
+
 export const CATEGORY_META_DESCRIPTIONS: Record<Category, string> = {
   Doshas:
     "Ayurvedic dosha guides for vata, pitta, and kapha: how to identify your constitution, spot imbalances, and adjust diet and routine accordingly.",
@@ -104,16 +121,16 @@ export const CATEGORY_META_DESCRIPTIONS: Record<Category, string> = {
   "Stress & Anxiety":
     "Ayurvedic and evidence-informed guides to cortisol, burnout, and anxiety — practical ways to regulate an overstimulated nervous system.",
   "Weight Loss":
-    "Ayurvedic weight loss guides that work with your dosha — why generic diets fail, how to reset a sluggish metabolism, and what actually shifts stubborn kapha weight.",
+    "Ayurvedic weight loss guides that work with your dosha: why generic diets fail, how to reset a sluggish metabolism, and what shifts stubborn kapha weight.",
   "Skin & Hair":
-    "Ayurvedic guides to skin and hair — acne, eczema, psoriasis, and hair loss — how Ayurveda traditionally links them to internal patterns, and when to see a dermatologist.",
+    "Ayurvedic guides to acne, eczema, psoriasis and hair loss: how Ayurveda links skin and hair to internal patterns, and when to see a dermatologist instead.",
   "Body & Systems":
     "Ayurvedic guides to the body's organs and systems — heart, liver, kidneys, joints, thyroid, immunity, and hormonal health — rooted in dosha and agni.",
   Herbs:
     "Ayurvedic herb guides for shatavari, turmeric, neem, tulsi, amla, and more — what each herb does, the evidence behind it, and how to use it safely.",
   Tea: "Ayurvedic tea guides for sleep, digestion, stress, and every dosha — which blends to brew, when to drink them, and what each one does.",
   "Daily Practices":
-    "Ayurvedic daily practice guides — abhyanga self-massage, tongue scraping, oil pulling, pranayama, seasonal cleanses, and simple routines that compound over time.",
+    "Ayurvedic daily practice guides: abhyanga self-massage, tongue scraping, oil pulling, pranayama, seasonal cleanses, and simple routines that build over time.",
   Editorial:
     "Essays and commentary on Ayurveda and modern wellness — what holds up, what gets oversold, and the honest middle ground.",
   "Retreat Journal":

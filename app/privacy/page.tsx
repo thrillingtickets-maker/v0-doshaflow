@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
   title: "Privacy Policy — DoshaFlow",
-  description: "Privacy policy for DoshaFlow. Learn how we collect, use, and protect your data.",
+  description: "DoshaFlow's privacy policy: what we collect from the quiz and email list, how we use it, who processes it, how cookies are used, and your rights over your data.",
   alternates: { canonical: "https://www.doshaflow.com/privacy" },
 }
 

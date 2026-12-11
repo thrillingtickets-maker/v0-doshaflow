@@ -5,12 +5,12 @@ import { FAQ } from "@/components/faq"
 import { faqItems } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
-  title: "FAQ — DoshaFlow",
+  title: "DoshaFlow FAQ: Medical Advice, Your Data and Our Evidence",
   description:
     "Frequently asked questions about DoshaFlow: is it medical advice, who created it, how your data is used, and the evidence behind our wellness guidance.",
   alternates: { canonical: "/faq" },
   openGraph: {
-    title: "FAQ — DoshaFlow",
+    title: "DoshaFlow FAQ: Medical Advice, Your Data and Our Evidence",
     description:
       "Answers to common questions about DoshaFlow's wellness guidance, data, safety, and evidence.",
     type: "website",

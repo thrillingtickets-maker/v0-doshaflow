@@ -2,8 +2,8 @@ import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 
 export const metadata = {
-  title: 'Contact DoshaFlow',
-  description: 'Get in touch with DoshaFlow. Questions about Ayurveda, the dosha system, or DoshaFlow?',
+  title: 'Contact DoshaFlow: Questions About Ayurveda and Your Dosha',
+  description: 'Email DoshaFlow founder Alex Osborne with questions about your dosha, Ayurveda for sleep, digestion or stress, partnership ideas, or feedback on the site.',
   alternates: { canonical: "https://www.doshaflow.com/contact" },
 }
 

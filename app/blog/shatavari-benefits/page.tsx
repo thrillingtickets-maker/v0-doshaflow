@@ -16,11 +16,13 @@ const TITLE = "Shatavari: The Cooling Adaptogen for When Ashwagandha Isn't Worki
 const CATEGORY = "Herbs"
 const DATE = "June 24, 2026"
 const AUTHOR = "Alex"
+// Search result title (the H1 and article headline stay TITLE).
+const SEO_TITLE = "Shatavari Benefits: The Cooling Alternative to Ashwagandha"
 const DESCRIPTION =
-  "Shatavari is Ayurveda's most underused adaptogen. Unlike ashwagandha, it cools rather than warms. Here is what it actually does, who needs it by dosha, and how to take it."
+  "Shatavari is Ayurveda's most underused adaptogen. Unlike ashwagandha, it cools rather than warms. What it does, who needs it by dosha, and how to take it."
 
 export const metadata = {
-  title: `${TITLE} | DoshaFlow`,
+  title: SEO_TITLE,
   description: DESCRIPTION,
   alternates: {
     canonical: "https://www.doshaflow.com/blog/shatavari-benefits",
@@ -35,7 +37,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${TITLE} | DoshaFlow`,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: ["/opengraph-image"],
   },

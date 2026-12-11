@@ -10,7 +10,9 @@ import {
   slugToCategory,
   CATEGORY_INTROS,
   CATEGORY_META_DESCRIPTIONS,
+  CATEGORY_SEO_TITLES,
 } from "@/lib/categories"
+import { collectionPageJsonLd, jsonLdString, postListItems } from "@/lib/collection-schema"
 import { CATEGORY_COLORS } from "@/lib/article-colors"
 import { parsePostDate, formatPostDate } from "@/lib/dates"
 
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   if (!category) {
     return { title: "Category Not Found | DoshaFlow" }
   }
-  const title = `${category} — DoshaFlow`
+  const title = CATEGORY_SEO_TITLES[category]
   const description = CATEGORY_META_DESCRIPTIONS[category]
   const url = `${SITE}/blog/category/${slug}`
   return {
@@ -57,8 +59,16 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
 
   const otherCategories = CATEGORIES.filter((c) => c !== category)
 
+  const collectionJsonLd = collectionPageJsonLd({
+    name: CATEGORY_SEO_TITLES[category],
+    description: CATEGORY_META_DESCRIPTIONS[category],
+    url: `${SITE}/blog/category/${slug}`,
+    items: postListItems(posts),
+  })
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(collectionJsonLd) }} />
       <Navigation />
       <main style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>
         {/* Header */}

@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 export const metadata: Metadata = {
   title: "Transparency — DoshaFlow",
   description:
-    "How DoshaFlow works: our mission, founder, methodology, evidence sources, content review process, AI usage, affiliate disclosure, and product recommendation standards.",
+    "How DoshaFlow works: our mission, founder, methodology, evidence sources, content review, AI use, affiliate disclosure, and product recommendation standards.",
   openGraph: {
     title: "Transparency — DoshaFlow",
     description:

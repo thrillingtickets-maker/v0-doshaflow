@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getAllPosts } from "@/lib/posts"
-import { isCategory } from "@/lib/categories"
+import { CATEGORIES, CATEGORY_SEO_TITLES, categoryToSlug, isCategory } from "@/lib/categories"
+import { collectionPageJsonLd, jsonLdString } from "@/lib/collection-schema"
 import { BlogIndex } from "@/components/blog-index"
 import { ARTICLES_PER_PAGE } from "@/lib/blog-pagination"
 
@@ -68,5 +69,19 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 export default async function BlogPage({ searchParams }: { searchParams: SearchParams }) {
   const resolved = resolvePage(await searchParams)
   if (!resolved) notFound()
-  return <BlogIndex page={resolved.page} />
+  const collectionJsonLd = collectionPageJsonLd({
+    name: BLOG_TITLE,
+    description: BLOG_DESCRIPTION,
+    url: "https://www.doshaflow.com/blog",
+    items: CATEGORIES.map((category) => ({
+      name: CATEGORY_SEO_TITLES[category],
+      url: `https://www.doshaflow.com/blog/category/${categoryToSlug(category)}`,
+    })),
+  })
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(collectionJsonLd) }} />
+      <BlogIndex page={resolved.page} />
+    </>
+  )
 }

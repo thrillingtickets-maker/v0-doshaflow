@@ -15,17 +15,19 @@ export const dynamic = "force-dynamic"
 const TITLE = "Dopamine Detox vs. Ayurveda: Why Rest Isn't the Same as Restriction"
 const CATEGORY = "Stress & Anxiety"
 const DATE = "June 3, 2026"
+// Search result title (the H1 and article headline stay TITLE).
+const SEO_TITLE = "Dopamine Detox vs. Ayurveda: Why Rest Isn't Restriction"
 const DESCRIPTION =
-  "Dopamine detox and Ayurveda both address overstimulation, but their frameworks are completely different. Ayurveda targets the dosha root cause. Here's how to use both intelligently."
+  "Dopamine detox and Ayurveda both tackle overstimulation, but in very different ways. Ayurveda targets the dosha root cause. Here is how to use both well."
 
 export const metadata = {
-  title: `${TITLE} | DoshaFlow`,
+  title: SEO_TITLE,
   description: DESCRIPTION,
   alternates: {
     canonical: "https://www.doshaflow.com/blog/dopamine-detox-vs-ayurveda",
   },
   openGraph: {
-    title: `${TITLE} | DoshaFlow`,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     type: "article",
     url: "https://www.doshaflow.com/blog/dopamine-detox-vs-ayurveda",
@@ -34,7 +36,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${TITLE} | DoshaFlow`,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
