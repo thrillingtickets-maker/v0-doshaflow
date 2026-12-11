@@ -320,7 +320,7 @@ const nextConfig = {
       },
       {
         source: '/blog/protein-sources-doshas',
-        destination: '/blog/eating-for-your-dosha',
+        destination: '/dosha-diets',
         permanent: true,
       },
       {
@@ -626,6 +626,23 @@ const nextConfig = {
       {
         source: '/blog/kapha-pacifying-foods',
         destination: '/blog/kapha-diet-plan',
+        permanent: true,
+      },
+      // Duplicate-content merges (Dec 2026): each page's unique sections now
+      // live on the page it overlapped with.
+      {
+        source: '/blog/ayurveda-and-sex',
+        destination: '/blog/ayurveda-sex',
+        permanent: true,
+      },
+      {
+        source: '/blog/best-tea-for-stress',
+        destination: '/blog/best-ayurvedic-tea-anxiety',
+        permanent: true,
+      },
+      {
+        source: '/blog/eating-for-your-dosha',
+        destination: '/dosha-diets',
         permanent: true,
       },
     ]

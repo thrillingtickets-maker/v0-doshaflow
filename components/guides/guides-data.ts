@@ -21,7 +21,6 @@ export const collections: GuideCollection[] = [
     links: [
       { title: "Start Here", href: "/start-here" },
       { title: "Vata, Pitta & Kapha Explained", href: "/blog/vata-pitta-kapha-explained" },
-      { title: "Eating for Your Dosha", href: "/blog/eating-for-your-dosha" },
       { title: "The Dosha Diet Guide", href: "/dosha-diets" },
     ],
   },
