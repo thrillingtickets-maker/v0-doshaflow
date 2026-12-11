@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 import Link from "next/link"
 import { ArrowRight, ArrowLeft } from "lucide-react"
 import { getAllPosts } from "@/lib/posts"
 import { Navigation } from "@/components/navigation"
 import {
   CATEGORIES,
+  CATEGORY_PAGE_CATEGORIES,
+  categoryHref,
   categoryToSlug,
   slugToCategory,
   CATEGORY_INTROS,
@@ -19,7 +21,7 @@ import { parsePostDate, formatPostDate } from "@/lib/dates"
 const SITE = "https://www.doshaflow.com"
 
 export function generateStaticParams() {
-  return CATEGORIES.map((category) => ({ category: categoryToSlug(category) }))
+  return CATEGORY_PAGE_CATEGORIES.map((category) => ({ category: categoryToSlug(category) }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
@@ -45,6 +47,10 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
   const category = slugToCategory(slug)
   if (!category) {
     notFound()
+  }
+  // /journal is the Retreat Journal listing; next.config.js also redirects this.
+  if (category === "Retreat Journal") {
+    permanentRedirect("/journal")
   }
 
   const posts = Array.from(
@@ -158,7 +164,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
                 {otherCategories.map((c) => (
                   <Link
                     key={c}
-                    href={`/blog/category/${categoryToSlug(c)}`}
+                    href={categoryHref(c)}
                     style={{
                       padding: "8px 18px",
                       borderRadius: "20px",

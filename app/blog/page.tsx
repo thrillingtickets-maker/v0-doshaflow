@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getAllPosts } from "@/lib/posts"
-import { CATEGORIES, CATEGORY_SEO_TITLES, categoryToSlug, isCategory } from "@/lib/categories"
+import { CATEGORIES, CATEGORY_SEO_TITLES, categoryHref, isCategory } from "@/lib/categories"
 import { collectionPageJsonLd, jsonLdString } from "@/lib/collection-schema"
 import { BlogIndex } from "@/components/blog-index"
 import { ARTICLES_PER_PAGE } from "@/lib/blog-pagination"
@@ -75,7 +75,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
     url: "https://www.doshaflow.com/blog",
     items: CATEGORIES.map((category) => ({
       name: CATEGORY_SEO_TITLES[category],
-      url: `https://www.doshaflow.com/blog/category/${categoryToSlug(category)}`,
+      url: `https://www.doshaflow.com${categoryHref(category)}`,
     })),
   })
   return (

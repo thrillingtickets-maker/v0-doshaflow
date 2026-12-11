@@ -3,7 +3,7 @@ import { getAllPosts } from "@/lib/posts"
 import { postLastModified } from "@/lib/post-lastmod"
 import { staticLastModified } from "@/lib/static-lastmod"
 import { isNoindexSlug } from "@/lib/seo"
-import { CATEGORIES, categoryToSlug } from "@/lib/categories"
+import { CATEGORY_PAGE_CATEGORIES, categoryToSlug } from "@/lib/categories"
 
 export async function GET() {
   const toIsoDate = (date: string) => {
@@ -58,7 +58,8 @@ export async function GET() {
   }))
 
   // Blog category landing pages: lastmod is the newest post in the category.
-  const categoryPages = CATEGORIES.map((category) => {
+  // Retreat Journal's listing is /journal, already in staticPageList.
+  const categoryPages = CATEGORY_PAGE_CATEGORIES.map((category) => {
     const newest = uniquePosts
       .filter((post) => post.category === category)
       .map((post) => toIsoDate(post.date))

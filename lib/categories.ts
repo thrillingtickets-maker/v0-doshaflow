@@ -58,6 +58,16 @@ export function categoryToSlug(category: Category): string {
   return CATEGORY_TO_SLUG[category]
 }
 
+// Retreat Journal's listing lives at /journal (nav, footer, sitemap). Its
+// category URL, /blog/category/retreat-journal, listed the same posts, so it
+// redirects to /journal (next.config.js) and every link points at /journal.
+export function categoryHref(category: Category): string {
+  return category === "Retreat Journal" ? "/journal" : `/blog/category/${categoryToSlug(category)}`
+}
+
+// Categories that have their own /blog/category/* page.
+export const CATEGORY_PAGE_CATEGORIES: Category[] = CATEGORIES.filter((c) => c !== "Retreat Journal")
+
 export function slugToCategory(slug: string): Category | null {
   return SLUG_TO_CATEGORY[slug] ?? null
 }

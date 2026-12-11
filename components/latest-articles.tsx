@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import Link from "next/link"
 import { getAllPosts } from "@/lib/posts"
 import { parsePostDate, formatPostDate } from "@/lib/dates"
-import { isCategory, categoryToSlug } from "@/lib/categories"
+import { isCategory, categoryHref } from "@/lib/categories"
 import { getCategoryColor } from "@/lib/article-colors"
 
 // The 6 most recent posts, newest first. Computed from lib/posts.ts at render
@@ -53,7 +53,7 @@ export function LatestArticles() {
                   </time>
                   {isCategory(post.category) && (
                     <Link
-                      href={`/blog/category/${categoryToSlug(post.category)}`}
+                      href={categoryHref(post.category)}
                       className="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium capitalize transition-opacity hover:opacity-80"
                       style={{ backgroundColor: `${accent}15`, color: accent }}
                     >
