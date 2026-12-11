@@ -15,17 +15,19 @@ export const dynamic = "force-dynamic"
 const TITLE = "Can Stress Cause Hair Loss? Ayurveda's View on Cortisol, Burnout, and Thinning Hair"
 const CATEGORY = "Stress & Anxiety"
 const DATE = "June 3, 2026"
+// Search result title (the H1 and article headline stay TITLE).
+const SEO_TITLE = "Can Stress Cause Hair Loss? Ayurveda on Cortisol and Hair"
 const DESCRIPTION =
-  "Hair loss is often treated as a scalp problem. Ayurveda treats it as a whole-body problem. Here is the cortisol-hair connection, the Pitta pattern, and what actually helps."
+  "Hair loss is often treated as a scalp problem. Ayurveda treats it as a whole-body one. Here is the cortisol-hair connection, the Pitta pattern, and what helps."
 
 export const metadata = {
-  title: `${TITLE} | DoshaFlow`,
+  title: SEO_TITLE,
   description: DESCRIPTION,
   alternates: {
     canonical: "https://www.doshaflow.com/blog/stress-hair-loss-ayurveda",
   },
   openGraph: {
-    title: `${TITLE} | DoshaFlow`,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     type: "article",
     url: "https://www.doshaflow.com/blog/stress-hair-loss-ayurveda",
@@ -34,7 +36,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${TITLE} | DoshaFlow`,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: ["/opengraph-image"],
   },

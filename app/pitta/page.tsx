@@ -5,7 +5,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Pitta Dosha Guide: Burnout, Inflammation & Stress | DoshaFlow",
-  description: "Understanding Pitta dosha — what it is, how it manifests, and the practical protocols for Pitta balance. Burnout, inflammation, irritability, and nervous system recovery.",
+  description: "Understand Pitta dosha: what it is, how it shows up, and practical ways to rebalance it. Covers burnout, inflammation, irritability, and nervous recovery.",
   alternates: { canonical: "https://www.doshaflow.com/pitta" },
   openGraph: {
     title: "Pitta Dosha Guide: Burnout, Inflammation & Stress | DoshaFlow",

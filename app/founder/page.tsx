@@ -6,7 +6,7 @@ import { Founder } from "@/components/founder"
 export const metadata: Metadata = {
   title: "Meet the Founder — Alex Osborne | DoshaFlow",
   description:
-    "Alex Osborne founded DoshaFlow after personal burnout, overstimulation, and time at an Ayurvedic retreat in Bengaluru, India. Not a doctor — educational wellness, not medical advice.",
+    "Alex Osborne founded DoshaFlow after burnout and time at an Ayurvedic retreat in Bengaluru, India. Not a doctor: educational wellness, not medical advice.",
   alternates: { canonical: "https://www.doshaflow.com/founder" },
   openGraph: {
     title: "Meet the Founder — Alex Osborne | DoshaFlow",

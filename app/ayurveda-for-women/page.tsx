@@ -4,11 +4,11 @@ import Link from "next/link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Ayurveda for Women: Hormones, Cycles, Burnout & the Dosha System Explained",
-  description: "A practical guide to Ayurveda for women — how the dosha system explains hormonal imbalance, menstrual patterns, perimenopause, burnout, and skin, and what to actually do about it.",
+  title: "Ayurveda for Women: Hormones, Cycles, Burnout and Doshas",
+  description: "A practical guide to Ayurveda for women: how the dosha system explains hormonal imbalance, cycles, perimenopause, burnout and skin, and what to do about it.",
   openGraph: {
-    title: "Ayurveda for Women: Hormones, Cycles, Burnout & the Dosha System Explained",
-    description: "A practical guide to Ayurveda for women — how the dosha system explains hormonal imbalance, menstrual patterns, perimenopause, burnout, and skin, and what to actually do about it.",
+    title: "Ayurveda for Women: Hormones, Cycles, Burnout and Doshas",
+    description: "A practical guide to Ayurveda for women: how the dosha system explains hormonal imbalance, cycles, perimenopause, burnout and skin, and what to do about it.",
     url: "https://www.doshaflow.com/ayurveda-for-women",
     siteName: "DoshaFlow",
     type: "article",

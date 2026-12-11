@@ -3,13 +3,14 @@ import { Footer } from "@/components/footer"
 import { getAllPosts } from "@/lib/posts"
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { collectionPageJsonLd, jsonLdString, postListItems } from "@/lib/collection-schema"
 
 export const metadata = {
   title: "Retreat Journal — Dispatches from Bengaluru | DoshaFlow",
-  description: "Dispatches from an Ayurvedic retreat in Bengaluru, India.",
+  description: "A day-by-day journal from a traditional Ayurvedic retreat in Bengaluru, India: the treatments, the food, the doctors, and what the cleanse is really like.",
   openGraph: {
     title: "Retreat Journal — Dispatches from Bengaluru | DoshaFlow",
-    description: "Dispatches from an Ayurvedic retreat in Bengaluru, India.",
+    description: "A day-by-day journal from a traditional Ayurvedic retreat in Bengaluru, India: the treatments, the food, the doctors, and what the cleanse is really like.",
     type: "website",
     url: "https://www.doshaflow.com/journal",
   },
@@ -26,8 +27,16 @@ export default function JournalPage() {
       return dayB - dayA // Reverse order to show newest first
     })
 
+  const collectionJsonLd = collectionPageJsonLd({
+    name: metadata.title,
+    description: metadata.description,
+    url: "https://www.doshaflow.com/journal",
+    items: postListItems(journalPosts),
+  })
+
   return (
     <main className="min-h-screen bg-background">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(collectionJsonLd) }} />
       <Navigation />
 
       {/* Hero Section */}

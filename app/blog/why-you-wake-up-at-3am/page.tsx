@@ -18,7 +18,7 @@ const DATE = "June 24, 2026"
 const UPDATED = "November 30, 2026"
 const AUTHOR = "Alex"
 const DESCRIPTION =
-  "Waking between 2 and 4am and can't get back to sleep? The Ayurvedic Vata explanation, how it overlaps with cortisol, alcohol and blood sugar, and what to do before bed and at 3am."
+  "Waking between 2 and 4am and can't get back to sleep? The Ayurvedic Vata view, how it overlaps with cortisol, alcohol and blood sugar, and what to do about it."
 
 export const metadata = {
   title: `${TITLE} | DoshaFlow`,

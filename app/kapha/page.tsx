@@ -5,7 +5,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Kapha Dosha Guide: Weight, Fatigue & Motivation | DoshaFlow",
-  description: "Understanding Kapha dosha — what it is, how it manifests, and the practical protocols for Kapha balance. Weight, lethargy, stagnation, and nervous system recovery.",
+  description: "Understand Kapha dosha: what it is, how it shows up, and practical ways to rebalance it. Covers weight, lethargy, stagnation, and nervous system recovery.",
   alternates: { canonical: "https://www.doshaflow.com/kapha" },
   openGraph: {
     title: "Kapha Dosha Guide: Weight, Fatigue & Motivation | DoshaFlow",
