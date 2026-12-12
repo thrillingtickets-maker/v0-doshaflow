@@ -244,7 +244,7 @@ export default function KitPage() {
       <section className="px-6 py-14 bg-secondary/30 text-center">
         <div className="max-w-2xl mx-auto">
           <p className="text-lg mb-6">
-            Our first blends are on their way, starting with Chill the F*ck Out and Stop Spiraling. Join the waitlist for
+            Our first blends are on their way, starting with Cool As F*ck and Stop Spiraling. Join the waitlist for
             first access and 20% off your first pouch.
           </p>
           <TeaWaitlist />
