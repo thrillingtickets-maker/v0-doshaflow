@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import { MotionProvider } from '@/components/motion-provider'
+import { PINTEREST_VERIFY } from '@/lib/pinterest-verify'
 import './globals.css'
 
 const inter = Inter({ 
@@ -55,6 +56,7 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
+  ...(PINTEREST_VERIFY ? { other: { 'p:domain_verify': PINTEREST_VERIFY } } : {}),
 }
 
 const siteSchema = {
