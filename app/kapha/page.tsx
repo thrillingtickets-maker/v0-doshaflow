@@ -184,7 +184,7 @@ export default function KaphaPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
-                <Link href="/blog/kapha-weight-loss-guide" className="text-[#C97F3D] hover:underline font-medium">
+                <Link href="/blog/ayurvedic-weight-loss#kapha-plan" className="text-[#C97F3D] hover:underline font-medium">
                   Why Weight Loss Isn't Working: The Kapha Factor
                 </Link>
               </p>

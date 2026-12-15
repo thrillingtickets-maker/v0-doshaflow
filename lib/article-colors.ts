@@ -33,11 +33,9 @@ export const highlightMap: Record<string, string> = {
   "ayurveda-alcohol-recovery": "Recovery",
   "ayurveda-beginners-guide": "Ayurveda",
   "ayurveda-coffee": "Coffee",
-  "ayurveda-cold-smoothies": "Smoothies",
   "ayurveda-exercise": "Exercise",
   "ayurveda-for-ibs": "Gut",
   "ayurveda-hormonal-balance": "Women",
-  "ayurveda-hormones-women": "Hormones",
   "ayurveda-ice-water": "Water",
   "ayurveda-meat-fish": "Diet",
   "ayurveda-sex": "Sex",
@@ -68,7 +66,6 @@ export const highlightMap: Record<string, string> = {
   "modern-wellness-rest": "Rest",
   "nervous-system-regulation-ayurveda": "Safe",
   "post-vacation-fatigue": "Vacation",
-  "quiet-health-habits": "Quiet",
   "i-have-no-energy": "Energy",
   "im-burned-out": "Burnout",
   "kapha-diet-plan": "Kapha",
@@ -92,7 +89,6 @@ export const highlightMap: Record<string, string> = {
   "vata-foods-to-avoid": "Vata",
   "vata-morning-routine": "Morning",
   "why-am-i-always-bloated": "Bloating",
-  "why-men-burn-out": "Vata",
   "why-im-building-doshaflow": "Safety",
 }
 

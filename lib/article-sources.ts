@@ -107,7 +107,6 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "best-ayurvedic-tea-sleep": [AMSTERDAM_2009, CHANDRASEKHAR_2012],
   "best-tea-for-bloating": [ALAMMAR_2019, WU_2008, VILJOEN_2014],
   "best-tea-for-vata": [VILJOEN_2014, WU_2008, JAMSHIDI_COHEN_2017, AMSTERDAM_2009, CHANDRASEKHAR_2012],
-  "how-to-take-ashwagandha": [CHANDRASEKHAR_2012, SALVE_2019],
 }
 
 export function getArticleSources(slug: string): ArticleSource[] {

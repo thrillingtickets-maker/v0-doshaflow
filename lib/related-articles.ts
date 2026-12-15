@@ -201,7 +201,7 @@ export const relatedArticleMap: Record<string, { title: string; href: string }[]
   "kapha": [
     { title: "Vata Dosha Guide", href: "/vata" },
     { title: "Pitta Dosha Guide", href: "/pitta" },
-    { title: "Weight Loss and Kapha", href: "/blog/kapha-weight-loss-guide" },
+    { title: "Weight Loss and Kapha", href: "/blog/ayurvedic-weight-loss#kapha-plan" },
     { title: "Movement for Kapha", href: "/blog/ayurveda-exercise" },
     { title: "Dosha Diet Plans", href: "/dosha-diets" },
     { title: "Take the Dosha Quiz", href: "/quiz" },
@@ -213,7 +213,7 @@ export const relatedArticleMap: Record<string, { title: string; href: string }[]
     { title: "Stress Causes Pain", href: "/blog/ayurveda-for-stress" },
     { title: "Nervous System and Chronic Pain", href: "/blog/ayurveda-for-anxiety" },
     { title: "Arthritis in Ayurveda", href: "/blog/ayurveda-for-arthritis" },
-    { title: "Ayurveda and Athletic Performance", href: "/blog/ayurveda-for-athletes" },
+    { title: "Exercise for Your Dosha", href: "/blog/ayurveda-exercise" },
     { title: "Retreat Experience", href: "/journal" },
     { title: "Take the Dosha Quiz", href: "/quiz" },
   ],
