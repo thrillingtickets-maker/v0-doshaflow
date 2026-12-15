@@ -32,7 +32,7 @@ export const collections: GuideCollection[] = [
     links: [
       { title: "Best Ayurvedic Tea for Sleep", href: "/blog/best-ayurvedic-tea-sleep" },
       { title: "Fix Your Sleep Schedule", href: "/blog/how-to-fix-sleep-schedule" },
-      { title: "Your Circadian Night Routine", href: "/blog/ayurveda-circadian-rhythm" },
+      { title: "The Ayurvedic Daily Clock", href: "/blog/ayurveda-no-time" },
       { title: "Why You Wake Up at 3 AM", href: "/blog/why-you-wake-up-at-3am" },
       { title: "Ayurveda for Insomnia", href: "/blog/ayurveda-for-insomnia" },
     ],
@@ -49,7 +49,7 @@ export const collections: GuideCollection[] = [
       { title: "Healing After Chronic Stress", href: "/blog/healing-after-chronic-stress" },
       { title: "Best Herbs for Anxiety", href: "/blog/best-herbs-for-anxiety" },
       { title: "The Burnout Guide", href: "/blog/nervous-system-burnout" },
-      { title: "How to Take Ashwagandha", href: "/blog/how-to-take-ashwagandha" },
+      { title: "How to Take Ashwagandha", href: "/blog/ashwagandha-benefits#how-to-take-ashwagandha" },
     ],
   },
   {
@@ -71,7 +71,6 @@ export const collections: GuideCollection[] = [
     description: "Sustainable, dosha-aware approaches to weight, metabolism, and morning routines.",
     links: [
       { title: "Ayurvedic Weight Loss", href: "/blog/ayurvedic-weight-loss" },
-      { title: "Kapha Weight Loss Guide", href: "/blog/kapha-weight-loss-guide" },
       { title: "The Best Morning Routine for Energy", href: "/blog/best-morning-routine-for-energy" },
       { title: "The Ayurvedic Morning Routine", href: "/blog/ayurvedic-morning-routine" },
       { title: "Intermittent Fasting & Metabolism", href: "/blog/ayurveda-intermittent-fasting" },
@@ -108,7 +107,6 @@ export const collections: GuideCollection[] = [
     links: [
       { title: "Why I'm Building DoshaFlow", href: "/blog/why-im-building-doshaflow" },
       { title: "India Retreat Journal", href: "/journal" },
-      { title: "Quiet Health Habits", href: "/blog/quiet-health-habits" },
       { title: "What Modern Wellness Gets Wrong About Rest", href: "/blog/modern-wellness-rest" },
     ],
   },
@@ -134,7 +132,7 @@ export const goals: GoalLink[] = [
 
 // Curated "most-read" guides (no view tracking in the dataset).
 export const popularSlugs: string[] = [
-  "how-to-take-ashwagandha",
+  "ashwagandha-benefits",
   "ayurvedic-herbs-guide",
   "why-am-i-always-bloated",
   "best-ayurvedic-tea-sleep",

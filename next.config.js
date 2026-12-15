@@ -79,12 +79,12 @@ const nextConfig = {
       },
       {
         source: '/blog/ayurveda-for-menopause',
-        destination: '/blog/ayurveda-hormones-women',
+        destination: '/blog/ayurveda-hormones-symptoms',
         permanent: true,
       },
       {
         source: '/blog/heart-health-circulation',
-        destination: '/blog/ayurveda-for-longevity',
+        destination: '/blog/ayurveda-aging',
         permanent: true,
       },
       {
@@ -190,7 +190,7 @@ const nextConfig = {
       },
       {
         source: '/blog/not-losing-weight-calorie-deficit',
-        destination: '/blog/kapha-weight-loss-guide',
+        destination: '/blog/ayurvedic-weight-loss',
         permanent: true,
       },
       {
@@ -395,7 +395,7 @@ const nextConfig = {
       },
       {
         source: '/blog/muscle-building-nourishment',
-        destination: '/blog/ayurveda-for-athletes',
+        destination: '/blog/ayurveda-exercise',
         permanent: true,
       },
       {
@@ -420,7 +420,7 @@ const nextConfig = {
       },
       {
         source: '/blog/hormone-balance-fertility',
-        destination: '/blog/ayurveda-hormones-women',
+        destination: '/blog/ayurveda-hormones-symptoms',
         permanent: true,
       },
       {
@@ -440,7 +440,7 @@ const nextConfig = {
       },
       {
         source: '/blog/menopause-transition',
-        destination: '/blog/ayurveda-hormones-women',
+        destination: '/blog/ayurveda-hormones-symptoms',
         permanent: true,
       },
       {
@@ -541,7 +541,7 @@ const nextConfig = {
       },
       {
         source: '/blog/digital-burnout-symptoms',
-        destination: '/blog/overstimulation-ayurveda',
+        destination: '/blog/how-to-calm-your-nervous-system',
         permanent: true,
       },
       {
@@ -649,6 +649,79 @@ const nextConfig = {
       {
         source: '/blog/eating-for-your-dosha',
         destination: '/dosha-diets',
+        permanent: true,
+      },
+      // Unindexed-article merges (Dec 15, 2026): each page's unique sections
+      // now live on the page it overlapped with. Last URL change before the
+      // Feb 5, 2027 freeze ends; see docs/SEO-STATE.md.
+      {
+        source: '/blog/pitta-anger-sleep',
+        destination: '/blog/signs-of-pitta-imbalance',
+        permanent: true,
+      },
+      {
+        source: '/blog/why-men-burn-out',
+        destination: '/blog/nervous-system-burnout',
+        permanent: true,
+      },
+      {
+        source: '/blog/overstimulation-ayurveda',
+        destination: '/blog/how-to-calm-your-nervous-system',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-overthinking',
+        destination: '/blog/ayurveda-for-anxiety',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-for-focus',
+        destination: '/blog/brain-fog-causes',
+        permanent: true,
+      },
+      {
+        source: '/blog/how-to-take-ashwagandha',
+        destination: '/blog/ashwagandha-benefits',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-cold-smoothies',
+        destination: '/blog/ayurveda-ice-water',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-hormones-women',
+        destination: '/blog/ayurveda-hormones-symptoms',
+        permanent: true,
+      },
+      {
+        source: '/blog/immune-system-ojas',
+        destination: '/blog/ayurveda-for-immunity',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-for-longevity',
+        destination: '/blog/ayurveda-aging',
+        permanent: true,
+      },
+      {
+        source: '/blog/kapha-weight-loss-guide',
+        destination: '/blog/ayurvedic-weight-loss',
+        permanent: true,
+      },
+      {
+        source: '/blog/quiet-health-habits',
+        destination: '/blog/ayurveda-no-time',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-circadian-rhythm',
+        destination: '/blog/ayurveda-no-time',
+        permanent: true,
+      },
+      {
+        source: '/blog/ayurveda-for-athletes',
+        destination: '/blog/ayurveda-exercise',
         permanent: true,
       },
     ]
