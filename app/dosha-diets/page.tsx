@@ -5,10 +5,10 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Dosha Diet Plans: Vata, Pitta & Kapha Nutrition Guide",
-  description: "How to eat for your dosha: diet guides for Vata, Pitta and Kapha, the principles that apply to every type, and how to start without overhauling everything at once.",
+  description: "How to eat for your dosha: diet guides for Vata, Pitta and Kapha, the principles that apply to every type, and how to start without overhauling everything.",
   openGraph: {
     title: "Dosha Diet Plans: Vata, Pitta & Kapha Nutrition Guide",
-    description: "How to eat for your dosha: diet guides for Vata, Pitta and Kapha, the principles that apply to every type, and how to start without overhauling everything at once.",
+    description: "How to eat for your dosha: diet guides for Vata, Pitta and Kapha, the principles that apply to every type, and how to start without overhauling everything.",
     type: "website",
     url: "https://www.doshaflow.com/dosha-diets",
   },
