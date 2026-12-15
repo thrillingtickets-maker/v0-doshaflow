@@ -3274,7 +3274,7 @@ export const posts: Post[] = [
     date: "May 21, 2026",
     excerpt: "The right cup won\u2019t cure anxiety, but it can take the edge off a racing mind \u2014 if you match it to your pattern. Here\u2019s what the evidence says about tulsi, chamomile, ashwagandha and brahmi, and which blend fits your dosha.",
     seoTitle: "Best Ayurvedic Tea for Anxiety & Stress by Dosha | DoshaFlow",
-    seoDescription: "Which Ayurvedic teas actually help anxiety and stress \u2014 tulsi, chamomile, ashwagandha, brahmi \u2014 what the evidence says, and which blend fits Vata, Pitta or Kapha.",
+    seoDescription: "Which Ayurvedic teas help anxiety and stress (tulsi, chamomile, ashwagandha, brahmi), what the evidence says, and which blend fits Vata, Pitta or Kapha.",
     content: `
 <p>The best Ayurvedic tea for anxiety isn\u2019t one magic blend. It\u2019s the one matched to how your anxiety actually shows up. A racing, fearful mind needs something different from a hot, irritable, can\u2019t-stop-working mind, and both need something different from the heavy, withdrawn feeling that sometimes gets labelled anxiety too.</p>
 <p>I used to reach for coffee when I felt anxious, which was exactly backwards: stimulating an already overstimulated nervous system. Swapping the afternoon coffee for a calming tea was one of the first changes that genuinely helped. Not because tea is a cure, but because it removed a stimulant and replaced it with a small daily ritual that slows you down.</p>
