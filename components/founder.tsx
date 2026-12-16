@@ -2,7 +2,11 @@
 
 import { m } from "framer-motion"
 
-export function Founder() {
+// The founder section appears on the homepage (where the hero already has the
+// page's h1) and on /founder (where this heading is the page's only h1).
+// Default to h2 so the homepage keeps a single h1; /founder passes "h1".
+export function Founder({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" } = {}) {
+  const Heading = headingLevel
   return (
     <section id="founder" className="px-6 py-24 md:py-32 bg-background">
       <div className="max-w-3xl mx-auto">
@@ -16,9 +20,9 @@ export function Founder() {
           <span className="inline-block px-4 py-2 mb-6 text-sm font-medium tracking-wide uppercase bg-secondary text-secondary-foreground rounded-full">
             Meet the Founder
           </span>
-          <h1 className="font-serif text-4xl md:text-5xl font-medium text-foreground mb-6 text-balance">
+          <Heading className="font-serif text-4xl md:text-5xl font-medium text-foreground mb-6 text-balance">
             Built by someone who needed it first
-          </h1>
+          </Heading>
         </m.div>
 
         <m.div

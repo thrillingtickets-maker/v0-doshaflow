@@ -48,7 +48,7 @@ export default function FounderPage() {
       />
       <Navigation />
 
-      <Founder />
+      <Founder headingLevel="h1" />
 
       <section className="px-6 pb-24 -mt-8 bg-background">
         <div className="max-w-3xl mx-auto">
