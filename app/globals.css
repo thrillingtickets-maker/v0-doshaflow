@@ -1,6 +1,15 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* Tailwind builds CSS for every class it finds in the project's files. These
+   are notes and reference files, not site code, so their classes would only
+   make the stylesheet every page waits for bigger. */
+@source not "../docs";
+@source not "../scripts";
+@source not "../reference-ayurveda-guide.html";
+@source not "../EDITORIAL_BENCHMARK.md";
+@source not "../expand_articles.sh";
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
