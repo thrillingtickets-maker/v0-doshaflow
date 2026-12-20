@@ -17,7 +17,7 @@ export const staticLastModified: Record<string, string> = {
   "ayurveda-for-women": "2026-12-15",
   "start-here": "2026-06-25",
   "faq": "2026-12-11",
-  "founder": "2026-12-11",
+  "founder": "2026-12-16",
   "transparency": "2026-12-11",
   "contact": "2026-12-11",
   "privacy": "2026-12-11",

@@ -4,6 +4,8 @@ export interface ArticleSource {
   year?: number
   pubmedUrl?: string
   doiUrl?: string
+  /** Official page for a source that is not a journal article (e.g. a regulator). */
+  url?: string
   evidenceNote?: string
 }
 
@@ -29,7 +31,7 @@ export function SourcesEvidence({ sources = [] }: { sources?: ArticleSource[] })
                   {[source.journal, source.year].filter(Boolean).join(", ")}
                 </p>
               )}
-              {(source.pubmedUrl || source.doiUrl) && (
+              {(source.pubmedUrl || source.doiUrl || source.url) && (
                 <p className="sources-evidence__links">
                   {source.pubmedUrl && (
                     <a href={source.pubmedUrl} target="_blank" rel="noopener noreferrer">
@@ -39,6 +41,11 @@ export function SourcesEvidence({ sources = [] }: { sources?: ArticleSource[] })
                   {source.doiUrl && (
                     <a href={source.doiUrl} target="_blank" rel="noopener noreferrer">
                       DOI
+                    </a>
+                  )}
+                  {source.url && (
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">
+                      Source
                     </a>
                   )}
                 </p>
