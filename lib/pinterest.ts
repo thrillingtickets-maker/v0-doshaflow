@@ -49,6 +49,13 @@ export const secondPins: Record<string, string> = {
   "ayurvedic-morning-routine": "Ayurvedic Morning Routine, Step by Step",
   "vata-diet-plan": "Vata Diet Plan: Foods to Favor and What to Avoid",
   kit: "The Dosha Kit: a 7-Day Ayurvedic Reset for Your Type",
+  "best-tea-for-vata": "Warming Teas for Vata: What to Drink Morning, Afternoon and Night",
+  "ayurveda-for-immunity": "Ayurveda for Winter Immunity: How to Build Ojas",
+  "vata-kapha-dosha": "Vata Kapha Dosha: Staying Warm When Both Your Doshas Run Cold",
+  "kapha-foods-to-avoid": "Kapha Foods to Avoid When You Feel Heavy and Sluggish",
+  "kapha-morning-routine": "Kapha Morning Routine: How to Wake Up Without the Grogginess",
+  "ayurvedic-tea-guide": "Ayurvedic Tea by Dosha: The Best Teas for Vata, Pitta and Kapha",
+  "signs-of-vata-imbalance": "Is Your Vata Out of Balance? The Signs to Look For",
 }
 
 function toPlain(s: string) {
