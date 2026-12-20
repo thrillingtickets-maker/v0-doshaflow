@@ -98,6 +98,123 @@ const VILJOEN_2014: ArticleSource = {
     "Systematic review of randomized trials. Ginger improved nausea symptoms compared with placebo, without a significant effect on vomiting. The authors rated the overall quality of evidence as low.",
 }
 
+const SAPER_2004: ArticleSource = {
+  title: "Heavy metal content of ayurvedic herbal medicine products",
+  journal: "JAMA",
+  year: 2004,
+  doiUrl: "https://doi.org/10.1001/jama.292.23.2868",
+  evidenceNote:
+    "Tested 70 Ayurvedic herbal products bought in Boston-area stores. 14 (20%) contained lead, mercury or arsenic, and each of those could exceed regulatory limits at the recommended dose.",
+}
+
+const SAPER_2008: ArticleSource = {
+  title: "Lead, mercury, and arsenic in US- and Indian-manufactured Ayurvedic medicines sold via the Internet",
+  journal: "JAMA",
+  year: 2008,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/18728265/",
+  doiUrl: "https://doi.org/10.1001/jama.300.8.915",
+  evidenceNote:
+    "Tested 193 Ayurvedic products bought online. 20.7% contained lead, mercury or arsenic; rasa shastra products were more likely to (40.6% vs 17.1%). All metal-containing products exceeded at least one acceptable daily intake standard.",
+}
+
+const SHARMA_2018: ArticleSource = {
+  title:
+    "Efficacy and Safety of Ashwagandha Root Extract in Subclinical Hypothyroid Patients: A Double-Blind, Randomized Placebo-Controlled Trial",
+  journal: "Journal of Alternative and Complementary Medicine",
+  year: 2018,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/28829155/",
+  doiUrl: "https://doi.org/10.1089/acm.2017.0183",
+  evidenceNote:
+    "Randomized trial, 50 adults with subclinical hypothyroidism, 600 mg/day for 8 weeks. TSH fell and T3 and T4 rose versus placebo. Small, single-centre pilot study; shows ashwagandha can shift thyroid hormone levels.",
+}
+
+const PENNINKILAMPI_2017: ArticleSource = {
+  title:
+    "The association between consistent licorice ingestion, hypertension and hypokalaemia: a systematic review and meta-analysis",
+  journal: "Journal of Human Hypertension",
+  year: 2017,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/28660884/",
+  doiUrl: "https://doi.org/10.1038/jhh.2017.45",
+  evidenceNote:
+    "Meta-analysis of 18 studies (337 people). Regular licorice raised systolic blood pressure by about 5.5 mmHg and lowered blood potassium, even at modest doses.",
+}
+
+const ANG_LEE_2001: ArticleSource = {
+  title: "Herbal medicines and perioperative care",
+  journal: "JAMA",
+  year: 2001,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/11448284/",
+  doiUrl: "https://doi.org/10.1001/jama.286.2.208",
+  evidenceNote:
+    "Review of herbs relevant to surgery and anaesthesia. Recommended stopping times range from 24 hours to at least 7 days depending on the herb, and doctors should ask every surgical patient about herbal use.",
+}
+
+const GBINIGIE_2016: ArticleSource = {
+  title: "Effect of oil pulling in promoting oro dental hygiene: A systematic review of randomized clinical trials",
+  journal: "Complementary Therapies in Medicine",
+  year: 2016,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/27261981/",
+  evidenceNote:
+    "Systematic review of five small randomized trials (160 people, 10 to 45 days). Evidence was limited and variably reported; several trials found no difference in plaque or gingival scores versus controls.",
+}
+
+const PENG_2022: ArticleSource = {
+  title: "Effectiveness of Oil Pulling for Improving Oral Health: A Meta-Analysis",
+  journal: "Healthcare (Basel)",
+  year: 2022,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/36292438/",
+  doiUrl: "https://doi.org/10.3390/healthcare10101991",
+  evidenceNote:
+    "Meta-analysis of nine randomized trials. Oil pulling reduced salivary bacterial counts but showed no significant difference in plaque or gingival index scores. Authors call for more rigorous trials.",
+}
+
+const ASOKAN_2011: ArticleSource = {
+  title: "Effect of oil pulling on halitosis and microorganisms causing halitosis: A randomized controlled pilot trial",
+  journal: "Journal of Indian Society of Pedodontics and Preventive Dentistry",
+  year: 2011,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/21911944/",
+  doiUrl: "https://doi.org/10.4103/0970-4388.84678",
+  evidenceNote:
+    "Pilot trial in 20 adolescents over 14 days. Sesame oil pulling improved breath scores about as much as chlorhexidine mouthwash. Very small sample.",
+}
+
+const HAMPSON_2013: ArticleSource = {
+  title: "Altitude exposures during commercial flight: a reappraisal",
+  journal: "Aviation, Space, and Environmental Medicine",
+  year: 2013,
+  url: "https://asma.kglmeridian.com/view/journals/asem/84/1/article-p27.xml",
+  evidenceNote:
+    "Measured cabin pressure on 207 commercial flights. Mean peak cabin altitude was about 6,341 ft, about 7,085 ft on flights over 750 miles; roughly 10% of flights exceeded 8,000 ft.",
+}
+
+const UK_CAA_PHYSIOLOGY: ArticleSource = {
+  title: "Physiology of flight: guidance for health professionals",
+  journal: "UK Civil Aviation Authority",
+  url: "https://www.caa.co.uk/Passengers/Before-you-fly/Am-I-fit-to-fly/Guidance-for-health-professionals/Physiology-of-flight/",
+  evidenceNote:
+    "Regulator guidance. Cabin altitude is typically 5,000 to 7,500 ft and humidity 10 to 20%. The small drop in blood oxygen is well tolerated by healthy travellers, and low cabin humidity does not by itself cause dehydration.",
+}
+
+const EASTMAN_BURGESS_2009: ArticleSource = {
+  title: "How To Travel the World Without Jet lag",
+  journal: "Sleep Medicine Clinics",
+  year: 2009,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/20204161/",
+  doiUrl: "https://doi.org/10.1016/j.jsmc.2009.02.006",
+  evidenceNote:
+    "Review of circadian research. Without intervention the body clock shifts roughly 1 to 1.5 hours a day, more slowly after eastward flights. Timed light exposure (morning after flying east, evening after flying west) and timed melatonin can speed adjustment.",
+}
+
+const HERXHEIMER_PETRIE_2002: ArticleSource = {
+  title: "Melatonin for the prevention and treatment of jet lag",
+  journal: "Cochrane Database of Systematic Reviews",
+  year: 2002,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/12076414/",
+  doiUrl: "https://doi.org/10.1002/14651858.CD001520",
+  evidenceNote:
+    "Cochrane review of ten randomized trials. Melatonin taken near local bedtime reduced jet lag after flights crossing five or more time zones. Possible concerns for people with epilepsy or taking warfarin. Last searched 2008.",
+}
+
 export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "ashwagandha-benefits": [CHANDRASEKHAR_2012, SALVE_2019, BJORNSSON_2020],
   "adrenal-fatigue-ayurveda": [CADEGIANI_KATER_2016, CHANDRASEKHAR_2012, SALVE_2019],
@@ -107,6 +224,9 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "best-ayurvedic-tea-sleep": [AMSTERDAM_2009, CHANDRASEKHAR_2012],
   "best-tea-for-bloating": [ALAMMAR_2019, WU_2008, VILJOEN_2014],
   "best-tea-for-vata": [VILJOEN_2014, WU_2008, JAMSHIDI_COHEN_2017, AMSTERDAM_2009, CHANDRASEKHAR_2012],
+  "ayurvedic-herb-safety": [SAPER_2004, SAPER_2008, SHARMA_2018, PENNINKILAMPI_2017, BJORNSSON_2020, ANG_LEE_2001],
+  "oil-pulling-benefits": [PENG_2022, GBINIGIE_2016, ASOKAN_2011],
+  "ayurveda-for-travel": [HAMPSON_2013, UK_CAA_PHYSIOLOGY, EASTMAN_BURGESS_2009, HERXHEIMER_PETRIE_2002],
 }
 
 export function getArticleSources(slug: string): ArticleSource[] {
