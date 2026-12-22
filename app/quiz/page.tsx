@@ -38,7 +38,7 @@ export default function QuizPage() {
   const [showResult, setShowResult] = useState(false)
   const [email, setEmail] = useState("")
   const [submitted, setSubmitted] = useState(false)
-  const [personalized, setPersonalized] = useState(false)
+  const [planSent, setPlanSent] = useState(false)
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
   const [hoveredCard, setHoveredCard] = useState<number | null>(null)
@@ -136,7 +136,7 @@ export default function QuizPage() {
   async function handleSubmit(event?: React.FormEvent) {
     event?.preventDefault()
     if (loading || submitted) return
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
       setEmailError("Please enter a valid email address.")
       return
     }
@@ -148,7 +148,7 @@ export default function QuizPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email,
+          email: email.trim(),
           result_type: type,
           primary_dosha: DOSHA_NAMES[dominant],
           secondary_dosha: DOSHA_NAMES[secondary],
@@ -170,8 +170,10 @@ export default function QuizPage() {
         ...attribution,
         dosha_result: type,
         personalized: data?.personalized === true,
+        saved: data?.saved !== false,
+        plan_sent: data?.planSent === true,
       })
-      setPersonalized(data?.personalized === true)
+      setPlanSent(data?.planSent === true)
       setSubmitted(true)
     } catch {
       setEmailError("Something went wrong. Please try again.")
@@ -238,6 +240,7 @@ export default function QuizPage() {
         .result-card ul li::before { content: "· "; color: #c8843a; font-weight: 700; }
         .kit-cta { border-radius: 1.25rem; padding: 2rem; text-align: center; color: white; margin-bottom: 1rem; }
         .kit-cta h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .kit-cta-eyebrow { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.8rem; border-radius: 2rem; margin-bottom: 0.75rem; }
         .kit-cta p { opacity: 0.88; font-size: 0.9rem; margin-bottom: 1.25rem; }
         .email-row { display: flex; gap: 0.5rem; max-width: 400px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
         .email-input { flex: 1; min-width: 200px; padding: 0.7rem 1rem; border-radius: 2rem; border: none; font-size: 0.9rem; outline: none; background: white; color: #2c2218; font-family: inherit; }
@@ -249,7 +252,7 @@ export default function QuizPage() {
         .kit-offer-btn:hover { opacity: 0.9; }
         .kit-offer-note { font-size: 0.78rem; color: #7a6a58; margin: 0.75rem 0 0; }
         .kit-btn { background: white; font-weight: 700; font-size: 0.88rem; padding: 0.7rem 1.25rem; border-radius: 2rem; border: none; cursor: pointer; white-space: nowrap; font-family: inherit; }
-        .privacy-note { font-size: 0.72rem; opacity: 0.6; margin-top: 0.75rem; }
+        .privacy-note { font-size: 0.75rem; opacity: 0.8; margin-top: 0.75rem; }
         .success-note { font-size: 1rem; font-weight: 600; padding: 0.5rem; }
         .retake-btn { display: block; text-align: center; color: #7a5c3e; font-size: 0.85rem; font-weight: 600; background: none; border: none; cursor: pointer; text-decoration: underline; margin: 1rem auto 0; font-family: inherit; }
         .share-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0.875rem 1.5rem; border-radius: 2rem; border: 2px solid #c8843a; background: transparent; color: #c8843a; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; margin-top: 1.5rem; }
@@ -277,6 +280,10 @@ export default function QuizPage() {
           .quiz-container { padding: 1.5rem 1.25rem 3rem; }
           .dosha-icons { gap: 1.25rem; }
           .dosha-icon-symbol { width: 48px; height: 48px; }
+          .kit-cta { padding: 1.5rem 1.25rem; }
+          .email-row { flex-direction: column; align-items: stretch; }
+          .email-input { min-width: 0; width: 100%; font-size: 16px; padding: 0.85rem 1rem; }
+          .kit-btn { width: 100%; padding: 0.85rem 1.25rem; font-size: 1rem; }
         }
 
         /* SEO / EDUCATIONAL CONTENT */
@@ -499,6 +506,44 @@ export default function QuizPage() {
 
               <p className="result-description">{result.description}</p>
 
+              <div className="kit-cta" ref={emailCtaRef} style={{ background: `linear-gradient(135deg, ${result.kitColor} 0%, ${result.kitColor}cc 100%)` }}>
+                <div className="kit-cta-eyebrow">Free</div>
+                <h3>Get your {result.title} starter plan by email</h3>
+                <p>Your morning routine, food list, sleep and stress habits, and three things to try this week, in one email you can keep.</p>
+                {!submitted ? (
+                  <form className="email-row" onSubmit={handleSubmit} noValidate>
+                    <label htmlFor="quiz-email" className="sr-only">Email address</label>
+                    <input
+                      id="quiz-email"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      className="email-input"
+                      placeholder="Your email address"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      aria-invalid={emailError ? true : undefined}
+                      aria-describedby={emailError ? "quiz-email-error" : undefined}
+                    />
+                    <button type="submit" className="kit-btn" style={{ color: result.kitColor }} disabled={loading}>
+                      {loading ? "Sending..." : "Send my free plan"}
+                    </button>
+                  </form>
+                ) : (
+                  <div className="success-note" role="status">
+                    {planSent
+                      ? `Sent. Your ${result.title} starter plan is on its way to your inbox.`
+                      : "You're on the list. Check your inbox."}
+                  </div>
+                )}
+                {emailError && <p id="quiz-email-error" className="email-error" role="alert">{emailError}</p>}
+                <p className="privacy-note">You&apos;ll also get the occasional DoshaFlow newsletter. Unsubscribe anytime.</p>
+              </div>
+
+
               <div className="result-grid">
                 <div className="result-card">
                   <h4>Dominant Pattern: {DOSHA_NAMES[dominant]}</h4>
@@ -573,38 +618,6 @@ export default function QuizPage() {
                 <p className="kit-offer-note">Instant PDF download. 14-day refund if it isn&apos;t useful.</p>
               </div>
 
-              <div className="kit-cta" ref={emailCtaRef} style={{ background: `linear-gradient(135deg, ${result.kitColor} 0%, ${result.kitColor}cc 100%)` }}>
-                <h3>Email me my complete DoshaFlow plan</h3>
-                <p>Save your results and receive a printable routine with food, sleep and stress-support suggestions for your profile.</p>
-                {!submitted ? (
-                  <form className="email-row" onSubmit={handleSubmit} noValidate>
-                    <label htmlFor="quiz-email" className="sr-only">Email address</label>
-                    <input
-                      id="quiz-email"
-                      type="email"
-                      autoComplete="email"
-                      className="email-input"
-                      placeholder="Your email address"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      aria-invalid={emailError ? true : undefined}
-                      aria-describedby={emailError ? "quiz-email-error" : undefined}
-                    />
-                    <button type="submit" className="kit-btn" style={{ color: result.kitColor }} disabled={loading}>
-                      {loading ? "Sending..." : "Email my plan"}
-                    </button>
-                  </form>
-                ) : (
-                  <div className="success-note" role="status">
-                    {personalized
-                      ? "Done. Your DoshaFlow plan is on its way to your inbox."
-                      : "Done. Check your inbox to confirm your subscription."}
-                  </div>
-                )}
-                {emailError && <p id="quiz-email-error" className="email-error" role="alert">{emailError}</p>}
-                <p className="privacy-note">Optional. Your full results are already shown above. Unsubscribe anytime.</p>
-              </div>
-
               <div className="share-row">
                 <button
                   onClick={() => {
@@ -636,7 +649,7 @@ export default function QuizPage() {
                 </button>
               </div>
 
-              <button className="retake-btn" onClick={() => { setShowIntro(true); setCurrent(0); setAnswers([]); setSelected(null); setShowResult(false); setEmail(""); setEmailError(""); setSubmitted(false); startTimeRef.current = null; }}>
+              <button className="retake-btn" onClick={() => { setShowIntro(true); setCurrent(0); setAnswers([]); setSelected(null); setShowResult(false); setEmail(""); setEmailError(""); setSubmitted(false); setPlanSent(false); startTimeRef.current = null; }}>
                 Retake the quiz
               </button>
             </>

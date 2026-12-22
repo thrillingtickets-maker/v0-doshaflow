@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server"
+import { Resend } from "resend"
+import { buildPlanEmail, escapeHtml } from "@/lib/plan-email"
 import {
   DOSHA_LETTER_NAMES,
   DOSHA_RESULT_LABELS,
@@ -12,7 +14,15 @@ import {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const SLUG_PATTERN = /^[a-z0-9-]{1,120}$/
 const UTM_PATTERN = /^[A-Za-z0-9._\-+ ]{1,100}$/
-const KIT_FORM_ID = "9491836"
+// The form ID can be changed in Vercel (KIT_FORM_ID) without a code change.
+// 9491836 is the form the site used through October 2026; Kit answered
+// "Not Found" for it in December, so check Kit and set the env var.
+const DEFAULT_KIT_FORM_ID = "9491836"
+const KIT_FORM_ID = /^\d{1,12}$/.test(process.env.KIT_FORM_ID?.trim() ?? "")
+  ? (process.env.KIT_FORM_ID as string).trim()
+  : DEFAULT_KIT_FORM_ID
+const PLAN_FROM = "DoshaFlow <noreply@doshaflow.com>"
+const OWNER_NOTICE_TO = "thrillingtickets@gmail.com"
 const KIT_API_BASE = "https://api.convertkit.com/v3"
 const KIT_SUBSCRIBE_URL = `${KIT_API_BASE}/forms/${KIT_FORM_ID}/subscribe`
 const KIT_TIMEOUT_MS = 10_000
@@ -51,6 +61,7 @@ type KitSubscribeResponse = {
 
 type QuizResult = {
   resultType: DoshaResultType
+  percentages: { vata: number; pitta: number; kapha: number }
   fields: Record<string, string>
 }
 
@@ -173,7 +184,14 @@ function parseQuiz(body: Record<string, unknown>): ParsedQuiz {
     if (value) fields[key] = value
   }
 
-  return { ok: true, quiz: { resultType: result_type, fields } }
+  return {
+    ok: true,
+    quiz: {
+      resultType: result_type,
+      percentages: { vata: vata_percentage, pitta: pitta_percentage, kapha: kapha_percentage },
+      fields,
+    },
+  }
 }
 
 async function kitGet<T>(path: string, apiKey: string): Promise<T> {
@@ -253,6 +271,119 @@ async function removeStaleResultTags(params: {
     }),
   )
   return { staleCount: stale.length, failedCount: outcomes.filter((o) => o.status === "rejected").length }
+}
+
+type KitSubscribeResult = {
+  ok: boolean
+  status: number
+  subscription: KitSubscribeResponse["subscription"] | null
+  kitError: string | null
+  kitMessage: string | null
+}
+
+/** Subscribes an email through a Kit form or tag endpoint (same request and response shape). */
+async function kitSubscribe(
+  url: string,
+  apiKey: string,
+  email: string,
+  fields: Record<string, string> | undefined,
+): Promise<KitSubscribeResult> {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      api_key: apiKey,
+      email,
+      ...(fields && Object.keys(fields).length ? { fields } : {}),
+    }),
+    signal: AbortSignal.timeout(KIT_TIMEOUT_MS),
+    cache: "no-store",
+  })
+  const body = (await response.json().catch(() => null)) as KitSubscribeResponse | null
+  const subscription = body?.subscription ?? null
+  return {
+    ok: response.ok && Boolean(subscription?.id),
+    status: response.status,
+    subscription,
+    kitError: body?.error ?? null,
+    kitMessage: typeof body?.message === "string" ? body.message.slice(0, 200) : null,
+  }
+}
+
+/** Emails the visitor the free starter plan for their result. Never throws. */
+async function sendPlanEmail(email: string, quiz: QuizResult, maskedEmail: string) {
+  if (!process.env.RESEND_API_KEY) {
+    logKit("plan_email_skipped", { email: maskedEmail, reason: "missing_resend_key" })
+    return false
+  }
+  try {
+    const message = buildPlanEmail({ resultType: quiz.resultType, ...quiz.percentages })
+    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+      from: PLAN_FROM,
+      to: email,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
+    })
+    logKit(error ? "plan_email_failed" : "plan_email_sent", {
+      email: maskedEmail,
+      resultType: quiz.resultType,
+      ...(error ? { errorName: error.name, errorMessage: error.message?.slice(0, 200) ?? null } : {}),
+    })
+    return !error
+  } catch (error) {
+    logKit("plan_email_failed", {
+      email: maskedEmail,
+      errorName: error instanceof Error ? error.name : "unknown",
+      errorMessage: error instanceof Error ? error.message.slice(0, 200) : null,
+    })
+    return false
+  }
+}
+
+/**
+ * When Kit refuses a signup, sends the site owner the address so it can be
+ * added by hand instead of being lost. Never throws.
+ */
+async function sendOwnerNotice(
+  email: string,
+  quiz: QuizResult | null,
+  kit: KitSubscribeResult,
+  maskedEmail: string,
+) {
+  if (!process.env.RESEND_API_KEY) return false
+  try {
+    const rows = [
+      ["Email", email],
+      ["Dosha result", quiz ? quiz.fields.dosha_result : "Not from the quiz"],
+      ["Kit answer", `${kit.status} ${kit.kitMessage ?? kit.kitError ?? ""}`.trim()],
+      ["Kit form ID tried", KIT_FORM_ID],
+    ]
+    const html = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 32px; color: #3d2e1e;">
+        <h2 style="margin: 0 0 12px; font-size: 20px;">Kit didn't save a DoshaFlow signup</h2>
+        <p style="margin: 0 0 20px; line-height: 1.6;">Someone signed up on doshaflow.com, but Kit refused it. Add this address in Kit by hand, and check the form ID in Vercel (KIT_FORM_ID).</p>
+        <table style="width: 100%; border-collapse: collapse;">
+          ${rows
+            .map(
+              ([label, value]) =>
+                `<tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; font-weight: 600; width: 160px;">${escapeHtml(label)}</td><td style="padding: 10px 0; border-bottom: 1px solid #eee;">${escapeHtml(value)}</td></tr>`,
+            )
+            .join("")}
+        </table>
+      </div>`
+    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+      from: PLAN_FROM,
+      to: OWNER_NOTICE_TO,
+      subject: "DoshaFlow signup Kit didn't save",
+      html,
+    })
+    logKit(error ? "owner_notice_failed" : "owner_notice_sent", { email: maskedEmail })
+    return !error
+  } catch {
+    logKit("owner_notice_failed", { email: maskedEmail })
+    return false
+  }
 }
 
 export async function POST(request: Request) {
@@ -335,43 +466,67 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(KIT_SUBSCRIBE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        api_key: apiKey,
-        email: normalizedEmail,
-        ...(kitFields && Object.keys(kitFields).length ? { fields: kitFields } : {}),
-      }),
-      signal: AbortSignal.timeout(KIT_TIMEOUT_MS),
-      cache: "no-store",
-    })
-    const durationMs = Date.now() - startedAt
-    const kitBody = (await response.json().catch(() => null)) as KitSubscribeResponse | null
-    const subscription = kitBody?.subscription
+    const formResult = await kitSubscribe(KIT_SUBSCRIBE_URL, apiKey, normalizedEmail, kitFields)
+    let kitResult = formResult
+    let subscribedVia: "form" | "tag" | null = formResult.ok ? "form" : null
 
-    if (!response.ok || !subscription?.id) {
+    if (!formResult.ok) {
       logKit("subscribe_failed", {
-        status: response.status,
-        durationMs,
+        status: formResult.status,
+        durationMs: Date.now() - startedAt,
         email: maskedEmail,
-        kitError: kitBody?.error ?? null,
-        kitMessage: typeof kitBody?.message === "string" ? kitBody.message.slice(0, 200) : null,
-        hasSubscription: Boolean(subscription?.id),
+        kitError: formResult.kitError,
+        kitMessage: formResult.kitMessage,
+        hasSubscription: false,
         withQuizData: Boolean(quiz),
       })
-      return NextResponse.json(
-        { error: "We couldn't complete your signup. Please try again." },
-        { status: 502 },
-      )
+      // A 404 means Kit no longer has this form. Quiz signups can still be
+      // saved by subscribing straight to their existing result tag, which
+      // creates the subscriber in Kit with the same custom fields.
+      if (formResult.status === 404 && quiz && resultTagId) {
+        const tagResult = await kitSubscribe(
+          `${KIT_API_BASE}/tags/${resultTagId}/subscribe`,
+          apiKey,
+          normalizedEmail,
+          kitFields,
+        )
+        logKit(tagResult.ok ? "form_missing_tag_fallback_ok" : "form_missing_tag_fallback_failed", {
+          email: maskedEmail,
+          tagId: resultTagId,
+          status: tagResult.status,
+          ...(tagResult.ok ? {} : { kitError: tagResult.kitError, kitMessage: tagResult.kitMessage }),
+        })
+        if (tagResult.ok) {
+          kitResult = tagResult
+          subscribedVia = "tag"
+        }
+      }
+    }
+
+    // The visitor asked for their plan, so it goes out whether or not Kit
+    // saved them. Kit's free plan has no automations that could send it.
+    const planSent = quiz ? await sendPlanEmail(normalizedEmail, quiz, maskedEmail) : false
+
+    const subscription = kitResult.subscription
+    if (!subscribedVia || !subscription) {
+      // Keep the lead: tell the owner so the address can be added to Kit by hand.
+      const noticeSent = await sendOwnerNotice(normalizedEmail, quiz, formResult, maskedEmail)
+      if (!planSent && !noticeSent) {
+        return NextResponse.json(
+          { error: "We couldn't complete your signup. Please try again." },
+          { status: 502 },
+        )
+      }
+      return NextResponse.json({ success: true, personalized: false, saved: false, planSent })
     }
 
     // A form with double opt-in returns state "inactive" until the subscriber
     // clicks the confirmation email; Kit only counts them once confirmed.
     logKit("subscribe_ok", {
-      status: response.status,
-      durationMs,
+      status: kitResult.status,
+      durationMs: Date.now() - startedAt,
       email: maskedEmail,
+      via: subscribedVia,
       subscriptionId: subscription.id,
       subscriptionState: subscription.state ?? null,
       subscriberId: subscription.subscriber?.id ?? null,
@@ -381,9 +536,10 @@ export async function POST(request: Request) {
     })
 
     // Tagging runs only after the subscriber and fields are saved; any failure
-    // here is logged and reported as partial, never as a failed signup.
-    let tagApplied = false
-    if (quiz && resultTagId) {
+    // here is logged and reported as partial, never as a failed signup. A
+    // signup saved through the result tag already has it.
+    let tagApplied = subscribedVia === "tag"
+    if (quiz && resultTagId && !tagApplied) {
       try {
         const tagResult = await applyTag(apiKey, resultTagId, normalizedEmail)
         tagApplied = tagResult.ok
@@ -447,7 +603,7 @@ export async function POST(request: Request) {
       logKit("personalization_partial", { email: maskedEmail, resultType: quiz.resultType, issues: personalizationIssues })
     }
 
-    return NextResponse.json({ success: true, personalized })
+    return NextResponse.json({ success: true, personalized, saved: true, planSent })
   } catch (error) {
     logKit("subscribe_error", {
       durationMs: Date.now() - startedAt,
