@@ -124,6 +124,10 @@ export default function PittaPage() {
                   <Link href="/blog/pitta-diet-plan" className="text-[#C97F3D] hover:underline font-medium">
                     Pitta diet plan
                   </Link>
+                  , and for the full list of what to cut back, the{" "}
+                  <Link href="/blog/pitta-foods-to-avoid" className="text-[#C97F3D] hover:underline font-medium">
+                    Pitta foods to avoid
+                  </Link>
                   .
                 </p>
               </div>
@@ -178,6 +182,16 @@ export default function PittaPage() {
               Explore Related Topics
             </h2>
             <div className="space-y-3">
+              <p className="text-muted-foreground">
+                <Link href="/blog/pitta-foods-to-avoid" className="text-[#C97F3D] hover:underline font-medium">
+                  Pitta Foods to Avoid
+                </Link>
+              </p>
+              <p className="text-muted-foreground">
+                <Link href="/blog/ayurvedic-tea-guide" className="text-[#C97F3D] hover:underline font-medium">
+                  Ayurvedic Tea: The Best Teas for Your Dosha
+                </Link>
+              </p>
               <p className="text-muted-foreground">
                 <Link href="/blog/nervous-system-burnout" className="text-[#C97F3D] hover:underline font-medium">
                   Nervous System Burnout: The Pitta Trap

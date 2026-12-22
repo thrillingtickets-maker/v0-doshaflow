@@ -184,6 +184,11 @@ export default function KaphaPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
+                <Link href="/blog/ayurvedic-tea-guide" className="text-[#C97F3D] hover:underline font-medium">
+                  Ayurvedic Tea: The Best Teas for Your Dosha
+                </Link>
+              </p>
+              <p className="text-muted-foreground">
                 <Link href="/blog/ayurvedic-weight-loss#kapha-plan" className="text-[#C97F3D] hover:underline font-medium">
                   Why Weight Loss Isn't Working: The Kapha Factor
                 </Link>

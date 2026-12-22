@@ -193,6 +193,11 @@ export default function VataPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
+                <Link href="/blog/ayurvedic-tea-guide" className="text-[#C97F3D] hover:underline font-medium">
+                  Ayurvedic Tea: The Best Teas for Your Dosha
+                </Link>
+              </p>
+              <p className="text-muted-foreground">
                 <Link href="/blog/best-ayurvedic-tea-anxiety" className="text-[#C97F3D] hover:underline font-medium">
                   Best Tea for Anxiety and Stress
                 </Link>
