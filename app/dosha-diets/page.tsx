@@ -121,7 +121,7 @@ export default function DoshaDietsPage() {
                 </p>
                 <ul className="text-sm text-muted-foreground mb-6 space-y-2">
                   <li><span className="font-medium text-foreground">Favour:</span> Warm soups and stews, cooked grains, root vegetables, ghee and warming spices, at the same times each day.</li>
-                  <li><span className="font-medium text-foreground">Ease off:</span> Cold smoothies, raw salads, and dry, light snacks like crackers and popcorn.</li>
+                  <li><span className="font-medium text-foreground">Ease off:</span> Cold smoothies, raw salads, and dry, light snacks like crackers and popcorn. <Link href="/blog/vata-foods-to-avoid" className="text-[#C97F3D] hover:underline">Vata foods to avoid</Link></li>
                 </ul>
                 <Link 
                   href="/blog/vata-diet-plan" 
@@ -146,7 +146,7 @@ export default function DoshaDietsPage() {
                 </p>
                 <ul className="text-sm text-muted-foreground mb-6 space-y-2">
                   <li><span className="font-medium text-foreground">Favour:</span> Coconut, leafy greens, sweet ripe fruit, basmati rice, and cooling spices like fennel, coriander and cardamom.</li>
-                  <li><span className="font-medium text-foreground">Ease off:</span> Alcohol, and spicy, sour and fried food. Make lunch the main meal and keep dinner light.</li>
+                  <li><span className="font-medium text-foreground">Ease off:</span> Alcohol, and spicy, sour and fried food. Make lunch the main meal and keep dinner light. <Link href="/blog/pitta-foods-to-avoid" className="text-[#C97F3D] hover:underline">Pitta foods to avoid</Link></li>
                 </ul>
                 <Link 
                   href="/blog/pitta-diet-plan" 
@@ -171,7 +171,7 @@ export default function DoshaDietsPage() {
                 </p>
                 <ul className="text-sm text-muted-foreground mb-6 space-y-2">
                   <li><span className="font-medium text-foreground">Favour:</span> Light grains like barley and millet, legumes, leafy greens, and warming spices like ginger and black pepper.</li>
-                  <li><span className="font-medium text-foreground">Ease off:</span> Heavy, oily and sweet food, large breakfasts and late, heavy dinners.</li>
+                  <li><span className="font-medium text-foreground">Ease off:</span> Heavy, oily and sweet food, large breakfasts and late, heavy dinners. <Link href="/blog/kapha-foods-to-avoid" className="text-[#C97F3D] hover:underline">Kapha foods to avoid</Link></li>
                 </ul>
                 <Link 
                   href="/blog/kapha-diet-plan" 
@@ -268,6 +268,18 @@ export default function DoshaDietsPage() {
               Related Nutrition Guides
             </h2>
             <div className="space-y-4">
+              <div className="flex items-start gap-4 pb-4 border-b border-[#E0D5C5]">
+                <div className="flex-1">
+                  <h3 className="font-medium text-foreground mb-2">
+                    <Link href="/blog/ayurvedic-tea-guide" className="text-[#C97F3D] hover:underline">
+                      Ayurvedic Tea: The Best Teas for Your Dosha
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Which herbal teas suit Vata, Pitta and Kapha, where black and green tea fit, and how to brew a cup.
+                  </p>
+                </div>
+              </div>
               <div className="flex items-start gap-4 pb-4 border-b border-[#E0D5C5]">
                 <div className="flex-1">
                   <h3 className="font-medium text-foreground mb-2">
