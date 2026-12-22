@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { buildPlanEmail, escapeHtml } from "@/lib/plan-email"
+import { buildFollowupEmail, followupMailingAddress, FOLLOWUP_DELAY_DAYS } from "@/lib/followup-email"
+import { canSignUnsubscribe, unsubscribeUrl } from "@/lib/unsubscribe"
 import {
   DOSHA_LETTER_NAMES,
   DOSHA_RESULT_LABELS,
@@ -22,6 +24,8 @@ const KIT_FORM_ID = /^\d{1,12}$/.test(process.env.KIT_FORM_ID?.trim() ?? "")
   ? (process.env.KIT_FORM_ID as string).trim()
   : DEFAULT_KIT_FORM_ID
 const PLAN_FROM = "DoshaFlow <noreply@doshaflow.com>"
+const FOLLOWUP_FROM = "Alex at DoshaFlow <noreply@doshaflow.com>"
+const FOLLOWUP_REPLY_TO = "alex@doshaflow.com"
 const OWNER_NOTICE_TO = "thrillingtickets@gmail.com"
 const KIT_API_BASE = "https://api.convertkit.com/v3"
 const KIT_SUBSCRIBE_URL = `${KIT_API_BASE}/forms/${KIT_FORM_ID}/subscribe`
@@ -310,14 +314,63 @@ async function kitSubscribe(
   }
 }
 
+/**
+ * Schedules the one Dosha Kit follow-up for three days from now. Runs only
+ * when the site can sign unsubscribe links and has a postal address to put in
+ * the email. Returns the Resend id so the plan email's unsubscribe link can
+ * cancel it. Never throws.
+ */
+async function scheduleFollowup(email: string, quiz: QuizResult, maskedEmail: string): Promise<string | null> {
+  const mailingAddress = followupMailingAddress()
+  if (!process.env.RESEND_API_KEY || !canSignUnsubscribe() || !mailingAddress) {
+    logKit("followup_skipped", {
+      email: maskedEmail,
+      reason: !mailingAddress ? "missing_mailing_address" : !canSignUnsubscribe() ? "missing_api_secret" : "missing_resend_key",
+    })
+    return null
+  }
+  try {
+    const link = unsubscribeUrl(email)
+    const message = buildFollowupEmail({ resultType: quiz.resultType, unsubscribeUrl: link, mailingAddress })
+    const sendAt = new Date(Date.now() + FOLLOWUP_DELAY_DAYS * 24 * 60 * 60 * 1000).toISOString()
+    const { data, error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+      from: FOLLOWUP_FROM,
+      to: email,
+      replyTo: FOLLOWUP_REPLY_TO,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
+      scheduledAt: sendAt,
+      headers: { "List-Unsubscribe": `<${link}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+    })
+    logKit(error ? "followup_schedule_failed" : "followup_scheduled", {
+      email: maskedEmail,
+      resultType: quiz.resultType,
+      ...(error ? { errorName: error.name, errorMessage: error.message?.slice(0, 200) ?? null } : { sendAt }),
+    })
+    return error ? null : (data?.id ?? null)
+  } catch (error) {
+    logKit("followup_schedule_failed", {
+      email: maskedEmail,
+      errorName: error instanceof Error ? error.name : "unknown",
+      errorMessage: error instanceof Error ? error.message.slice(0, 200) : null,
+    })
+    return null
+  }
+}
+
 /** Emails the visitor the free starter plan for their result. Never throws. */
-async function sendPlanEmail(email: string, quiz: QuizResult, maskedEmail: string) {
+async function sendPlanEmail(email: string, quiz: QuizResult, maskedEmail: string, followupId: string | null) {
   if (!process.env.RESEND_API_KEY) {
     logKit("plan_email_skipped", { email: maskedEmail, reason: "missing_resend_key" })
     return false
   }
   try {
-    const message = buildPlanEmail({ resultType: quiz.resultType, ...quiz.percentages })
+    const message = buildPlanEmail({
+      resultType: quiz.resultType,
+      ...quiz.percentages,
+      ...(canSignUnsubscribe() ? { unsubscribeUrl: unsubscribeUrl(email, followupId ?? "") } : {}),
+    })
     const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: PLAN_FROM,
       to: email,
@@ -505,7 +558,8 @@ export async function POST(request: Request) {
 
     // The visitor asked for their plan, so it goes out whether or not Kit
     // saved them. Kit's free plan has no automations that could send it.
-    const planSent = quiz ? await sendPlanEmail(normalizedEmail, quiz, maskedEmail) : false
+    const followupId = quiz ? await scheduleFollowup(normalizedEmail, quiz, maskedEmail) : null
+    const planSent = quiz ? await sendPlanEmail(normalizedEmail, quiz, maskedEmail, followupId) : false
 
     const subscription = kitResult.subscription
     if (!subscribedVia || !subscription) {
