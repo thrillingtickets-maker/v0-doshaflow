@@ -6,6 +6,8 @@ import { isNoindexSlug } from "@/lib/seo"
 //   Feeds:  /pinterest/<board slug>.xml   (connect each in Pinterest: Settings > Bulk create Pins > Auto-publish)
 //   Images: /pins/<slug>.png              (title on the image; used by the feeds)
 //           /pins/<slug>-2.png            (a second design with a different title, for the bulk-upload sheet)
+//           /pins/<slug>-3.png            (a photo with a short headline, for the bulk-upload sheet; see photoPins)
+// The main image (/pins/<slug>.png) is also a photo design, using its board's photos.
 // A post goes to the first board whose test matches it. Posts that match no
 // board (stress, body systems, editorials, the retreat journal, weight loss)
 // and every noindex post are left off Pinterest.
@@ -58,6 +60,57 @@ export const secondPins: Record<string, string> = {
   "signs-of-vata-imbalance": "Is Your Vata Out of Balance? The Signs to Look For",
 }
 
+// Photos for pin images. All are from Unsplash, free under the Unsplash License
+// (https://unsplash.com/license): commercial use allowed, no attribution required.
+// Credits are kept here anyway. Each url is the photo's own images.unsplash.com address.
+export type PinPhoto = { url: string; credit: string; page: string }
+export const pinPhotos = {
+  teaLeaves: { url: "https://images.unsplash.com/photo-1567922045116-2a00fae2ed03", credit: "Aniketh Kanukurthi", page: "https://unsplash.com/photos/Qaor6nxikUM" },
+  teaCandles: { url: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9", credit: "Svitlana", page: "https://unsplash.com/photos/eXw6CPGWwcg" },
+  spiceSpoons: { url: "https://images.unsplash.com/photo-1563822249548-9a72b6353cd1", credit: "Alice Pasqual", page: "https://unsplash.com/photos/59Kh3TAajg0" },
+  teaSunlight: { url: "https://images.unsplash.com/photo-1615227875116-ae28a77814fb", credit: "Luke Oslizlo", page: "https://unsplash.com/photos/eCo4KaFd_jQ" },
+  soup: { url: "https://images.unsplash.com/photo-1605909388460-74ec8b204127", credit: "Jezebel Rose", page: "https://unsplash.com/photos/KGw62KtHzxA" },
+} satisfies Record<string, PinPhoto>
+export type PhotoKey = keyof typeof pinPhotos
+
+// Photos used for each board's main pin images, picked by page so neighbours differ.
+export const boardPhotos: Record<string, PhotoKey[]> = {
+  "ayurvedic-winter-wellness": ["teaCandles", "soup"],
+  "dosha-diet-plans": ["soup", "spiceSpoons"],
+  "ayurvedic-tea-guides": ["teaLeaves", "teaSunlight", "teaCandles"],
+  "ayurvedic-morning-and-evening-routines": ["teaSunlight", "teaCandles"],
+  "know-your-dosha": ["spiceSpoons", "teaLeaves"],
+}
+export const defaultPhotos: PhotoKey[] = ["teaLeaves", "spiceSpoons"]
+
+// Photo pins for the bulk-upload sheet (/pins/<slug>-3.png): a short headline of
+// 4 to 6 words on the image (the full pin title goes in the sheet), one photo and
+// one of three layouts (0: text at the bottom, 1: colour band on top, 2: card).
+export type PhotoPin = { headline: string; photo: PhotoKey; layout: 0 | 1 | 2 }
+export const photoPins: Record<string, PhotoPin> = {
+  quiz: { headline: "Find Your Dosha in 3 Minutes", photo: "spiceSpoons", layout: 0 },
+  "best-tea-for-vata": { headline: "Warming Teas for Vata", photo: "teaCandles", layout: 1 },
+  "ayurveda-for-immunity": { headline: "Winter Wellness, the Ayurvedic Way", photo: "soup", layout: 2 },
+  "vata-kapha-dosha": { headline: "When Vata and Kapha Run Cold", photo: "teaLeaves", layout: 0 },
+  "kapha-foods-to-avoid": { headline: "Kapha Foods to Skip", photo: "spiceSpoons", layout: 1 },
+  "kapha-morning-routine": { headline: "Wake Up Without the Kapha Fog", photo: "teaSunlight", layout: 2 },
+  "ayurvedic-tea-guide": { headline: "The Right Tea for Your Dosha", photo: "teaLeaves", layout: 1 },
+  "signs-of-vata-imbalance": { headline: "Signs Your Vata Is Off", photo: "teaCandles", layout: 0 },
+  "pitta-diet-plan": { headline: "Cooling Foods for Pitta", photo: "soup", layout: 1 },
+  "best-ayurvedic-tea-digestion": { headline: "Teas That Settle Digestion", photo: "teaSunlight", layout: 0 },
+}
+
+// Picks a page's main-image photo and layout from its slug, so they stay the same between builds.
+export function mainPhotoFor(page: { slug: string; board: string | null }): { photo: PhotoKey; layout: 0 | 1 | 2 } {
+  let h = 0
+  for (const c of page.slug) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  const list = (page.board && boardPhotos[page.board]) || defaultPhotos
+  return { photo: list[h % list.length], layout: (h % 3) as 0 | 1 | 2 }
+}
+
+export const photoUrl = (key: PhotoKey, w: number, h: number) =>
+  `${pinPhotos[key].url}?w=${w}&h=${h}&fit=crop&crop=entropy&fm=jpg&q=75`
+
 function toPlain(s: string) {
   return s.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
 }
@@ -100,8 +153,14 @@ export function getPinPages(): PinPage[] {
     if (titles.has(t) || second.has(t)) throw new Error(`Pin title repeats another pin: ${title}`)
     second.add(t)
   }
+  for (const [slug, pin] of Object.entries(photoPins)) {
+    if (!slugs.has(slug)) throw new Error(`photoPins names "${slug}", which is not a pinnable page`)
+    const words = pin.headline.trim().split(/\s+/).length
+    if (words < 3 || words > 7) throw new Error(`Photo pin headline should be 3 to 7 words: ${pin.headline}`)
+  }
   cache = all
   return all
 }
 
 export const pinImageUrl = (slug: string, second = false) => `${SITE}/pins/${slug}${second ? "-2" : ""}.png`
+export const photoPinImageUrl = (slug: string) => `${SITE}/pins/${slug}-3.png`
