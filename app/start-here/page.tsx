@@ -8,14 +8,14 @@ import { WhyAyurvedaHelped } from "@/components/why-ayurveda-helped"
 import { EmailCapture } from "@/components/email-capture"
 
 export const metadata: Metadata = {
-  title: "Start Here — DoshaFlow",
+  title: "New to Ayurveda? Start Here and Find Your Dosha",
   description:
-    "Begin your Ayurvedic wellness journey. If you're exhausted, anxious, bloated, or burned out, this page is designed to guide you toward lasting calm.",
+    "Exhausted, anxious, bloated or burned out? Start here: pick the problem you want help with, or take the free 3-minute dosha quiz to find your type.",
   alternates: { canonical: "/start-here" },
   openGraph: {
-    title: "Start Here — DoshaFlow",
+    title: "New to Ayurveda? Start Here and Find Your Dosha",
     description:
-      "Begin your Ayurvedic wellness journey. If you're exhausted, anxious, bloated, or burned out, this page is designed to guide you toward calm.",
+      "Exhausted, anxious, bloated or burned out? Start here: pick the problem you want help with, or take the free 3-minute dosha quiz to find your type.",
     type: "website",
     url: "https://www.doshaflow.com/start-here",
   },
