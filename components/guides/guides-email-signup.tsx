@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { trackConversion } from "@/lib/analytics"
 import { m } from "framer-motion"
 import { Check } from "lucide-react"
 
@@ -18,6 +19,7 @@ export function GuidesEmailSignup() {
         body: JSON.stringify({ email, source: "guides-7-day-reset" }),
       })
       if (response.ok) {
+        trackConversion("signup_guides")
         setStatus("success")
         setEmail("")
         setTimeout(() => setStatus("idle"), 4000)

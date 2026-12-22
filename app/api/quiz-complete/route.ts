@@ -1,5 +1,6 @@
 import { Resend } from "resend"
 import { NextResponse } from "next/server"
+import { escapeHtml } from "@/lib/plan-email"
 
 export async function POST(request: Request) {
   // Check if RESEND_API_KEY is configured
@@ -25,15 +26,15 @@ export async function POST(request: Request) {
       <table style="width: 100%; border-collapse: collapse;">
         <tr>
           <td style="padding: 12px 0; border-bottom: 1px solid #eee; font-weight: 600; width: 140px;">Dosha Result</td>
-          <td style="padding: 12px 0; border-bottom: 1px solid #eee;">${result || "Unknown"}</td>
+          <td style="padding: 12px 0; border-bottom: 1px solid #eee;">${escapeHtml(String(result || "Unknown").slice(0, 120))}</td>
         </tr>
         <tr>
           <td style="padding: 12px 0; border-bottom: 1px solid #eee; font-weight: 600;">Email</td>
-          <td style="padding: 12px 0; border-bottom: 1px solid #eee;">${email || "Not provided"}</td>
+          <td style="padding: 12px 0; border-bottom: 1px solid #eee;">${escapeHtml(String(email || "Not provided").slice(0, 254))}</td>
         </tr>
         <tr>
           <td style="padding: 12px 0; font-weight: 600;">Completed</td>
-          <td style="padding: 12px 0;">${formattedTime}</td>
+          <td style="padding: 12px 0;">${escapeHtml(formattedTime)}</td>
         </tr>
       </table>
     </div>

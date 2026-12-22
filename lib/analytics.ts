@@ -54,6 +54,22 @@ export function trackEvent(name: AnalyticsEvent, properties: EventProperties = {
   }
 }
 
+type RampifyWindow = Window & { rampify?: { trackConversion?: (opts: { label: string }) => void } }
+
+/**
+ * Records a goal in Rampify (tracker loaded in app/layout.tsx), so Rampify can
+ * show which article or search a signup started from. The label's first word
+ * is the goal Rampify files it under (signup, waitlist, purchase).
+ */
+export function trackConversion(label: string) {
+  if (typeof window === "undefined") return
+  try {
+    ;(window as RampifyWindow).rampify?.trackConversion?.({ label })
+  } catch {
+    // Analytics must never break the page.
+  }
+}
+
 export function sanitizeSourceSlug(value: string | null | undefined): string | undefined {
   if (!value) return undefined
   const slug = value.trim().toLowerCase()

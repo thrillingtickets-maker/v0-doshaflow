@@ -1,7 +1,7 @@
 "use client"
 
 import { m } from "framer-motion"
-import { Linkedin, Instagram, Mail } from "lucide-react"
+import { Instagram, Mail } from "lucide-react"
 
 export function Footer() {
   return (
@@ -85,9 +85,6 @@ export function Footer() {
             <a href="/contact" className="text-muted-foreground hover:text-foreground transition-colors underline">Contact</a>
           </p>
           <div className="flex items-center gap-5">
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-muted-foreground hover:text-foreground transition-colors">
-              <Linkedin className="w-5 h-5" aria-hidden="true" />
-            </a>
             <a href="https://www.instagram.com/doshaflow_" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-muted-foreground hover:text-foreground transition-colors">
               <Instagram className="w-5 h-5" aria-hidden="true" />
             </a>
