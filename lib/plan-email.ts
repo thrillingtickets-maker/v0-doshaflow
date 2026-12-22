@@ -25,8 +25,10 @@ export function buildPlanEmail(params: {
   vata: number
   pitta: number
   kapha: number
+  /** Signed link that stops the follow-up email and newsletter. */
+  unsubscribeUrl?: string
 }) {
-  const { resultType, vata, pitta, kapha } = params
+  const { resultType, vata, pitta, kapha, unsubscribeUrl } = params
   const copy = results[resultType]
   const label = DOSHA_RESULT_LABELS[resultType]
   const [first] = rankDoshas(vata, pitta, kapha)
@@ -79,7 +81,9 @@ export function buildPlanEmail(params: {
         <p style="font-size:14px;line-height:1.6;color:#55483a;margin:0 0 16px;">The Dosha Kit has a 7-day meal guide, shopping list, daily routine and movement sessions for every dosha. Instant PDF, 14-day refund.</p>
         <a href="${kitUrl}" style="display:inline-block;background:${color};color:#ffffff;font-weight:700;font-size:15px;padding:12px 24px;border-radius:999px;text-decoration:none;">See the Dosha Kit</a>
       </div>
-      <p style="font-size:12px;line-height:1.6;color:#7a6a58;margin:24px 0 0;">This plan describes traditional Ayurvedic tendencies for education and self-understanding. It is not medical advice or a diagnosis. You received it because you asked for it on the DoshaFlow dosha quiz. <a href="${quizUrl}" style="color:#7a5c3e;">Retake the quiz</a></p>
+      <p style="font-size:12px;line-height:1.6;color:#7a6a58;margin:24px 0 0;">This plan describes traditional Ayurvedic tendencies for education and self-understanding. It is not medical advice or a diagnosis. You received it because you asked for it on the DoshaFlow dosha quiz. <a href="${quizUrl}" style="color:#7a5c3e;">Retake the quiz</a>${
+        unsubscribeUrl ? ` &middot; <a href="${unsubscribeUrl}" style="color:#7a5c3e;">Unsubscribe</a>` : ""
+      }</p>
     </div>
   </body>
 </html>`
@@ -100,6 +104,7 @@ export function buildPlanEmail(params: {
     `Want the full 7-day version? See the Dosha Kit: ${kitUrl}`,
     "",
     "This plan is for education and self-understanding, not medical advice. You received it because you asked for it on the DoshaFlow dosha quiz.",
+    ...(unsubscribeUrl ? [`Unsubscribe: ${unsubscribeUrl}`] : []),
   ].join("\n")
 
   return { subject, html, text }
