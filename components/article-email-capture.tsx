@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { trackConversion } from "@/lib/analytics"
 import { m } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 
@@ -24,6 +25,7 @@ export function ArticleEmailCapture({ articleTitle = "this article" }: ArticleEm
       })
 
       if (response.ok) {
+        trackConversion("signup_article")
         setStatus("success")
         setEmail("")
         setTimeout(() => setStatus("idle"), 3000)

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { trackConversion } from "@/lib/analytics"
 
 export function TeaWaitlist() {
   const [email, setEmail] = useState("")
@@ -17,6 +18,7 @@ export function TeaWaitlist() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: value }),
       })
+      if (res.ok) trackConversion("waitlist_tea")
       setState(res.ok ? "done" : "error")
     } catch {
       setState("error")

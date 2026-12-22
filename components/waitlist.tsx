@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { trackConversion } from "@/lib/analytics"
 import { m } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 
@@ -30,6 +31,7 @@ export function Waitlist() {
         throw new Error("Subscription failed")
       }
 
+      trackConversion("waitlist_doshaflow")
       setSubmitted(true)
     } catch {
       setError("Something went wrong — try again.")

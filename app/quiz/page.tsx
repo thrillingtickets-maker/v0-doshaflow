@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { trackEvent, getAttribution, sanitizeSourceSlug } from "@/lib/analytics"
+import { trackEvent, trackConversion, getAttribution, sanitizeSourceSlug } from "@/lib/analytics"
 import { DOSHA_NAMES, DOSHA_PATTERN, DOSHA_PLAN, type DoshaKey } from "@/lib/dosha-plan"
 import { classifyDoshaResult } from "@/lib/dosha-result"
 import { KIT_PRICE } from "@/lib/kit"
@@ -45,6 +45,7 @@ export default function QuizPage() {
   const [emailError, setEmailError] = useState("")
   const startTimeRef = useRef<number | null>(null)
   const emailCtaRef = useRef<HTMLDivElement | null>(null)
+  const quizBoxRef = useRef<HTMLDivElement | null>(null)
   const pageViewTrackedRef = useRef(false)
 
   useEffect(() => {
@@ -75,6 +76,15 @@ export default function QuizPage() {
     startTimeRef.current = Date.now()
     trackEvent("quiz_start", getAttribution())
     setShowIntro(false)
+  }
+
+  // On phones the intro text pushes the quiz's own Start button more than a
+  // screen down, so this button starts the quiz and scrolls to question 1.
+  function handleQuickStart() {
+    handleStart()
+    window.requestAnimationFrame(() => {
+      quizBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    })
   }
 
   const progress = Math.round((current / questions.length) * 100)
@@ -173,6 +183,7 @@ export default function QuizPage() {
         saved: data?.saved !== false,
         plan_sent: data?.planSent === true,
       })
+      trackConversion("signup_quiz_plan")
       setPlanSent(data?.planSent === true)
       setSubmitted(true)
     } catch {
@@ -273,6 +284,14 @@ export default function QuizPage() {
         .dosha-icon-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #7a6a58; }
         .intro-title { font-size: clamp(2rem, 5.5vw, 2.8rem); font-weight: 800; color: #3d2e1e; margin-bottom: 1rem; letter-spacing: -0.5px; line-height: 1.15; }
         .intro-desc { font-size: 1.05rem; color: #7a6a58; line-height: 1.7; max-width: 500px; margin: 0 auto 2.5rem; }
+        .quick-start { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+        .quick-start-btn { background: linear-gradient(135deg, #c8843a 0%, #b5732a 100%); color: white; font-size: 1.05rem; font-weight: 800; padding: 0.95rem 2rem; border-radius: 2rem; border: none; cursor: pointer; font-family: inherit; box-shadow: 0 4px 16px rgba(200,132,58,0.35); }
+        .quick-start-btn:hover { opacity: 0.92; }
+        .quick-start-note { font-size: 0.85rem; color: #7a6a58; font-weight: 600; }
+        .kit-mini { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; background: #fbf7f0; border: 1px solid #e6d6bf; border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+        .kit-mini p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: #3d2e1e; flex: 1 1 240px; }
+        .kit-mini a { display: inline-block; color: white; font-weight: 700; font-size: 0.88rem; padding: 0.65rem 1.25rem; border-radius: 2rem; text-decoration: none; white-space: nowrap; }
+        @media (max-width: 600px) { .quick-start { align-items: stretch; } .quick-start-btn { width: 100%; } .kit-mini a { width: 100%; text-align: center; } }
         .start-btn { background: linear-gradient(135deg, #c8843a 0%, #b5732a 100%); color: white; font-size: 1.25rem; font-weight: 800; padding: 1.3rem 3rem; border-radius: 2rem; border: none; cursor: pointer; transition: all 0.25s; font-family: inherit; letter-spacing: 0.2px; box-shadow: 0 6px 24px rgba(200,132,58,0.38); }
         .start-btn:hover { background: linear-gradient(135deg, #b5732a 0%, #a5621a 100%); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(200,132,58,0.5); }
         @media (max-width: 600px) {
@@ -307,6 +326,14 @@ export default function QuizPage() {
       <section className="quiz-content">
         <div className="quiz-content-inner">
           <h1>Free Dosha Quiz: Discover Your Ayurvedic Body Type — Vata, Pitta, or Kapha</h1>
+          {showIntro && (
+            <div className="quick-start">
+              <button type="button" className="quick-start-btn" onClick={handleQuickStart}>
+                Start the free quiz →
+              </button>
+              <span className="quick-start-note">25 questions, about 3 minutes. No email needed.</span>
+            </div>
+          )}
           <p>
             Take this free dosha quiz to discover your Ayurvedic body type in about 3 minutes.
             Your dosha is your Ayurvedic body type — the combination of physical, mental, and
@@ -324,7 +351,7 @@ export default function QuizPage() {
         </div>
       </section>
 
-      <div className="quiz-page" style={showResult ? { backgroundColor: 'transparent' } : undefined}>
+      <div className="quiz-page" ref={quizBoxRef} style={showResult ? { backgroundColor: 'transparent' } : undefined}>
         <div className="quiz-container">
           {showIntro ? (
             <div style={{ minHeight: "100vh", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "24px", paddingTop: "40px", backgroundColor: "#1a3328" }}>
@@ -544,6 +571,17 @@ export default function QuizPage() {
               </div>
 
 
+              <div className="kit-mini">
+                <p><strong>Want the full 7 days?</strong> The Dosha Kit has your meal guide, shopping list, daily routine card and movement sessions. {KIT_PRICE}, instant download.</p>
+                <a
+                  href="/kit"
+                  style={{ background: result.kitColor }}
+                  onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "under_email" })}
+                >
+                  See the Dosha Kit
+                </a>
+              </div>
+
               <div className="result-grid">
                 <div className="result-card">
                   <h4>Dominant Pattern: {DOSHA_NAMES[dominant]}</h4>
@@ -611,7 +649,7 @@ export default function QuizPage() {
                   href="/kit"
                   className="kit-offer-btn"
                   style={{ background: result.kitColor }}
-                  onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type })}
+                  onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "bottom" })}
                 >
                   See the Dosha Kit, {KIT_PRICE}
                 </a>
