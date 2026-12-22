@@ -16,6 +16,7 @@ export async function GET() {
   const staticPageList: { loc: string; priority: string }[] = [
     { loc: "https://www.doshaflow.com", priority: "1.0" },
     { loc: "https://www.doshaflow.com/quiz", priority: "0.9" },
+    { loc: "https://www.doshaflow.com/dosha-quiz-widget", priority: "0.5" },
     { loc: "https://www.doshaflow.com/about", priority: "0.8" },
     { loc: "https://www.doshaflow.com/blog", priority: "0.8" },
     { loc: "https://www.doshaflow.com/guides", priority: "0.9" },

@@ -114,6 +114,7 @@ console.log(`wrote ${entries.length} entries`)
 const STATIC_ROUTES = {
   "": ["app/page.tsx"],
   quiz: ["app/quiz/page.tsx", "app/quiz/layout.tsx"],
+  "dosha-quiz-widget": ["app/dosha-quiz-widget/page.tsx"],
   about: ["app/about/page.tsx", "app/about/layout.tsx"],
   blog: ["app/blog/page.tsx", "app/blog/layout.tsx"],
   guides: ["app/guides/page.tsx"],
