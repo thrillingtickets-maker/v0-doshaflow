@@ -346,7 +346,9 @@ export default function QuizPage() {
             about your digestion, sleep, energy patterns, stress response, and physical build to
             identify your primary dosha — and what it means for your diet, daily routine, and
             recovery. Answer for how you have been for most of your life, not just this week. No
-            sign-up and no email required to start.
+            sign-up and no email required to start. Think of it as a simple Ayurveda test you can
+            take at home: 25 questions across seven areas, with your Vata, Pitta, and Kapha scores
+            shown the moment you finish.
           </p>
         </div>
       </section>
@@ -762,7 +764,68 @@ export default function QuizPage() {
             content, and where our evidence comes from.
           </p>
 
+          <h2>What Makes a Good Online Dosha Quiz</h2>
+          <p>
+            People often ask which online dosha quiz is the best or the most accurate. No online
+            quiz is a clinical test, and an in-person consultation with a trained Ayurvedic
+            practitioner goes much deeper. Still, some quizzes are far more useful than others.
+            These are the things worth looking for, and how this one handles each:
+          </p>
+          <ul>
+            <li>
+              <strong>It asks about your whole life, not this week.</strong> Your constitution
+              (prakriti) is your lifelong baseline. This quiz asks you to answer for your usual
+              patterns, so a stressful month doesn&rsquo;t decide your type.
+            </li>
+            <li>
+              <strong>It covers more than your body.</strong> The 25 questions span seven areas:
+              body and build, digestion and appetite, sleep, energy, mind and thinking, stress and
+              emotions, and everyday tendencies.
+            </li>
+            <li>
+              <strong>It shows percentages, not one label.</strong> You see how your answers split
+              across Vata, Pitta, and Kapha, out of 100.
+            </li>
+            <li>
+              <strong>It handles blends.</strong> Most people are a mix. When your top two doshas
+              are within 15 points, you get a two-dosha type such as Vata-Pitta, and when all three
+              are within 15 points, you get a tridoshic result.
+            </li>
+            <li>
+              <strong>It tells you what to do next.</strong> Your result comes with starting
+              guidance on sleep, digestion, stress, food, movement, and your morning routine, plus
+              three things to try this week.
+            </li>
+            <li>
+              <strong>It doesn&rsquo;t hold your result hostage.</strong> There is no email gate.
+              Your full result shows on screen, and emailing yourself the plan is optional.
+            </li>
+            <li>
+              <strong>It is honest about its limits.</strong> A dosha quiz is an educational
+              starting point. It can&rsquo;t diagnose anything, and it isn&rsquo;t a substitute
+              for medical care.
+            </li>
+          </ul>
+
           <h2>Dosha Quiz: Frequently Asked Questions</h2>
+          <div className="quiz-faq-item">
+            <h3>What is the most accurate dosha quiz?</h3>
+            <p>
+              No online dosha quiz is clinically validated, so treat any result, including this
+              one, as a starting point. The most useful quizzes ask about your lifelong patterns,
+              cover digestion, sleep, energy, and stress as well as your body, show a percentage
+              for each dosha, and handle two-dosha results. For a deeper reading, a trained
+              Ayurvedic practitioner can assess you in person.
+            </p>
+          </div>
+          <div className="quiz-faq-item">
+            <h3>Is the dosha quiz really free?</h3>
+            <p>
+              Yes. The quiz and your full result are free, with no sign-up and no email needed.
+              After your result, you can choose to email yourself a starter plan, and there is an
+              optional paid Dosha Kit if you want a longer guide for your type.
+            </p>
+          </div>
           <div className="quiz-faq-item">
             <h3>How accurate is the dosha quiz?</h3>
             <p>
@@ -811,6 +874,22 @@ export default function QuizPage() {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: [
+              {
+                "@type": "Question",
+                name: "What is the most accurate dosha quiz?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "No online dosha quiz is clinically validated, so treat any result, including this one, as a starting point. The most useful quizzes ask about your lifelong patterns, cover digestion, sleep, energy, and stress as well as your body, show a percentage for each dosha, and handle two-dosha results. For a deeper reading, a trained Ayurvedic practitioner can assess you in person.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Is the dosha quiz really free?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes. The quiz and your full result are free, with no sign-up and no email needed. After your result, you can choose to email yourself a starter plan, and there is an optional paid Dosha Kit if you want a longer guide for your type.",
+                },
+              },
               {
                 "@type": "Question",
                 name: "How accurate is the dosha quiz?",

@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: { absolute: "Free Dosha Quiz (No Email Required) | DoshaFlow" },
+  title: { absolute: "Free Dosha Quiz & Test (No Email Required) | DoshaFlow" },
   description:
-    "No email, no sign-up: take the free dosha quiz to discover whether you're Vata, Pitta, or Kapha. 25 questions, instant personalized results, about 3 minutes.",
+    "No email, no sign-up: take the free dosha quiz and test to discover whether you're Vata, Pitta, Kapha, or a two-dosha type. 25 questions, instant results.",
   keywords: [
     "dosha quiz",
     "free dosha quiz",
@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     "ayurvedic body type",
     "vata pitta kapha quiz",
     "dosha test",
+    "ayurveda test",
+    "what is my dosha",
   ],
   alternates: { canonical: "/quiz" },
   openGraph: {
