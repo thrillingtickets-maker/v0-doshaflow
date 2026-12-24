@@ -4,11 +4,11 @@ import Link from "next/link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Kapha Dosha Guide: Weight, Fatigue & Motivation | DoshaFlow",
-  description: "Understand Kapha dosha: what it is, how it shows up, and practical ways to rebalance it. Covers weight, lethargy, stagnation, and nervous system recovery.",
+  title: "What Is Kapha Dosha? Fatigue, Weight and How to Get Moving",
+  description: "Kapha dosha in plain terms: why it shows up as low energy, weight gain and stuck motivation, and the movement, foods and herbs that lift it.",
   alternates: { canonical: "https://www.doshaflow.com/kapha" },
   openGraph: {
-    title: "Kapha Dosha Guide: Weight, Fatigue & Motivation | DoshaFlow",
+    title: "What Is Kapha Dosha? Fatigue, Weight and How to Get Moving",
     description: "Understand Kapha dosha — the causes of weight gain, fatigue, and stagnation. Stimulating foods, movement protocols, and herbs to restore energy and clarity.",
     type: "article",
     url: "https://www.doshaflow.com/kapha",

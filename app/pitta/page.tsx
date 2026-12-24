@@ -4,11 +4,11 @@ import Link from "next/link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Pitta Dosha Guide: Burnout, Inflammation & Stress | DoshaFlow",
-  description: "Understand Pitta dosha: what it is, how it shows up, and practical ways to rebalance it. Covers burnout, inflammation, irritability, and nervous recovery.",
+  title: "What Is Pitta Dosha? Burnout, Heat and How to Cool It Down",
+  description: "Pitta dosha in plain terms: why it shows up as burnout, irritability and inflammation, and the cooling foods, herbs and habits that bring it back down.",
   alternates: { canonical: "https://www.doshaflow.com/pitta" },
   openGraph: {
-    title: "Pitta Dosha Guide: Burnout, Inflammation & Stress | DoshaFlow",
+    title: "What Is Pitta Dosha? Burnout, Heat and How to Cool It Down",
     description: "Understand Pitta dosha — the causes of burnout, inflammation, and driven exhaustion. Cooling foods, herbs, and daily practices for sustainable energy.",
     type: "article",
     url: "https://www.doshaflow.com/pitta",
