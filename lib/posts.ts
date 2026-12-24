@@ -301,7 +301,7 @@ export const posts: Post[] = [
     date: "December 7, 2026",
     category: "Doshas",
     excerpt: "Vata Kapha is the only dual dosha that's cold on both sides \u2014 which is why you can feel wired and sluggish in the same afternoon. Here's what that combination actually means, and how to eat and live so neither half takes over.",
-    seoTitle: "Vata Kapha Dosha: Traits, Imbalance & Diet | DoshaFlow",
+    seoTitle: "Vata Kapha Dosha: Personality, Imbalance and Diet",
     seoDescription: "Vata Kapha dosha is cold on both sides \u2014 dry and heavy at once. Learn the signs, the foods that help, and a daily routine built for this dual type.",
     content: `
 <p>If your quiz came back Vata Kapha dosha, you probably recognised yourself in both descriptions and neither. Vata Kapha is the dual constitution that confuses people most, because its two doshas look like opposites \u2014 one light and restless, the other heavy and steady \u2014 yet they share the one quality that matters most for how you feel day to day: cold.</p>
@@ -1016,7 +1016,7 @@ export const posts: Post[] = [
     excerpt:
       "Triphala is the most-prescribed formula in Ayurveda and the most oversold one online. Here is what it actually does, how long it takes, and who should skip it.",
     seoTitle: "Triphala Benefits: What It's Good For and How to Take It",
-    seoDescription: "Triphala benefits for digestion and constipation, powder vs capsules, morning or night, triphala tea and kadha, and who should skip it. Plus a free dosha quiz.",
+    seoDescription: "Triphala benefits for digestion and constipation, triphala churna vs capsules, morning or night, triphala tea and kadha, and who should skip it.",
     content: `<p>Triphala has been Ayurveda's default answer to "my digestion is off" for roughly two thousand years. The honest version of triphala's benefits is narrower than the internet suggests, but still useful: it is a gentle, non-habit-forming bowel regulator, rich in polyphenols, with a slow, cumulative effect on digestion. It is not a detox, it is not a fat burner, and it will not outrun a diet built on stress, caffeine and late dinners.</p>
 
 <p>This guide covers what triphala is good for, how it compares in powder, capsule, tea and kadha form, whether to take it in the morning or at night, and when to avoid it altogether.</p>
@@ -3106,8 +3106,8 @@ export const posts: Post[] = [
     title: "Signs of Nervous System Burnout \u2014 And the Ayurvedic Path Back",
     date: "September 26, 2026",
     excerpt: "Nervous system burnout is not ordinary tiredness. Here are the specific signs, what causes it in Ayurvedic terms, and a practical approach to recovery.",
-    seoTitle: "Signs of Nervous System Burnout",
-    seoDescription: "Nervous system burnout is not ordinary tiredness. Here are the specific signs, what causes it in Ayurvedic terms, and the recovery protocol that actually works.",
+    seoTitle: "Nervous System Burnout: Signs, Causes and a Recovery Plan",
+    seoDescription: "The physical signs of nervous system burnout, why rest alone doesn't fix it, the three burnout patterns by dosha, and a phased Ayurvedic recovery plan.",
     content: `<h2>What Burnout Actually Is in Ayurvedic Terms</h2><p>Burnout is not ordinary stress \u2014 it is the nervous system's state after sustained excessive activation. In Ayurvedic terms, it is primarily a Pitta disorder combined with Vata depletion. Pitta has been overstimulated \u2014 the fire has burned too hot for too long. Vata has been depleted by the constant activation and demand. The result is exhaustion that does not resolve with a day off. The solution requires addressing both the excess heat and the depletion simultaneously.</p><div style="background:#f0ebe2;border-radius:12px;padding:40px;margin:48px 0;">
   <div style="font-size:11px;letter-spacing:0.15em;color:#b5763a;text-transform:uppercase;text-align:center;margin-bottom:24px;">Signs your nervous system is burned out \u2014 not just tired</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -5338,8 +5338,8 @@ export const posts: Post[] = [
     title: "Ayurvedic Herbs for Sleep: Which One Matches Your Specific Sleep Problem",
     date: "September 21, 2026",
     excerpt: "Most people take the wrong sleep herb because they never defined what kind of bad sleep they have. Here is how to match the herb to the actual failure point.",
-    seoTitle: "Ayurvedic Herbs for Sleep, Matched to Your Sleep Problem",
-    seoDescription: "Ayurvedic herbs for sleep matched to the problem: trouble falling asleep, 3am waking or unrefreshing sleep. Tagara, jatamansi, ashwagandha and brahmi.",
+    seoTitle: "Ayurvedic Herbs for Deep Sleep: Which One Fits Your Problem",
+    seoDescription: "Ayurvedic herbs for deep sleep, matched to the problem: trouble falling asleep, 3am waking or unrefreshing sleep. Tagara, jatamansi, ashwagandha and brahmi.",
     content: `
 <p>Ayurvedic herbs for sleep get recommended the way painkillers get recommended \u2014 as if "sleep" were one problem with one solution. It is not. Failing to fall asleep and waking at 3:40am with your heart going are two different physiological events, and the herb that fixes one can be useless or counterproductive for the other. That is the single most common reason people conclude ayurvedic herbs for sleep "don't work on them": they took a sedating herb for a cortisol problem, or an adaptogen for a nervous system that simply would not switch off.</p>
 
@@ -5736,8 +5736,8 @@ export const posts: Post[] = [
     title: "Hair Loss in Ayurveda: Understanding the Dosha-Specific Roots",
     date: "June 3, 2026",
     excerpt: "Hair loss is not primarily a scalp issue in Ayurveda. It signals systemic imbalance \u2014 excess heat in the blood, poor nutrition, or nervous system depletion. Here is the complete framework.",
-    seoTitle: "Hair Loss in Ayurveda: Dosha-Specific Causes and Treatments",
-    seoDescription: "A complete guide to hair loss through Ayurveda. Identify your dosha type and the Ayurvedic approach to hair thinning, greying, and shedding.",
+    seoTitle: "Ayurvedic Treatment for Hair Loss: Causes by Dosha",
+    seoDescription: "How Ayurveda treats hair loss by dosha: Pitta thinning and early greying, dry, brittle Vata hair, an oily Kapha scalp, and the oils, diet and herbs for each.",
     content: `<p>Hair loss is one of the most psychologically distressing conditions people experience, yet modern medicine has almost no effective interventions. The only options are medications with side effects or expensive procedures. Ayurveda takes a completely different approach. It does not treat hair loss as a scalp problem. It treats it as a symptom of systemic imbalance.</p><div style="background:#f0ebe2;border-radius:12px;padding:48px;text-align:center;margin:48px 0;">
   <div style="font-size:64px;font-weight:700;color:#8c7055;font-family:Georgia,serif;">Pitta</div>
   <div style="color:#b5763a;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;margin:8px 0;">The dosha most associated with premature hair thinning and early greying</div>

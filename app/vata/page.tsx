@@ -4,11 +4,11 @@ import Link from "next/link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Vata Dosha Guide: Anxiety, Sleep & Nervous System | DoshaFlow",
-  description: "Understand Vata dosha: what it is, how it shows up, and practical ways to rebalance it. Covers anxiety, poor sleep, digestion, and nervous system recovery.",
+  title: "What Is Vata Dosha? Anxiety, Sleep and How to Rebalance It",
+  description: "Vata dosha in plain terms: why it shows up as anxiety, light sleep, cold hands and an unsettled gut, and the routine, foods, oil and herbs that steady it.",
   alternates: { canonical: "https://www.doshaflow.com/vata" },
   openGraph: {
-    title: "Vata Dosha Guide: Anxiety, Sleep & Nervous System | DoshaFlow",
+    title: "What Is Vata Dosha? Anxiety, Sleep and How to Rebalance It",
     description: "Understand Vata dosha — the causes of anxiety, poor sleep, and nervous system depletion. Daily routines, foods, herbs, and the Ayurvedic path to balance.",
     type: "article",
     url: "https://www.doshaflow.com/vata",
