@@ -117,6 +117,10 @@ export const retreatPins: Record<string, RetreatPin> = {
   "retreat-pin-lunch-plate": { headline: "What I Ate at an Ayurvedic Retreat", photo: "retreat-lunch-plate", page: "retreat-day-5", layout: 1 },
   "retreat-pin-dosa": { headline: "An Ayurvedic Retreat Breakfast in India", photo: "dosa-breakfast", page: "retreat-day-4", layout: 0 },
   "retreat-pin-dal-rice": { headline: "Which Foods Suit Your Dosha?", photo: "dal-rice-dinner", page: "quiz", layout: 1 },
+  // Added Dec 25 after the shirodhara, steam box and kizhi pins were posted by hand.
+  "retreat-pin-tomato-plate": { headline: "A Light Ayurvedic Retreat Dinner", photo: "tomato-dinner-plate", page: "retreat-day-7", layout: 1 },
+  "retreat-pin-spice-tray": { headline: "Inside an Ayurvedic Cooking Class", photo: "cooking-class-spice-tray", page: "retreat-day-8", layout: 0 },
+  "retreat-pin-dinner-buffet": { headline: "Dinner at an Ayurvedic Retreat", photo: "retreat-dinner-buffet", page: "retreat-day-3", layout: 1 },
 }
 
 // Picks a page's main-image photo and layout from its slug, so they stay the same between builds.
