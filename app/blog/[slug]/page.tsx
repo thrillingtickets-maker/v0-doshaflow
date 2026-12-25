@@ -4,6 +4,7 @@ import { ArticleHero } from "@/components/article-hero"
 import { ArticleEmailCapture } from "@/components/article-email-capture"
 import { ArticleQuizCta } from "@/components/article-quiz-cta"
 import { QuizCta } from "@/components/QuizCta"
+import { DoshaKitOffer, doshaForSlug } from "@/components/DoshaKitOffer"
 import { SourcesEvidence } from "@/components/sources-evidence"
 import { getArticleSources } from "@/lib/article-sources"
 import { quizHrefForArticle } from "@/lib/analytics"
@@ -535,6 +536,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               dangerouslySetInnerHTML={{ __html: body }}
             />
           )}
+
+          {(() => {
+            const dosha = doshaForSlug(slug)
+            return dosha ? <DoshaKitOffer dosha={dosha} /> : null
+          })()}
 
           <SourcesEvidence sources={getArticleSources(slug)} />
 
