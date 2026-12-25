@@ -1,4 +1,5 @@
 import { track } from "@vercel/analytics"
+import { pinterestTrack } from "@/lib/pinterest-tag"
 
 export type AnalyticsEvent =
   | "quiz_page_view"
@@ -63,6 +64,8 @@ type RampifyWindow = Window & { rampify?: { trackConversion?: (opts: { label: st
  */
 export function trackConversion(label: string) {
   if (typeof window === "undefined") return
+  // Email signups also count as a Pinterest "lead", so ads can be judged by signups.
+  if (label.startsWith("signup")) pinterestTrack("lead", { lead_type: label })
   try {
     ;(window as RampifyWindow).rampify?.trackConversion?.({ label })
   } catch {
