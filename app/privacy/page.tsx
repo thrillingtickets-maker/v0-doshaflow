@@ -32,7 +32,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-3 text-foreground leading-relaxed ml-4">
                 <li><strong>Email addresses</strong> — from our waitlist and newsletter signup forms. We use these to send you occasional wellness guides and product updates.</li>
-                <li><strong>Quiz responses</strong> — when you take the Ayurvedic dosha quiz, we collect your answers. This data is stored anonymously and is never linked to your identity or email address.</li>
+                <li><strong>Quiz results</strong> — the quiz scores your answers in your browser. If you ask us to email your plan, we save your result (your dosha and its Vata, Pitta and Kapha percentages) with your email address so we can send it. Your individual answers are not saved.</li>
                 <li><strong>Basic analytics</strong> — we track which pages you visit to understand which content is most useful. This is aggregated data only — we cannot see your individual browsing history.</li>
                 <li><strong>Ad measurement</strong> — we use the Pinterest tag to see whether our Pinterest ads lead to visits, email signups or clicks to buy the Dosha Kit. Pinterest receives the pages you visit on our site and those actions, never your email address or quiz answers.</li>
               </ul>
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
                 Data sharing
               </h2>
               <p className="text-foreground leading-relaxed">
-                We do not sell your data to third parties. The Pinterest tag shares the pages you visit and the actions listed above with Pinterest so we can measure our ads; it is switched off if your browser sends a Global Privacy Control or Do Not Track signal. Your email address is processed by Resend, our email service provider, which is required to send you emails. Resend does not use your email for any other purpose.
+                We do not sell your data to third parties. The Pinterest tag shares the pages you visit and the actions listed above with Pinterest so we can measure our ads; it is switched off if your browser sends a Global Privacy Control or Do Not Track signal. Your email address and quiz result are stored by Kit (formerly ConvertKit), which runs our email list. Resend delivers the plan emails we send after the quiz. Both process your data only to provide these services to us.
               </p>
             </section>
 
