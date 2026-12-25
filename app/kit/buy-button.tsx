@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react"
 import { KIT_CHECKOUT_URL, KIT_PRICE } from "@/lib/kit"
+import { pinterestTrack } from "@/lib/pinterest-tag"
 
 // Rampify's tracker (loaded in app/layout.tsx) exposes window.rampify.
 // A click on the buy button is logged as a "purchase" goal so Rampify can show
@@ -13,6 +14,8 @@ const CONVERSION_LABEL = "purchase_dosha_kit"
 
 export function BuyButton({ className = "" }: { className?: string }) {
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
+    // A click through to Gumroad, not a finished sale, so it's an add-to-cart.
+    pinterestTrack("addtocart", { value: 24, currency: "USD", order_quantity: 1 })
     const rampify = (window as unknown as { rampify?: Rampify }).rampify
     if (!rampify?.trackConversion) return
     try {

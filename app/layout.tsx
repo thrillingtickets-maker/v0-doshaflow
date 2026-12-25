@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
+import { PinterestTag } from '@/components/pinterest-tag'
 import { MotionProvider } from '@/components/motion-provider'
 import { PINTEREST_VERIFY } from '@/lib/pinterest-verify'
 import './globals.css'
@@ -95,6 +96,7 @@ export default function RootLayout({
           data-site-id="6df0eea7-b3dc-43a0-9d35-27714b47c0bf"
           strategy="afterInteractive"
         />
+        {process.env.NODE_ENV === 'production' && <PinterestTag />}
       </body>
     </html>
   )

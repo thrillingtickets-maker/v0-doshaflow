@@ -19,7 +19,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-sm text-muted-foreground mb-12">
-            Last updated: June 2026
+            Last updated: December 2026
           </p>
 
           <div className="prose prose-sm max-w-none space-y-8">
@@ -34,6 +34,7 @@ export default function PrivacyPage() {
                 <li><strong>Email addresses</strong> — from our waitlist and newsletter signup forms. We use these to send you occasional wellness guides and product updates.</li>
                 <li><strong>Quiz responses</strong> — when you take the Ayurvedic dosha quiz, we collect your answers. This data is stored anonymously and is never linked to your identity or email address.</li>
                 <li><strong>Basic analytics</strong> — we track which pages you visit to understand which content is most useful. This is aggregated data only — we cannot see your individual browsing history.</li>
+                <li><strong>Ad measurement</strong> — we use the Pinterest tag to see whether our Pinterest ads lead to visits, email signups or clicks to buy the Dosha Kit. Pinterest receives the pages you visit on our site and those actions, never your email address or quiz answers.</li>
               </ul>
             </section>
 
@@ -53,7 +54,7 @@ export default function PrivacyPage() {
                 Data sharing
               </h2>
               <p className="text-foreground leading-relaxed">
-                We do not sell your data to third parties. We do not share your information with advertising networks. Your email address is processed by Resend, our email service provider, which is required to send you emails. Resend does not use your email for any other purpose.
+                We do not sell your data to third parties. The Pinterest tag shares the pages you visit and the actions listed above with Pinterest so we can measure our ads; it is switched off if your browser sends a Global Privacy Control or Do Not Track signal. Your email address is processed by Resend, our email service provider, which is required to send you emails. Resend does not use your email for any other purpose.
               </p>
             </section>
 
@@ -62,7 +63,7 @@ export default function PrivacyPage() {
                 Cookies
               </h2>
               <p className="text-foreground leading-relaxed">
-                We use basic session cookies to keep you logged into your account and analytics cookies to track page visits. We do not use advertising cookies or tracking cookies that follow you across the web.
+                We use basic session cookies to keep you logged into your account and analytics cookies to track page visits. The Pinterest tag sets cookies that Pinterest uses to measure ads, which can recognize your browser across sites. It does not load if your browser sends a Global Privacy Control or Do Not Track signal, and you can also block it in your browser settings.
               </p>
             </section>
 
