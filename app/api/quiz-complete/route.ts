@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   const resend = new Resend(process.env.RESEND_API_KEY)
 
   const body = await request.json().catch(() => ({}))
-  const { result, email, timestamp } = body as {
+  const { result, timestamp } = body as {
     result?: string
     email?: string
     timestamp?: string
@@ -29,14 +29,11 @@ export async function POST(request: Request) {
           <td style="padding: 12px 0; border-bottom: 1px solid #eee;">${escapeHtml(String(result || "Unknown").slice(0, 120))}</td>
         </tr>
         <tr>
-          <td style="padding: 12px 0; border-bottom: 1px solid #eee; font-weight: 600;">Email</td>
-          <td style="padding: 12px 0; border-bottom: 1px solid #eee;">${escapeHtml(String(email || "Not provided").slice(0, 254))}</td>
-        </tr>
-        <tr>
           <td style="padding: 12px 0; font-weight: 600;">Completed</td>
           <td style="padding: 12px 0;">${escapeHtml(formattedTime)}</td>
         </tr>
       </table>
+      <p style="margin: 20px 0 0; font-size: 13px; color: #7a6a58; line-height: 1.6;">This notice goes out the moment someone finishes, before they can leave an email. Signups from the results page arrive in Kit.</p>
     </div>
   `
 

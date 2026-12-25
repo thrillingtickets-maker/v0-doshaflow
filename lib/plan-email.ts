@@ -4,6 +4,7 @@
 // not Kit has an automation set up.
 
 import { DOSHA_NAMES, DOSHA_PLAN } from "@/lib/dosha-plan"
+import { seasonalGuide } from "@/lib/seasonal-guide"
 import { results } from "@/lib/dosha-quiz-data"
 import { DOSHA_RESULT_LABELS, rankDoshas, type DoshaResultType } from "@/lib/dosha-result"
 
@@ -35,7 +36,9 @@ export function buildPlanEmail(params: {
   const plan = DOSHA_PLAN[first.key]
   const color = copy.kitColor
 
+  const seasonal = seasonalGuide(first.key)
   const sections: Section[] = [
+    { heading: `Your ${seasonal.label} guide for ${DOSHA_NAMES[first.key]}`, items: seasonal.tips },
     { heading: "Three things to try this week", items: plan.thisWeek, ordered: true },
     { heading: "Morning routine", items: plan.morning },
     { heading: "Food suggestions", items: copy.diet },
@@ -45,7 +48,7 @@ export function buildPlanEmail(params: {
     { heading: "Herbs traditionally used for your type", items: copy.herbs },
   ]
 
-  const subject = `Your ${label} starter plan from DoshaFlow`
+  const subject = `Your ${label} dosha result and plan from DoshaFlow`
   const kitUrl = `${SITE}/kit?utm_source=quiz_email&utm_medium=email&utm_campaign=starter_plan`
   const quizUrl = `${SITE}/quiz?utm_source=quiz_email&utm_medium=email&utm_campaign=starter_plan`
 

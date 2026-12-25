@@ -6,6 +6,7 @@ import { DOSHA_NAMES, DOSHA_PATTERN, DOSHA_PLAN, type DoshaKey } from "@/lib/dos
 import { classifyDoshaResult } from "@/lib/dosha-result"
 import { KIT_PRICE } from "@/lib/kit"
 import { questions, results } from "@/lib/dosha-quiz-data"
+import { seasonFor } from "@/lib/seasonal-guide"
 
 function getResult(v: number, p: number, k: number) {
   const total = v + p + k
@@ -39,6 +40,7 @@ export default function QuizPage() {
   const [email, setEmail] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const [planSent, setPlanSent] = useState(false)
+  const [activeForm, setActiveForm] = useState<"top" | "bottom">("top")
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
   const [hoveredCard, setHoveredCard] = useState<number | null>(null)
@@ -143,9 +145,10 @@ export default function QuizPage() {
     ? getResult(counts.V || 0, counts.P || 0, counts.K || 0)
     : { type: "", vPct: 0, pPct: 0, kPct: 0, result: results.V }
 
-  async function handleSubmit(event?: React.FormEvent) {
+  async function handleSubmit(event: React.FormEvent | undefined, placement: "top" | "bottom") {
     event?.preventDefault()
     if (loading || submitted) return
+    setActiveForm(placement)
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
       setEmailError("Please enter a valid email address.")
       return
@@ -182,6 +185,7 @@ export default function QuizPage() {
         personalized: data?.personalized === true,
         saved: data?.saved !== false,
         plan_sent: data?.planSent === true,
+        placement,
       })
       trackConversion("signup_quiz_plan")
       setPlanSent(data?.planSent === true)
@@ -203,6 +207,50 @@ export default function QuizPage() {
   const dominant = ranked[0].key
   const secondary = ranked[1].key
   const plan = DOSHA_PLAN[dominant]
+
+  const seasonLabel = seasonFor(new Date())
+
+  // One email field, shown under the result and again after the full plan.
+  // Both share the same state, so either one completes the signup.
+  function emailForm(placement: "top" | "bottom") {
+    const inputId = `quiz-email-${placement}`
+    const errorId = `${inputId}-error`
+    return (
+      <>
+        {!submitted ? (
+          <form className="email-row" onSubmit={(event) => handleSubmit(event, placement)} noValidate>
+            <label htmlFor={inputId} className="sr-only">Email address</label>
+            <input
+              id={inputId}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              className="email-input"
+              placeholder="Your email address"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              aria-invalid={emailError && activeForm === placement ? true : undefined}
+              aria-describedby={emailError && activeForm === placement ? errorId : undefined}
+            />
+            <button type="submit" className="kit-btn" style={{ color: placement === "top" ? result.kitColor : "#ffffff", background: placement === "top" ? "#ffffff" : result.kitColor }} disabled={loading}>
+              {loading ? "Sending..." : "Email me my result"}
+            </button>
+          </form>
+        ) : (
+          <div className="success-note" role="status">
+            {planSent
+              ? `Sent. Your ${result.title} result and plan are on their way to your inbox.`
+              : "You're on the list. Check your inbox."}
+          </div>
+        )}
+        {emailError && activeForm === placement && <p id={errorId} className="email-error" role="alert">{emailError}</p>}
+        <p className="privacy-note">No spam. You&apos;ll also get the occasional DoshaFlow newsletter. Unsubscribe anytime.</p>
+      </>
+    )
+  }
 
   return (
     <>
@@ -288,6 +336,12 @@ export default function QuizPage() {
         .quick-start-btn { background: linear-gradient(135deg, #c8843a 0%, #b5732a 100%); color: white; font-size: 1.05rem; font-weight: 800; padding: 0.95rem 2rem; border-radius: 2rem; border: none; cursor: pointer; font-family: inherit; box-shadow: 0 4px 16px rgba(200,132,58,0.35); }
         .quick-start-btn:hover { opacity: 0.92; }
         .quick-start-note { font-size: 0.85rem; color: #7a6a58; font-weight: 600; }
+        .email-save { background: white; border: 2px solid; border-radius: 1.25rem; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem; }
+        .email-save h3 { font-size: 1.15rem; font-weight: 800; color: #3d2e1e; margin-bottom: 0.4rem; }
+        .email-save p { font-size: 0.9rem; line-height: 1.6; color: #5a4a3a; margin: 0 auto 1rem; max-width: 440px; }
+        .email-save .email-input { border: 1.5px solid #d4b896; }
+        .email-save .privacy-note { color: #7a6a58; margin: 0.75rem auto 0; }
+        .email-save .email-error { color: #a33a1f; }
         .kit-mini { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; background: #fbf7f0; border: 1px solid #e6d6bf; border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
         .kit-mini p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: #3d2e1e; flex: 1 1 240px; }
         .kit-mini a { display: inline-block; color: white; font-weight: 700; font-size: 0.88rem; padding: 0.65rem 1.25rem; border-radius: 2rem; text-decoration: none; white-space: nowrap; }
@@ -536,42 +590,11 @@ export default function QuizPage() {
               <p className="result-description">{result.description}</p>
 
               <div className="kit-cta" ref={emailCtaRef} style={{ background: `linear-gradient(135deg, ${result.kitColor} 0%, ${result.kitColor}cc 100%)` }}>
-                <div className="kit-cta-eyebrow">Free</div>
-                <h3>Get your {result.title} starter plan by email</h3>
-                <p>Your morning routine, food list, sleep and stress habits, and three things to try this week, in one email you can keep.</p>
-                {!submitted ? (
-                  <form className="email-row" onSubmit={handleSubmit} noValidate>
-                    <label htmlFor="quiz-email" className="sr-only">Email address</label>
-                    <input
-                      id="quiz-email"
-                      type="email"
-                      inputMode="email"
-                      autoComplete="email"
-                      autoCapitalize="none"
-                      autoCorrect="off"
-                      spellCheck={false}
-                      className="email-input"
-                      placeholder="Your email address"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      aria-invalid={emailError ? true : undefined}
-                      aria-describedby={emailError ? "quiz-email-error" : undefined}
-                    />
-                    <button type="submit" className="kit-btn" style={{ color: result.kitColor }} disabled={loading}>
-                      {loading ? "Sending..." : "Send my free plan"}
-                    </button>
-                  </form>
-                ) : (
-                  <div className="success-note" role="status">
-                    {planSent
-                      ? `Sent. Your ${result.title} starter plan is on its way to your inbox.`
-                      : "You're on the list. Check your inbox."}
-                  </div>
-                )}
-                {emailError && <p id="quiz-email-error" className="email-error" role="alert">{emailError}</p>}
-                <p className="privacy-note">You&apos;ll also get the occasional DoshaFlow newsletter. Unsubscribe anytime.</p>
+                <div className="kit-cta-eyebrow">Free · takes 5 seconds</div>
+                <h3>Email yourself this result</h3>
+                <p>This page isn&apos;t saved anywhere. Get your {result.title} result and full plan in one email, plus a {seasonLabel} guide for {DOSHA_NAMES[dominant]} that isn&apos;t on this page.</p>
+                {emailForm("top")}
               </div>
-
 
               <div className="kit-mini">
                 <p><strong>Want the full 7 days?</strong> The Dosha Kit has your meal guide, shopping list, daily routine card and movement sessions. {KIT_PRICE}, instant download.</p>
@@ -638,6 +661,14 @@ export default function QuizPage() {
                   Check with a doctor or pharmacist before taking any herbal supplement, especially if you are pregnant, breastfeeding or take medication.
                 </p>
               </div>
+
+              {!submitted && (
+                <div className="email-save" style={{ borderColor: result.kitColor }}>
+                  <h3>Want to keep all of this?</h3>
+                  <p>Close this tab and it&apos;s gone. Email yourself your {result.title} result and plan, with your {seasonLabel} guide.</p>
+                  {emailForm("bottom")}
+                </div>
+              )}
 
               <p className="result-disclaimer">
                 Your result describes traditional Ayurvedic tendencies for education and self-understanding. It is not a medical assessment or diagnosis.
