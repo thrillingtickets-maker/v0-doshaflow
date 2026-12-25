@@ -199,6 +199,23 @@ export default function DoshaDietsPage() {
             </ul>
           </section>
 
+          {/* Two-dosha diets */}
+          <section id="two-dosha-diets">
+            <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground mb-6">
+              Diets for Two-Dosha Types
+            </h2>
+            <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                Most people are led by two doshas rather than one. The rule for a dual type is simple: keep the qualities both doshas agree on, and in each season lean toward the one that is flaring.
+              </p>
+              <ul className="list-disc pl-6 space-y-3">
+                <li><span className="font-medium text-foreground">Vata-Pitta diet:</span> warm, regular, cooked meals for Vata, kept mild rather than spicy for Pitta. Favour basmati rice, ghee, sweet fruit, cooked vegetables and mung dal, and go easy on chilli, alcohol, coffee and raw salads. Lean cooler in summer and warmer and heavier in autumn. <Link href="/blog/vata-pitta-dosha" className="text-[#C97F3D] hover:underline">Vata-Pitta guide</Link></li>
+                <li><span className="font-medium text-foreground">Pitta-Kapha diet:</span> light and cooling. Both doshas do well with bitter greens, legumes, barley, quinoa and plenty of vegetables, and both do badly with fried, oily and very salty food. Use mild warming spices like cumin, coriander and fennel rather than chilli, and keep sweets and dairy small. <Link href="/blog/pitta-kapha-dosha" className="text-[#C97F3D] hover:underline">Pitta-Kapha guide</Link></li>
+                <li><span className="font-medium text-foreground">Vata-Kapha diet:</span> warm and lightly spiced. Both doshas are cold, so cooked meals, soups, ginger and black pepper suit both, while iced drinks and raw food suit neither. Add a little more oil when Vata is dry and anxious, and keep meals lighter when Kapha feels heavy. <Link href="/blog/vata-kapha-dosha" className="text-[#C97F3D] hover:underline">Vata-Kapha guide</Link></li>
+              </ul>
+            </div>
+          </section>
+
           {/* How to start */}
           <section>
             <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground mb-6">
