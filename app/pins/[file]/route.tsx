@@ -1,11 +1,15 @@
+import { readFile } from "node:fs/promises"
+import path from "node:path"
 import { ImageResponse } from "next/og"
-import { getPinPages, mainPhotoFor, photoPins, photoUrl, secondPins, type PhotoKey } from "@/lib/pinterest"
+import { getPinPages, mainPhotoFor, photoPins, photoUrl, retreatPins, secondPins } from "@/lib/pinterest"
 
 // 1000x1500 (2:3) pin images.
 //   /pins/<slug>.png    main pin: a photo with the page title (used by the feeds)
 //   /pins/<slug>-2.png  the older text-only second design, kept for pins already scheduled
 //   /pins/<slug>-3.png  photo pin with a short headline, for pages in photoPins
-// Photos come from Unsplash (see pinPhotos in lib/pinterest.ts) and are fetched at build time.
+//   /pins/retreat-pin-<name>.png  photo pin from Alex's own retreat photos (retreatPins)
+// Stock photos come from Unsplash (see pinPhotos in lib/pinterest.ts) and are fetched at build time.
+// Retreat photos are read from public/pins/photos at build time.
 export const dynamic = "force-static"
 export const dynamicParams = false
 
@@ -14,6 +18,7 @@ export function generateStaticParams() {
     ...getPinPages().map((p) => ({ file: `${p.slug}.png` })),
     ...Object.keys(secondPins).map((slug) => ({ file: `${slug}-2.png` })),
     ...Object.keys(photoPins).map((slug) => ({ file: `${slug}-3.png` })),
+    ...Object.keys(retreatPins).map((id) => ({ file: `${id}.png` })),
   ]
 }
 
@@ -50,7 +55,10 @@ function Label({ text, onDark }: { text: string; onDark: boolean }) {
   )
 }
 
-function photoPin(headline: string, label: string, photo: PhotoKey, layout: 0 | 1 | 2) {
+// src gives the photo's address for a width and height (an Unsplash address, or a data URL).
+type PhotoSrc = (w: number, h: number) => string
+
+function photoPin(headline: string, label: string, src: PhotoSrc, layout: 0 | 1 | 2) {
   if (layout === 1) {
     // Colour band on top, photo below.
     const band = 640
@@ -63,7 +71,7 @@ function photoPin(headline: string, label: string, photo: PhotoKey, layout: 0 | 
             <div style={{ fontSize: headlineSize(headline, false), lineHeight: 1.05 }}>{headline}</div>
           </div>
         </div>
-        <img alt="" src={photoUrl(photo, W, H - band)} width={W} height={H - band} style={{ objectFit: "cover" }} />
+        <img alt="" src={src(W, H - band)} width={W} height={H - band} style={{ objectFit: "cover" }} />
         <div style={{ position: "absolute", right: 40, bottom: 36, display: "flex", fontSize: 30, fontFamily: "sans-serif", color: ink, background: cream, padding: "10px 22px", borderRadius: 30 }}>doshaflow.com</div>
       </div>
     )
@@ -72,7 +80,7 @@ function photoPin(headline: string, label: string, photo: PhotoKey, layout: 0 | 
     // Photo with a cream card in the middle.
     return (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "serif" }}>
-        <img alt="" src={photoUrl(photo, W, H)} width={W} height={H} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />
+        <img alt="" src={src(W, H)} width={W} height={H} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />
         <div style={{ width: 820, display: "flex", flexDirection: "column", alignItems: "center", gap: 34, background: cream, color: ink, padding: "64px 56px", borderRadius: 28, textAlign: "center" }}>
           <Brand light={false} />
           <div style={{ display: "flex", fontSize: headlineSize(headline, false), lineHeight: 1.05, textAlign: "center", justifyContent: "center" }}>{headline}</div>
@@ -85,7 +93,7 @@ function photoPin(headline: string, label: string, photo: PhotoKey, layout: 0 | 
   // Text at the bottom over a dark fade.
   return (
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", fontFamily: "serif", color: "#ffffff" }}>
-      <img alt="" src={photoUrl(photo, W, H)} width={W} height={H} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />
+      <img alt="" src={src(W, H)} width={W} height={H} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />
       <div style={{ position: "absolute", top: 0, left: 0, width: W, height: H, display: "flex", backgroundImage: "linear-gradient(to bottom, rgba(20,16,12,0.45) 0%, rgba(20,16,12,0) 22%, rgba(20,16,12,0) 42%, rgba(20,16,12,0.86) 100%)" }} />
       <div style={{ display: "flex", padding: "64px 70px 0" }}>
         <Brand light />
@@ -101,6 +109,14 @@ function photoPin(headline: string, label: string, photo: PhotoKey, layout: 0 | 
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params
+  const retreat = retreatPins[file.replace(/\.png$/, "")]
+  if (retreat && file.endsWith(".png")) {
+    const page = getPinPages().find((p) => p.slug === retreat.page)
+    if (!page) return new Response("Not found", { status: 404 })
+    const jpg = await readFile(path.join(process.cwd(), "public", "pins", "photos", `${retreat.photo}.jpg`))
+    const dataUrl = `data:image/jpeg;base64,${jpg.toString("base64")}`
+    return new ImageResponse(photoPin(retreat.headline, page.label, () => dataUrl, retreat.layout), { width: W, height: H })
+  }
   const m = file.match(/^(.+?)(-[23])?\.png$/)
   const page = m ? getPinPages().find((p) => p.slug === m[1]) : undefined
   const kind = m?.[2] ?? ""
@@ -110,11 +126,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
 
   if (kind === "-3") {
     const pin = photoPins[page.slug]
-    return new ImageResponse(photoPin(pin.headline, page.label, pin.photo, pin.layout), { width: W, height: H })
+    return new ImageResponse(photoPin(pin.headline, page.label, (w, h) => photoUrl(pin.photo, w, h), pin.layout), { width: W, height: H })
   }
   if (kind === "") {
     const { photo, layout } = mainPhotoFor(page)
-    return new ImageResponse(photoPin(page.title, page.label, photo, layout), { width: W, height: H })
+    return new ImageResponse(photoPin(page.title, page.label, (w, h) => photoUrl(photo, w, h), layout), { width: W, height: H })
   }
 
   // The older text-only second design.

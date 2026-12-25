@@ -100,6 +100,25 @@ export const photoPins: Record<string, PhotoPin> = {
   "best-ayurvedic-tea-digestion": { headline: "Teas That Settle Digestion", photo: "teaSunlight", layout: 0 },
 }
 
+// Pins made from Alex's own photos from his Ayurvedic retreat in Bengaluru, for the
+// bulk-upload sheet: /pins/<id>.png. Each photo is a JPEG copy of one already shown
+// on the site (public/images/retreat), kept in public/pins/photos/<photo>.jpg because
+// the image renderer can't read WebP. "page" is the pinnable page the pin links to.
+// Ids start with "retreat-pin-" so they never clash with a page's own pin file.
+export type RetreatPin = { headline: string; photo: string; page: string; layout: 0 | 1 }
+export const retreatPins: Record<string, RetreatPin> = {
+  "retreat-pin-shirodhara": { headline: "What Shirodhara Really Feels Like", photo: "shirodhara", page: "retreat-day-3", layout: 0 },
+  "retreat-pin-steam-box": { headline: "Inside an Ayurvedic Steam Box", photo: "herbal-steam-box", page: "retreat-day-8", layout: 0 },
+  "retreat-pin-kizhi": { headline: "Kizhi: The Hot Herbal Bundle Massage", photo: "kizhi-bundles", page: "retreat-day-7", layout: 0 },
+  "retreat-pin-masala-dabba": { headline: "The Spices in an Ayurvedic Kitchen", photo: "masala-dabba", page: "ayurvedic-herbs-guide", layout: 1 },
+  "retreat-pin-clay-pot": { headline: "Why Ayurveda Cooks in Clay Pots", photo: "okra-clay-pot", page: "ayurvedic-cooking-class", layout: 1 },
+  "retreat-pin-prep-tray": { headline: "A 7-Day Ayurvedic Reset for Your Dosha", photo: "cooking-prep-tray", page: "kit", layout: 0 },
+  "retreat-pin-sattvic-dinner": { headline: "What a Sattvic Dinner Looks Like", photo: "sattvic-dinner", page: "sattvic-diet", layout: 1 },
+  "retreat-pin-lunch-plate": { headline: "What I Ate at an Ayurvedic Retreat", photo: "retreat-lunch-plate", page: "retreat-day-5", layout: 1 },
+  "retreat-pin-dosa": { headline: "An Ayurvedic Retreat Breakfast in India", photo: "dosa-breakfast", page: "retreat-day-4", layout: 0 },
+  "retreat-pin-dal-rice": { headline: "Which Foods Suit Your Dosha?", photo: "dal-rice-dinner", page: "quiz", layout: 1 },
+}
+
 // Picks a page's main-image photo and layout from its slug, so they stay the same between builds.
 export function mainPhotoFor(page: { slug: string; board: string | null }): { photo: PhotoKey; layout: 0 | 1 | 2 } {
   let h = 0
@@ -158,9 +177,17 @@ export function getPinPages(): PinPage[] {
     const words = pin.headline.trim().split(/\s+/).length
     if (words < 3 || words > 7) throw new Error(`Photo pin headline should be 3 to 7 words: ${pin.headline}`)
   }
+  for (const [id, pin] of Object.entries(retreatPins)) {
+    if (!id.startsWith("retreat-pin-") || slugs.has(id)) throw new Error(`retreatPins id "${id}" must start with "retreat-pin-" and not be a page slug`)
+    if (!slugs.has(pin.page)) throw new Error(`retreatPins "${id}" links to "${pin.page}", which is not a pinnable page`)
+    if (!/^[a-z0-9-]+$/.test(pin.photo)) throw new Error(`retreatPins "${id}" has a bad photo name: ${pin.photo}`)
+    const words = pin.headline.trim().split(/\s+/).length
+    if (words < 3 || words > 7) throw new Error(`Photo pin headline should be 3 to 7 words: ${pin.headline}`)
+  }
   cache = all
   return all
 }
 
 export const pinImageUrl = (slug: string, second = false) => `${SITE}/pins/${slug}${second ? "-2" : ""}.png`
 export const photoPinImageUrl = (slug: string) => `${SITE}/pins/${slug}-3.png`
+export const retreatPinImageUrl = (id: string) => `${SITE}/pins/${id}.png`
