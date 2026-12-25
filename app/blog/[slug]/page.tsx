@@ -13,6 +13,7 @@ import { processArticleContent, splitArticleIntro } from "@/lib/process-article-
 import { calculateReadingTime, formatReadingTime } from "@/lib/reading-time"
 import { parsePostDate, formatPostDate } from "@/lib/dates"
 import { postLastModified } from "@/lib/post-lastmod"
+import { getContentImages } from "@/lib/content-images"
 import { isNoindexSlug } from "@/lib/seo"
 import { RelatedReading } from "@/components/related-reading"
 import { ArrowLeft } from "lucide-react"
@@ -50,7 +51,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = post.seoTitle || `${post.title} | DoshaFlow Blog`
   const description = post.seoDescription || post.excerpt
   const url = `https://www.doshaflow.com/blog/${slug}`
-  const images = [post.heroImage ?? "/opengraph-image"]
+  const firstPhoto = getContentImages(post.content)[0]
+  const images = post.heroImage
+    ? [post.heroImage]
+    : firstPhoto
+      ? [{ url: firstPhoto.url, alt: firstPhoto.alt, width: firstPhoto.width, height: firstPhoto.height }]
+      : ["/opengraph-image"]
 
   return {
     title,
@@ -91,6 +97,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const url = `https://www.doshaflow.com/blog/${slug}`
   const datePublished = new Date(parsePostDate(post.date)).toISOString()
   const lastmod = postLastModified[slug]
+  const contentImages = getContentImages(post.content)
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -110,6 +117,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       name: "DoshaFlow",
       "@id": "https://www.doshaflow.com/#organization",
     },
+    ...(contentImages.length > 0 && {
+      image: contentImages.map((img) => ({
+        "@type": "ImageObject",
+        url: img.url,
+        contentUrl: img.url,
+        ...(img.width && { width: img.width }),
+        ...(img.height && { height: img.height }),
+        caption: img.caption ?? img.alt,
+        description: img.alt,
+        creator: { "@type": "Person", name: "Alex Osborne" },
+        creditText: "Alex Osborne",
+        copyrightNotice: "DoshaFlow",
+      })),
+    }),
   }
 
   const breadcrumbSchema = {
