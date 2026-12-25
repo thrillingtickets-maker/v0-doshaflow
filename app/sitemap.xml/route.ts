@@ -4,6 +4,7 @@ import { postLastModified } from "@/lib/post-lastmod"
 import { staticLastModified } from "@/lib/static-lastmod"
 import { isNoindexSlug } from "@/lib/seo"
 import { CATEGORY_PAGE_CATEGORIES, categoryToSlug } from "@/lib/categories"
+import { getContentImages } from "@/lib/content-images"
 
 export async function GET() {
   const toIsoDate = (date: string) => {
@@ -57,6 +58,7 @@ export async function GET() {
     loc: `https://www.doshaflow.com/blog/${post.slug}`,
     lastmod: postLastModified[post.slug] ?? (post.date ? toIsoDate(post.date) : undefined),
     priority: post.category === "Retreat Journal" ? "0.7" : "0.8",
+    images: getContentImages(post.content).map((img) => img.url),
   }))
 
   // Blog category landing pages: lastmod is the newest post in the category.
@@ -78,17 +80,22 @@ export async function GET() {
   // Combine all URLs
   const allUrls = [...staticPages, ...categoryPages, ...blogArticles]
 
+  const xmlEscape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   const urlEntries = allUrls
-    .map(
-      (entry) => `  <url>
+    .map((entry) => {
+      const images = "images" in entry && Array.isArray(entry.images) ? entry.images : []
+      const imageTags = images
+        .map((src) => `\n    <image:image>\n      <image:loc>${xmlEscape(src)}</image:loc>\n    </image:image>`)
+        .join("")
+      return `  <url>
     <loc>${entry.loc}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ""}
-    <priority>${entry.priority}</priority>
-  </url>`,
-    )
+    <priority>${entry.priority}</priority>${imageTags}
+  </url>`
+    })
     .join("\n")
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urlEntries}
 </urlset>`
 
