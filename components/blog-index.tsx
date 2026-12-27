@@ -37,29 +37,38 @@ export function BlogIndex({ page }: { page: number }) {
   return (
     <>
       <Navigation />
-      <Suspense fallback={<BlogPageStatic posts={allPosts} page={page} />}>
-        <BlogContent page={page} />
-      </Suspense>
+      <main>
+        {/* One hero (and one h1) outside Suspense: the fallback and the streamed
+            content both used to carry it, so the HTML had two h1 tags. */}
+        <BlogHero />
+        <Suspense fallback={<BlogPageStatic posts={allPosts} page={page} />}>
+          <BlogContent page={page} />
+        </Suspense>
+      </main>
     </>
   )
 }
 
 
 
+function BlogHero() {
+  return (
+    <section style={{ paddingTop: "80px", paddingBottom: "40px" }}>
+      <div style={{ textAlign: "center" }}>
+        <h1 style={{ fontSize: "36px", fontWeight: 700, marginBottom: "12px", color: "#1a1a1a" }}>
+          Ayurvedic Guides & Articles
+        </h1>
+        <p style={{ fontSize: "16px", color: "#8a7a6e", marginBottom: "0" }}>
+          Ayurvedic guides, research, and practical advice on digestion, sleep, stress, hormonal health, and daily wellness by dosha type.
+        </p>
+      </div>
+    </section>
+  )
+}
+
 function BlogPageStatic({ posts, page }: { posts: any[]; page: number }) {
   return (
-    <main>
-      {/* Hero Section */}
-      <section style={{ paddingTop: "80px", paddingBottom: "40px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h1 style={{ fontSize: "36px", fontWeight: 700, marginBottom: "12px", color: "#1a1a1a" }}>
-            Ayurvedic Guides & Articles
-          </h1>
-          <p style={{ fontSize: "16px", color: "#8a7a6e", marginBottom: "0" }}>
-            Ayurvedic guides, research, and practical advice on digestion, sleep, stress, hormonal health, and daily wellness by dosha type.
-          </p>
-        </div>
-      </section>
+    <div>
       
       {/* Search Section */}
       <section style={{ paddingTop: "0", paddingBottom: "48px", backgroundColor: "#ffffff" }}>
@@ -178,7 +187,7 @@ function BlogPageStatic({ posts, page }: { posts: any[]; page: number }) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
 
@@ -261,18 +270,7 @@ function BlogContent({ page: currentPage }: { page: number }) {
     return qs ? `/blog?${qs}` : "/blog"
   }
   return (
-    <main>
-      {/* Hero Section */}
-      <section style={{ paddingTop: "80px", paddingBottom: "40px" }}>
-        <div style={{ textAlign: "center" }}>
-          <h1 style={{ fontSize: "36px", fontWeight: 700, marginBottom: "12px", color: "#1a1a1a" }}>
-            Ayurvedic Guides & Articles
-          </h1>
-          <p style={{ fontSize: "16px", color: "#8a7a6e", marginBottom: "0" }}>
-            Ayurvedic guides, research, and practical advice on digestion, sleep, stress, hormonal health, and daily wellness by dosha type.
-          </p>
-        </div>
-      </section>
+    <div>
       {/* Search Section - Subtle and Integrated */}
       <section style={{ paddingTop: "0", paddingBottom: "48px", backgroundColor: "#ffffff" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto", paddingLeft: "24px", paddingRight: "24px" }}>
@@ -718,6 +716,6 @@ function BlogContent({ page: currentPage }: { page: number }) {
           }
         `}</style>
       </section>
-    </main>
+    </div>
   )
 }
