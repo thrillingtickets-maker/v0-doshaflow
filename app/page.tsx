@@ -2,13 +2,13 @@ import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 
 export const metadata: Metadata = {
-  title: "DoshaFlow — Ayurvedic Dosha Quiz & Wellness Plans",
+  title: "DoshaFlow: Ayurveda for Your Body Type, Sleep and Digestion",
   description:
-    "Take the free Ayurvedic dosha quiz to find your Vata, Pitta, or Kapha type, then get personalized meal guides, herbal picks, and sleep and stress plans.",
+    "Find out if you're Vata, Pitta or Kapha with a free 3-minute quiz, no email needed, then get simple Ayurvedic food, sleep and stress fixes for your type.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "DoshaFlow — Personalized Ayurvedic Wellness for Your Body Type",
-    description: "Discover your dosha and get a personalized Ayurvedic Dosha Report with meal guides, movement routines, and herbal recommendations.",
+    title: "DoshaFlow: Ayurveda for Your Body Type, Sleep and Digestion",
+    description: "Find out if you're Vata, Pitta or Kapha with a free 3-minute quiz, no email needed, then get simple Ayurvedic food, sleep and stress fixes for your type.",
     type: "website",
     url: "https://www.doshaflow.com",
   },
