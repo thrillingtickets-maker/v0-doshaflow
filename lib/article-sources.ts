@@ -215,6 +215,36 @@ const HERXHEIMER_PETRIE_2002: ArticleSource = {
     "Cochrane review of ten randomized trials. Melatonin taken near local bedtime reduced jet lag after flights crossing five or more time zones. Possible concerns for people with epilepsy or taking warfarin. Last searched 2008.",
 }
 
+const PETERSON_2017: ArticleSource = {
+  title: "Therapeutic Uses of Triphala in Ayurvedic Medicine",
+  journal: "Journal of Alternative and Complementary Medicine",
+  year: 2017,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/28696777/",
+  doiUrl: "https://doi.org/10.1089/acm.2017.0083",
+  evidenceNote:
+    "Narrative review of triphala research. Describes laxative, antioxidant, anti-inflammatory and antibacterial activity, mostly from lab and animal work, with few human trials. Says the gut microbiome effects still need study. Two authors are linked to the Chopra Foundation.",
+}
+
+const BAJAJ_TANDON_2011: ArticleSource = {
+  title:
+    "The effect of Triphala and Chlorhexidine mouthwash on dental plaque, gingival inflammation, and microbial growth",
+  journal: "International Journal of Ayurveda Research",
+  year: 2011,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/21897640/",
+  doiUrl: "https://doi.org/10.4103/0974-7788.83188",
+  evidenceNote:
+    "Double-blind controlled trial in 1,431 children aged 8 to 12 over 9 months. A 0.6% triphala mouthwash reduced plaque and gum inflammation about as much as 0.1% chlorhexidine, while plain water did not. Children, not adults; groups started with uneven plaque scores.",
+}
+
+const NCCIH_AYURVEDA: ArticleSource = {
+  title: "Ayurvedic Medicine: In Depth",
+  journal: "National Center for Complementary and Integrative Health (NIH)",
+  year: 2019,
+  url: "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth",
+  evidenceNote:
+    "US government overview. Warns that some Ayurvedic preparations may contain lead, mercury or arsenic in toxic amounts. Does not discuss triphala specifically.",
+}
+
 export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "ashwagandha-benefits": [CHANDRASEKHAR_2012, SALVE_2019, BJORNSSON_2020],
   "adrenal-fatigue-ayurveda": [CADEGIANI_KATER_2016, CHANDRASEKHAR_2012, SALVE_2019],
@@ -224,6 +254,7 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "best-ayurvedic-tea-sleep": [AMSTERDAM_2009, CHANDRASEKHAR_2012],
   "best-tea-for-bloating": [ALAMMAR_2019, WU_2008, VILJOEN_2014],
   "best-tea-for-vata": [VILJOEN_2014, WU_2008, JAMSHIDI_COHEN_2017, AMSTERDAM_2009, CHANDRASEKHAR_2012],
+  "triphala-benefits": [PETERSON_2017, BAJAJ_TANDON_2011, SAPER_2008, NCCIH_AYURVEDA],
   "ayurvedic-herb-safety": [SAPER_2004, SAPER_2008, SHARMA_2018, PENNINKILAMPI_2017, BJORNSSON_2020, ANG_LEE_2001],
   "oil-pulling-benefits": [PENG_2022, GBINIGIE_2016, ASOKAN_2011],
   "ayurveda-for-travel": [HAMPSON_2013, UK_CAA_PHYSIOLOGY, EASTMAN_BURGESS_2009, HERXHEIMER_PETRIE_2002],
