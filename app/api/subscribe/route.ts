@@ -439,6 +439,56 @@ async function sendOwnerNotice(
   }
 }
 
+/**
+ * Tells the site owner each time a quiz taker leaves their email on the
+ * results page and Kit saves it. The completion notice goes out before anyone
+ * can type an email, so this is where the address shows up. Never throws, so
+ * a failed notice can't affect the signup.
+ */
+async function sendSignupNotice(email: string, quiz: QuizResult, maskedEmail: string) {
+  if (!process.env.RESEND_API_KEY) return false
+  try {
+    const when = new Date().toLocaleString("en-US", {
+      timeZone: "America/Los_Angeles",
+      dateStyle: "medium",
+      timeStyle: "short",
+    })
+    const rows = [
+      ["Email", email],
+      ["Dosha result", quiz.fields.dosha_result],
+      ["Percentages", `Vata ${quiz.percentages.vata}% / Pitta ${quiz.percentages.pitta}% / Kapha ${quiz.percentages.kapha}%`],
+      ["Signed up", `${when} PT`],
+      ...(quiz.fields.quiz_source && quiz.fields.quiz_source !== "direct"
+        ? [["Came from article", quiz.fields.quiz_source]]
+        : []),
+    ]
+    const html = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 32px; color: #3d2e1e;">
+        <h2 style="margin: 0 0 12px; font-size: 20px;">New DoshaFlow quiz signup</h2>
+        <p style="margin: 0 0 20px; line-height: 1.6;">A quiz taker left their email on the results page. They're saved in Kit and their plan email is on its way.</p>
+        <table style="width: 100%; border-collapse: collapse;">
+          ${rows
+            .map(
+              ([label, value]) =>
+                `<tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; font-weight: 600; width: 140px;">${escapeHtml(label)}</td><td style="padding: 10px 0; border-bottom: 1px solid #eee;">${escapeHtml(value)}</td></tr>`,
+            )
+            .join("")}
+        </table>
+      </div>`
+    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+      from: PLAN_FROM,
+      to: OWNER_NOTICE_TO,
+      subject: `New DoshaFlow quiz signup: ${quiz.fields.dosha_result}`,
+      html,
+    })
+    logKit(error ? "signup_notice_failed" : "signup_notice_sent", { email: maskedEmail })
+    return !error
+  } catch {
+    logKit("signup_notice_failed", { email: maskedEmail })
+    return false
+  }
+}
+
 export async function POST(request: Request) {
   let body: Record<string, unknown>
   try {
@@ -588,6 +638,10 @@ export async function POST(request: Request) {
       resultType: quiz?.resultType ?? null,
       fieldsSent: kitFields ? Object.keys(kitFields) : [],
     })
+
+    // Let the owner know who signed up. This runs after Kit has saved them and
+    // never throws, so it can't block or undo the signup.
+    if (quiz) await sendSignupNotice(normalizedEmail, quiz, maskedEmail)
 
     // Tagging runs only after the subscriber and fields are saved; any failure
     // here is logged and reported as partial, never as a failed signup. A
