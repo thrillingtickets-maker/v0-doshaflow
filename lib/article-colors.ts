@@ -59,7 +59,6 @@ export const highlightMap: Record<string, string> = {
   "best-tea-for-pitta": "Pitta",
   "best-tea-for-sleep": "Sleep",
   "best-tea-for-vata": "Vata",
-  "best-tea-for-pitta": "Pitta",
   "brahmi-benefits": "Benefits",
   "chronic-pain-management": "Healing",
   "dopamine-detox-vs-ayurveda": "Ayurveda",
