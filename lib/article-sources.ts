@@ -236,6 +236,26 @@ const BAJAJ_TANDON_2011: ArticleSource = {
     "Double-blind controlled trial in 1,431 children aged 8 to 12 over 9 months. A 0.6% triphala mouthwash reduced plaque and gum inflammation about as much as 0.1% chlorhexidine, while plain water did not. Children, not adults; groups started with uneven plaque scores.",
 }
 
+const SERBAN_2015: ArticleSource = {
+  title:
+    "Effect of sour tea (Hibiscus sabdariffa L.) on arterial hypertension: a systematic review and meta-analysis of randomized controlled trials",
+  journal: "Journal of Hypertension",
+  year: 2015,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/25875025/",
+  doiUrl: "https://doi.org/10.1097/HJH.0000000000000585",
+  evidenceNote:
+    "Meta-analysis of five randomized trials with 390 participants. Hibiscus lowered systolic blood pressure by about 7.6 mmHg and diastolic by about 3.5 mmHg on average. Small trials of varying quality.",
+}
+
+const NCCIH_LICORICE: ArticleSource = {
+  title: "Licorice Root: Usefulness and Safety",
+  journal: "National Center for Complementary and Integrative Health (NIH)",
+  year: 2025,
+  url: "https://www.nccih.nih.gov/health/licoriceroot",
+  evidenceNote:
+    "US government fact sheet. Glycyrrhizin in licorice root is linked to serious side effects in large amounts or with long-term use, and even small amounts in people with high blood pressure or heart or kidney conditions. Large amounts are unsafe in pregnancy.",
+}
+
 const NCCIH_AYURVEDA: ArticleSource = {
   title: "Ayurvedic Medicine: In Depth",
   journal: "National Center for Complementary and Integrative Health (NIH)",
@@ -254,6 +274,7 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "best-ayurvedic-tea-sleep": [AMSTERDAM_2009, CHANDRASEKHAR_2012],
   "best-tea-for-bloating": [ALAMMAR_2019, WU_2008, VILJOEN_2014],
   "best-tea-for-vata": [VILJOEN_2014, WU_2008, JAMSHIDI_COHEN_2017, AMSTERDAM_2009, CHANDRASEKHAR_2012],
+  "best-tea-for-pitta": [SERBAN_2015, NCCIH_LICORICE, AMSTERDAM_2009],
   "triphala-benefits": [PETERSON_2017, BAJAJ_TANDON_2011, SAPER_2008, NCCIH_AYURVEDA],
   "ayurvedic-herb-safety": [SAPER_2004, SAPER_2008, SHARMA_2018, PENNINKILAMPI_2017, BJORNSSON_2020, ANG_LEE_2001],
   "oil-pulling-benefits": [PENG_2022, GBINIGIE_2016, ASOKAN_2011],

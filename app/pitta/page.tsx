@@ -193,6 +193,11 @@ export default function PittaPage() {
                 </Link>
               </p>
               <p className="text-muted-foreground">
+                <Link href="/blog/best-tea-for-pitta" className="text-[#C97F3D] hover:underline font-medium">
+                  Best Tea for Pitta: Cooling Teas and Recipes
+                </Link>
+              </p>
+              <p className="text-muted-foreground">
                 <Link href="/blog/nervous-system-burnout" className="text-[#C97F3D] hover:underline font-medium">
                   Nervous System Burnout: The Pitta Trap
                 </Link>
