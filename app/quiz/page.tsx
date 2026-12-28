@@ -41,6 +41,9 @@ export default function QuizPage() {
   const [submitted, setSubmitted] = useState(false)
   const [planSent, setPlanSent] = useState(false)
   const [activeForm, setActiveForm] = useState<"top" | "bottom">("top")
+  // The full plan shows after the visitor either leaves an email or taps
+  // "Skip". Their type and percentages always show straight away.
+  const [revealed, setRevealed] = useState(false)
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
   const [hoveredCard, setHoveredCard] = useState<number | null>(null)
@@ -190,6 +193,7 @@ export default function QuizPage() {
       trackConversion("signup_quiz_plan")
       setPlanSent(data?.planSent === true)
       setSubmitted(true)
+      setRevealed(true)
     } catch {
       setEmailError("Something went wrong. Please try again.")
     } finally {
@@ -290,7 +294,7 @@ export default function QuizPage() {
         .result-card-highlight { border-color: #b5763a; background: #fbf5ec; }
         .result-card ol { padding-left: 1.1rem; margin: 0; font-size: 0.88rem; line-height: 1.6; color: #5a4a3a; }
         .result-card ol li { margin-bottom: 0.35rem; }
-        .result-disclaimer { font-size: 0.85rem; line-height: 1.6; color: #e8d9c5; text-align: center; margin: 0 0 1.5rem; }
+        .result-disclaimer { font-size: 0.85rem; line-height: 1.6; color: #7a6a58; text-align: center; margin: 0 0 1.5rem; }
         .email-error { font-size: 0.85rem; margin-top: 0.75rem; font-weight: 600; }
         .result-card h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7a5c3e; margin-bottom: 0.75rem; }
         .result-card ul { list-style: none; padding: 0; margin: 0; }
@@ -336,6 +340,10 @@ export default function QuizPage() {
         .quick-start-btn { background: linear-gradient(135deg, #c8843a 0%, #b5732a 100%); color: white; font-size: 1.05rem; font-weight: 800; padding: 0.95rem 2rem; border-radius: 2rem; border: none; cursor: pointer; font-family: inherit; box-shadow: 0 4px 16px rgba(200,132,58,0.35); }
         .quick-start-btn:hover { opacity: 0.92; }
         .quick-start-note { font-size: 0.85rem; color: #7a6a58; font-weight: 600; }
+        .email-gate { margin-bottom: 0.75rem; }
+        .email-gate h3 { font-size: 1.45rem; line-height: 1.25; }
+        .skip-btn { display: block; margin: 0 auto 2rem; background: none; border: none; color: #5a4a3a; font-size: 0.95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-family: inherit; padding: 0.75rem 1rem; }
+        .sent-banner { background: white; border: 2px solid; border-radius: 1rem; padding: 0.9rem 1.1rem; font-size: 0.95rem; font-weight: 600; color: #3d2e1e; text-align: center; margin-bottom: 1.25rem; }
         .email-save { background: white; border: 2px solid; border-radius: 1.25rem; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem; }
         .email-save h3 { font-size: 1.15rem; font-weight: 800; color: #3d2e1e; margin-bottom: 0.4rem; }
         .email-save p { font-size: 0.9rem; line-height: 1.6; color: #5a4a3a; margin: 0 auto 1rem; max-width: 440px; }
@@ -587,140 +595,163 @@ export default function QuizPage() {
                 </div>
               </div>
 
-              <p className="result-description">{result.description}</p>
+              {!revealed ? (
+                <>
+                  <div className="kit-cta email-gate" ref={emailCtaRef} style={{ background: `linear-gradient(135deg, ${result.kitColor} 0%, ${result.kitColor}cc 100%)` }}>
+                    <div className="kit-cta-eyebrow">Your full plan is ready</div>
+                    <h3>Where should we send your {result.title} plan?</h3>
+                    <p>Your morning routine, foods, sleep and stress habits, three things to try this week, and a {seasonLabel} guide for {DOSHA_NAMES[dominant]} that isn&apos;t on the website. Free, and yours to keep.</p>
+                    {emailForm("top")}
+                  </div>
+                  <button
+                    type="button"
+                    className="skip-btn"
+                    onClick={() => {
+                      trackEvent("email_gate_skip", { ...getAttribution(), dosha_result: type })
+                      setRevealed(true)
+                    }}
+                  >
+                    Skip and show my full result here
+                  </button>
+                </>
+              ) : (
+                <>
+                  {submitted && (
+                    <div className="sent-banner" role="status" style={{ borderColor: result.kitColor }}>
+                      {planSent
+                        ? `Sent. Your ${result.title} plan is on its way to your inbox. Here's your full result.`
+                        : "You're on the list. Here's your full result."}
+                    </div>
+                  )}
+                  <p className="result-description">{result.description}</p>
 
-              <div className="kit-cta" ref={emailCtaRef} style={{ background: `linear-gradient(135deg, ${result.kitColor} 0%, ${result.kitColor}cc 100%)` }}>
-                <div className="kit-cta-eyebrow">Free · takes 5 seconds</div>
-                <h3>Email yourself this result</h3>
-                <p>This page isn&apos;t saved anywhere. Get your {result.title} result and full plan in one email, plus a {seasonLabel} guide for {DOSHA_NAMES[dominant]} that isn&apos;t on this page.</p>
-                {emailForm("top")}
-              </div>
+                  <div className="kit-mini">
+                    <p><strong>Want the full 7 days?</strong> The Dosha Kit has your meal guide, shopping list, daily routine card and movement sessions. {KIT_PRICE}, instant download.</p>
+                    <a
+                      href="/kit"
+                      style={{ background: result.kitColor }}
+                      onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "under_email" })}
+                    >
+                      See the Dosha Kit
+                    </a>
+                  </div>
 
-              <div className="kit-mini">
-                <p><strong>Want the full 7 days?</strong> The Dosha Kit has your meal guide, shopping list, daily routine card and movement sessions. {KIT_PRICE}, instant download.</p>
-                <a
-                  href="/kit"
-                  style={{ background: result.kitColor }}
-                  onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "under_email" })}
-                >
-                  See the Dosha Kit
-                </a>
-              </div>
+                  <div className="result-grid">
+                    <div className="result-card">
+                      <h4>Dominant Pattern: {DOSHA_NAMES[dominant]}</h4>
+                      <p className="result-card-text">{DOSHA_PATTERN[dominant]}</p>
+                    </div>
+                    <div className="result-card">
+                      <h4>Secondary Pattern: {DOSHA_NAMES[secondary]}</h4>
+                      <p className="result-card-text">{DOSHA_PATTERN[secondary]}</p>
+                    </div>
+                    <div className="result-card">
+                      <h4>Your Strongest Tendencies</h4>
+                      <ul>{result.strengths.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                    </div>
+                    <div className="result-card">
+                      <h4>What May Throw You Off Balance</h4>
+                      <ul>{result.watchFor.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                    </div>
+                    <div className="result-card">
+                      <h4>Morning Routine</h4>
+                      <ul>{plan.morning.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                    </div>
+                    <div className="result-card">
+                      <h4>Food Suggestions</h4>
+                      <ul>{result.diet.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                    </div>
+                    <div className="result-card">
+                      <h4>Sleep Suggestions</h4>
+                      <ul>{plan.sleep.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                    </div>
+                    <div className="result-card">
+                      <h4>Stress-Support Habits</h4>
+                      <ul>{plan.stress.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                    </div>
+                    <div className="result-card">
+                      <h4>Movement</h4>
+                      <ul>{result.movement.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                    </div>
+                    <div className="result-card result-card-highlight">
+                      <h4>Three Things to Try This Week</h4>
+                      <ol>{plan.thisWeek.map((s, i) => <li key={i}>{s}</li>)}</ol>
+                    </div>
+                  </div>
 
-              <div className="result-grid">
-                <div className="result-card">
-                  <h4>Dominant Pattern: {DOSHA_NAMES[dominant]}</h4>
-                  <p className="result-card-text">{DOSHA_PATTERN[dominant]}</p>
-                </div>
-                <div className="result-card">
-                  <h4>Secondary Pattern: {DOSHA_NAMES[secondary]}</h4>
-                  <p className="result-card-text">{DOSHA_PATTERN[secondary]}</p>
-                </div>
-                <div className="result-card">
-                  <h4>Your Strongest Tendencies</h4>
-                  <ul>{result.strengths.map((s, i) => <li key={i}>{s}</li>)}</ul>
-                </div>
-                <div className="result-card">
-                  <h4>What May Throw You Off Balance</h4>
-                  <ul>{result.watchFor.map((s, i) => <li key={i}>{s}</li>)}</ul>
-                </div>
-                <div className="result-card">
-                  <h4>Morning Routine</h4>
-                  <ul>{plan.morning.map((s, i) => <li key={i}>{s}</li>)}</ul>
-                </div>
-                <div className="result-card">
-                  <h4>Food Suggestions</h4>
-                  <ul>{result.diet.map((s, i) => <li key={i}>{s}</li>)}</ul>
-                </div>
-                <div className="result-card">
-                  <h4>Sleep Suggestions</h4>
-                  <ul>{plan.sleep.map((s, i) => <li key={i}>{s}</li>)}</ul>
-                </div>
-                <div className="result-card">
-                  <h4>Stress-Support Habits</h4>
-                  <ul>{plan.stress.map((s, i) => <li key={i}>{s}</li>)}</ul>
-                </div>
-                <div className="result-card">
-                  <h4>Movement</h4>
-                  <ul>{result.movement.map((s, i) => <li key={i}>{s}</li>)}</ul>
-                </div>
-                <div className="result-card result-card-highlight">
-                  <h4>Three Things to Try This Week</h4>
-                  <ol>{plan.thisWeek.map((s, i) => <li key={i}>{s}</li>)}</ol>
-                </div>
-              </div>
+                  <div className="result-card" style={{ marginBottom: "1.5rem" }}>
+                    <h4>Herbs Traditionally Used for Your Type</h4>
+                    <ul style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", listStyle: "none", padding: 0, margin: 0 }}>
+                      {result.herbs.map((h, i) => (
+                        <li key={i} style={{ background: "#f5f0e8", border: "1px solid #e0d8cc", borderRadius: "2rem", padding: "0.2rem 0.7rem", fontSize: "0.8rem", color: "#7a5c3e", fontWeight: 600 }}>{h}</li>
+                      ))}
+                    </ul>
+                    <p className="result-card-text" style={{ marginTop: "0.75rem" }}>
+                      Check with a doctor or pharmacist before taking any herbal supplement, especially if you are pregnant, breastfeeding or take medication.
+                    </p>
+                  </div>
 
-              <div className="result-card" style={{ marginBottom: "1.5rem" }}>
-                <h4>Herbs Traditionally Used for Your Type</h4>
-                <ul style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", listStyle: "none", padding: 0, margin: 0 }}>
-                  {result.herbs.map((h, i) => (
-                    <li key={i} style={{ background: "#f5f0e8", border: "1px solid #e0d8cc", borderRadius: "2rem", padding: "0.2rem 0.7rem", fontSize: "0.8rem", color: "#7a5c3e", fontWeight: 600 }}>{h}</li>
-                  ))}
-                </ul>
-                <p className="result-card-text" style={{ marginTop: "0.75rem" }}>
-                  Check with a doctor or pharmacist before taking any herbal supplement, especially if you are pregnant, breastfeeding or take medication.
-                </p>
-              </div>
+                  {!submitted && (
+                    <div className="email-save" style={{ borderColor: result.kitColor }}>
+                      <h3>Want to keep all of this?</h3>
+                      <p>Close this tab and it&apos;s gone. Email yourself your {result.title} result and plan, with your {seasonLabel} guide.</p>
+                      {emailForm("bottom")}
+                    </div>
+                  )}
 
-              {!submitted && (
-                <div className="email-save" style={{ borderColor: result.kitColor }}>
-                  <h3>Want to keep all of this?</h3>
-                  <p>Close this tab and it&apos;s gone. Email yourself your {result.title} result and plan, with your {seasonLabel} guide.</p>
-                  {emailForm("bottom")}
-                </div>
+                  <p className="result-disclaimer">
+                    Your result describes traditional Ayurvedic tendencies for education and self-understanding. It is not a medical assessment or diagnosis.
+                  </p>
+
+                  <div className="kit-offer">
+                    <div className="kit-offer-eyebrow">Your next step</div>
+                    <h3>Get your 7-day plan for {result.title}</h3>
+                    <p>{kitOfferLine(type)}</p>
+                    <a
+                      href="/kit"
+                      className="kit-offer-btn"
+                      style={{ background: result.kitColor }}
+                      onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "bottom" })}
+                    >
+                      See the Dosha Kit, {KIT_PRICE}
+                    </a>
+                    <p className="kit-offer-note">Instant PDF download. 14-day refund if it isn&apos;t useful.</p>
+                  </div>
+
+                  <div className="share-row">
+                    <button
+                      onClick={() => {
+                        const text = `I just took the DoshaFlow dosha quiz — I'm ${result.title} 🌿\nVata ${vPct}% · Pitta ${pPct}% · Kapha ${kPct}%\n\nFind your type → https://www.doshaflow.com/quiz`
+                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank')
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                      X
+                    </button>
+                    <button
+                      onClick={() => {
+                        window.open('https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.doshaflow.com%2Fquiz', '_blank')
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                      Facebook
+                    </button>
+                    <button
+                      onClick={() => {
+                        const text = `I'm ${result.title} 🌿 Vata ${vPct}% · Pitta ${pPct}% · Kapha ${kPct}% — find your dosha at doshaflow.com/quiz`
+                        navigator.clipboard.writeText(text)
+                        setCopied(true)
+                        setTimeout(() => setCopied(false), 2000)
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      {copied ? "Copied!" : "Copy link"}
+                    </button>
+                  </div>
+                </>
               )}
 
-              <p className="result-disclaimer">
-                Your result describes traditional Ayurvedic tendencies for education and self-understanding. It is not a medical assessment or diagnosis.
-              </p>
-
-              <div className="kit-offer">
-                <div className="kit-offer-eyebrow">Your next step</div>
-                <h3>Get your 7-day plan for {result.title}</h3>
-                <p>{kitOfferLine(type)}</p>
-                <a
-                  href="/kit"
-                  className="kit-offer-btn"
-                  style={{ background: result.kitColor }}
-                  onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "bottom" })}
-                >
-                  See the Dosha Kit, {KIT_PRICE}
-                </a>
-                <p className="kit-offer-note">Instant PDF download. 14-day refund if it isn&apos;t useful.</p>
-              </div>
-
-              <div className="share-row">
-                <button
-                  onClick={() => {
-                    const text = `I just took the DoshaFlow dosha quiz — I'm ${result.title} 🌿\nVata ${vPct}% · Pitta ${pPct}% · Kapha ${kPct}%\n\nFind your type → https://www.doshaflow.com/quiz`
-                    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank')
-                  }}
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  X
-                </button>
-                <button
-                  onClick={() => {
-                    window.open('https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.doshaflow.com%2Fquiz', '_blank')
-                  }}
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                  Facebook
-                </button>
-                <button
-                  onClick={() => {
-                    const text = `I'm ${result.title} 🌿 Vata ${vPct}% · Pitta ${pPct}% · Kapha ${kPct}% — find your dosha at doshaflow.com/quiz`
-                    navigator.clipboard.writeText(text)
-                    setCopied(true)
-                    setTimeout(() => setCopied(false), 2000)
-                  }}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  {copied ? "Copied!" : "Copy link"}
-                </button>
-              </div>
-
-              <button className="retake-btn" onClick={() => { setShowIntro(true); setCurrent(0); setAnswers([]); setSelected(null); setShowResult(false); setEmail(""); setEmailError(""); setSubmitted(false); setPlanSent(false); startTimeRef.current = null; }}>
+              <button className="retake-btn" onClick={() => { setShowIntro(true); setCurrent(0); setAnswers([]); setSelected(null); setShowResult(false); setEmail(""); setEmailError(""); setSubmitted(false); setPlanSent(false); setRevealed(false); startTimeRef.current = null; }}>
                 Retake the quiz
               </button>
             </>
@@ -759,7 +790,7 @@ export default function QuizPage() {
             <li>Three things to try this week.</li>
           </ul>
           <p>
-            You see all of it on screen straight away. Emailing yourself the full plan is optional.
+            Your type and percentages show straight away. You can have the full plan emailed to you, or tap Skip to see it right on the page.
           </p>
 
           <h2>If You Get a Two-Dosha Result</h2>
