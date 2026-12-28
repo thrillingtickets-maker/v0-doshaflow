@@ -129,6 +129,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         creator: { "@type": "Person", name: "Alex Osborne" },
         creditText: "Alex Osborne",
         copyrightNotice: "DoshaFlow",
+        license: "https://www.doshaflow.com/terms#intellectual-property",
+        acquireLicensePage: "https://www.doshaflow.com/contact",
       })),
     }),
   }

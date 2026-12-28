@@ -50,7 +50,7 @@ export default function TermsPage() {
               </p>
             </section>
 
-            <section>
+            <section id="intellectual-property" className="scroll-mt-24">
               <h2 className="text-2xl font-serif font-bold text-foreground mb-4">
                 Intellectual property
               </h2>
