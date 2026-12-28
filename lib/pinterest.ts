@@ -98,6 +98,11 @@ export const photoPins: Record<string, PhotoPin> = {
   "signs-of-vata-imbalance": { headline: "Signs Your Vata Is Off", photo: "teaCandles", layout: 0 },
   "pitta-diet-plan": { headline: "Cooling Foods for Pitta", photo: "soup", layout: 1 },
   "best-ayurvedic-tea-digestion": { headline: "Teas That Settle Digestion", photo: "teaSunlight", layout: 0 },
+  // Added Dec 28 for the Dec 29 to Jan 6 sheet.
+  "best-tea-for-pitta": { headline: "Cooling Teas for Pitta Heat", photo: "teaLeaves", layout: 2 },
+  "signs-of-kapha-imbalance": { headline: "Signs Your Kapha Is Too Heavy", photo: "teaSunlight", layout: 1 },
+  "vata-foods-to-avoid": { headline: "Foods That Unsettle Vata", photo: "teaCandles", layout: 0 },
+  "pitta-foods-to-avoid": { headline: "Foods That Fuel Pitta Heat", photo: "spiceSpoons", layout: 0 },
 }
 
 // Pins made from Alex's own photos from his Ayurvedic retreat in Bengaluru, for the
@@ -121,6 +126,10 @@ export const retreatPins: Record<string, RetreatPin> = {
   "retreat-pin-tomato-plate": { headline: "A Light Ayurvedic Retreat Dinner", photo: "tomato-dinner-plate", page: "retreat-day-7", layout: 1 },
   "retreat-pin-spice-tray": { headline: "Inside an Ayurvedic Cooking Class", photo: "cooking-class-spice-tray", page: "retreat-day-8", layout: 0 },
   "retreat-pin-dinner-buffet": { headline: "Dinner at an Ayurvedic Retreat", photo: "retreat-dinner-buffet", page: "retreat-day-3", layout: 1 },
+  // Added Dec 28 for the Dec 29 to Jan 6 sheet (photos cropped from public/images/retreat).
+  "retreat-pin-bitter-gourd": { headline: "Light, Bitter Foods That Lift Kapha", photo: "bitter-gourd-red-cheera", page: "kapha-diet-plan", layout: 1 },
+  "retreat-pin-lotus-pond": { headline: "Signs Your Pitta Is Running Hot", photo: "lotus-pond-window-seat", page: "signs-of-pitta-imbalance", layout: 0 },
+  "retreat-pin-walkway": { headline: "The Three Doshas, Explained Simply", photo: "covered-walkway", page: "vata-pitta-kapha-explained", layout: 0 },
 }
 
 // Picks a page's main-image photo and layout from its slug, so they stay the same between builds.
