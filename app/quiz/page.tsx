@@ -294,7 +294,7 @@ export default function QuizPage() {
         .result-card-highlight { border-color: #b5763a; background: #fbf5ec; }
         .result-card ol { padding-left: 1.1rem; margin: 0; font-size: 0.88rem; line-height: 1.6; color: #5a4a3a; }
         .result-card ol li { margin-bottom: 0.35rem; }
-        .result-disclaimer { font-size: 0.85rem; line-height: 1.6; color: #e8d9c5; text-align: center; margin: 0 0 1.5rem; }
+        .result-disclaimer { font-size: 0.85rem; line-height: 1.6; color: #7a6a58; text-align: center; margin: 0 0 1.5rem; }
         .email-error { font-size: 0.85rem; margin-top: 0.75rem; font-weight: 600; }
         .result-card h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7a5c3e; margin-bottom: 0.75rem; }
         .result-card ul { list-style: none; padding: 0; margin: 0; }
@@ -342,7 +342,7 @@ export default function QuizPage() {
         .quick-start-note { font-size: 0.85rem; color: #7a6a58; font-weight: 600; }
         .email-gate { margin-bottom: 0.75rem; }
         .email-gate h3 { font-size: 1.45rem; line-height: 1.25; }
-        .skip-btn { display: block; margin: 0 auto 2rem; background: none; border: none; color: #e8d9c5; font-size: 0.95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-family: inherit; padding: 0.75rem 1rem; }
+        .skip-btn { display: block; margin: 0 auto 2rem; background: none; border: none; color: #5a4a3a; font-size: 0.95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-family: inherit; padding: 0.75rem 1rem; }
         .sent-banner { background: white; border: 2px solid; border-radius: 1rem; padding: 0.9rem 1.1rem; font-size: 0.95rem; font-weight: 600; color: #3d2e1e; text-align: center; margin-bottom: 1.25rem; }
         .email-save { background: white; border: 2px solid; border-radius: 1.25rem; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem; }
         .email-save h3 { font-size: 1.15rem; font-weight: 800; color: #3d2e1e; margin-bottom: 0.4rem; }
