@@ -2761,7 +2761,7 @@ export const posts: Post[] = [
     date: "December 28, 2026",
     excerpt: "Running hot, short-tempered or prone to heartburn? That\u2019s Pitta. Here are the cooling teas that suit it, matched to where your heat shows up, with a simple recipe and the cautions for each.",
     seoTitle: "Pitta Tea: 6 Cooling Teas for Pitta Dosha (With Recipes)",
-    seoDescription: "The best teas for Pitta dosha: fennel, coriander seed, rose, mint, hibiscus and chamomile, matched to heat in your digestion, temper or body, with recipes and cautions.",
+    seoDescription: "Best teas for Pitta dosha: fennel, coriander seed, rose, mint, hibiscus and chamomile, matched to heat in your gut, temper or body, with recipes and cautions.",
     content: `
 <p>If you run warm when everyone else is comfortable, get sharp and short-tempered when you\u2019re hungry or rushed, and know the burn of heartburn after a spicy or late meal, that\u2019s classic Pitta. The best tea for Pitta is cooling, mild and caffeine-free, sipped warm or at room temperature: fennel, coriander seed, rose, mint and chamomile do most of the work.</p>
 <p>The trick with Pitta is that the heat doesn\u2019t always show up in the same place. For some people it\u2019s in the stomach, for others it\u2019s in the temper, and for others it\u2019s on the skin or in a body that overheats every summer. So instead of one \u201cPitta blend,\u201d this guide matches each tea to the way your heat shows up, with a simple recipe for each.</p>
