@@ -34,7 +34,7 @@ export default function PrivacyPage() {
                 <li><strong>Email addresses</strong> — from our waitlist and newsletter signup forms. We use these to send you occasional wellness guides and product updates.</li>
                 <li><strong>Quiz results</strong> — the quiz scores your answers in your browser. If you ask us to email your plan, we save your result (your dosha and its Vata, Pitta and Kapha percentages) with your email address so we can send it. Your individual answers are not saved.</li>
                 <li><strong>Basic analytics</strong> — we track which pages you visit to understand which content is most useful. This is aggregated data only — we cannot see your individual browsing history.</li>
-                <li><strong>Ad measurement</strong> — we use the Pinterest tag to see whether our Pinterest ads lead to visits, email signups or clicks to buy the Dosha Kit. Pinterest receives the pages you visit on our site and those actions, never your email address or quiz answers.</li>
+                <li><strong>Ad measurement</strong> — we use the Pinterest tag to see whether our Pinterest ads lead to visits or email signups. Pinterest receives the pages you visit on our site and those actions, never your email address or quiz answers.</li>
               </ul>
             </section>
 

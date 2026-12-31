@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react"
 import { trackEvent, trackConversion, getAttribution, sanitizeSourceSlug } from "@/lib/analytics"
 import { DOSHA_NAMES, DOSHA_PATTERN, DOSHA_PLAN, type DoshaKey } from "@/lib/dosha-plan"
 import { classifyDoshaResult } from "@/lib/dosha-result"
-import { KIT_PRICE } from "@/lib/kit"
 import { questions, results } from "@/lib/dosha-quiz-data"
 import { seasonFor } from "@/lib/seasonal-guide"
 import { Navigation } from "@/components/navigation"
@@ -18,19 +17,6 @@ function getResult(v: number, p: number, k: number) {
   const type: string = classifyDoshaResult(vPct, pPct, kPct)
 
   return { type, vPct, pPct, kPct, result: results[type] }
-}
-
-// One line under the kit offer, matched to the quiz result. Every kit has all
-// three guides, so dual and tridoshic results are told which ones to start with.
-function kitOfferLine(type: string): string {
-  const names: Record<string, string> = { V: "Vata", P: "Pitta", K: "Kapha" }
-  if (type === "T") {
-    return "You get all three guides, so you can follow whichever dosha needs the most attention this season."
-  }
-  if (type.length === 2) {
-    return `Start with the ${names[type[0]]} and ${names[type[1]]} guides, then use the notes on combining your types.`
-  }
-  return `A 7-day meal guide, shopping list, daily routine and movement sessions written for ${names[type] ?? "your type"}.`
 }
 
 export default function QuizPage() {
@@ -629,17 +615,6 @@ export default function QuizPage() {
                   )}
                   <p className="result-description">{result.description}</p>
 
-                  <div className="kit-mini">
-                    <p><strong>Want the full 7 days?</strong> The Dosha Kit has your meal guide, shopping list, daily routine card and movement sessions. {KIT_PRICE}, instant download.</p>
-                    <a
-                      href="/kit"
-                      style={{ background: result.kitColor }}
-                      onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "under_email" })}
-                    >
-                      See the Dosha Kit
-                    </a>
-                  </div>
-
                   <div className="result-grid">
                     <div className="result-card">
                       <h4>Dominant Pattern: {DOSHA_NAMES[dominant]}</h4>
@@ -704,22 +679,30 @@ export default function QuizPage() {
                   )}
 
                   <p className="result-disclaimer">
-                    Your result describes traditional Ayurvedic tendencies for education and self-understanding. It is not a medical assessment or diagnosis.
+                    Your result describes traditional Ayurvedic tendencies for education and self-understanding. It is not a medical assessment or diagnosis. An online quiz is a starting point; a trained Ayurvedic practitioner can assess you in much more depth.
                   </p>
 
                   <div className="kit-offer">
                     <div className="kit-offer-eyebrow">Your next step</div>
-                    <h3>Get your 7-day plan for {result.title}</h3>
-                    <p>{kitOfferLine(type)}</p>
+                    <h3>Read the full {DOSHA_NAMES[dominant]} guide</h3>
+                    <p>How {DOSHA_NAMES[dominant]} shows up, the signs it&apos;s out of balance, and the foods, daily routine and herbs that steady it. Free, like everything on DoshaFlow.</p>
                     <a
-                      href="/kit"
+                      href={`/${DOSHA_NAMES[dominant].toLowerCase()}`}
                       className="kit-offer-btn"
                       style={{ background: result.kitColor }}
-                      onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "bottom" })}
+                      onClick={() => trackEvent("guide_next_step_click", { ...getAttribution(), dosha_result: type, guide: DOSHA_NAMES[dominant].toLowerCase() })}
                     >
-                      See the Dosha Kit, {KIT_PRICE}
+                      Read the {DOSHA_NAMES[dominant]} guide
                     </a>
-                    <p className="kit-offer-note">Instant PDF download. 14-day refund if it isn&apos;t useful.</p>
+                    {type.length === 2 && (
+                      <p className="kit-offer-note">
+                        Your second dosha matters too:{" "}
+                        <a href={`/${DOSHA_NAMES[secondary].toLowerCase()}`} style={{ color: "#7a5c3e", fontWeight: 600 }}>
+                          read the {DOSHA_NAMES[secondary]} guide
+                        </a>
+                        .
+                      </p>
+                    )}
                   </div>
 
                   <div className="share-row">
@@ -888,8 +871,7 @@ export default function QuizPage() {
             <h3>Is the dosha quiz really free?</h3>
             <p>
               Yes. The quiz and your full result are free, with no sign-up and no email needed.
-              After your result, you can choose to email yourself a starter plan, and there is an
-              optional paid Dosha Kit if you want a longer guide for your type.
+              After your result, you can choose to email yourself a free starter plan.
             </p>
           </div>
           <div className="quiz-faq-item">
@@ -953,7 +935,7 @@ export default function QuizPage() {
                 name: "Is the dosha quiz really free?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes. The quiz and your full result are free, with no sign-up and no email needed. After your result, you can choose to email yourself a starter plan, and there is an optional paid Dosha Kit if you want a longer guide for your type.",
+                  text: "Yes. The quiz and your full result are free, with no sign-up and no email needed. After your result, you can choose to email yourself a free starter plan.",
                 },
               },
               {

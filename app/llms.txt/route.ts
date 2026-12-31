@@ -30,7 +30,6 @@ export function GET() {
     `- [Pitta guide](${SITE}/pitta): the Pitta dosha, its signs and how to balance it`,
     `- [Kapha guide](${SITE}/kapha): the Kapha dosha, its signs and how to balance it`,
     `- [Dosha diets](${SITE}/dosha-diets): eating for each dosha and dual types`,
-    `- [Dosha Kit](${SITE}/kit): a paid 7-day plan for each dosha, as a PDF`,
     `- [FAQ](${SITE}/faq): common questions about Ayurveda and DoshaFlow`,
     "",
     "## Articles",
