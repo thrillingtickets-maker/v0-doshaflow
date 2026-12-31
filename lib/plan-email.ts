@@ -49,7 +49,6 @@ export function buildPlanEmail(params: {
   ]
 
   const subject = `Your ${label} dosha result and plan from DoshaFlow`
-  const kitUrl = `${SITE}/kit?utm_source=quiz_email&utm_medium=email&utm_campaign=starter_plan`
   const quizUrl = `${SITE}/quiz?utm_source=quiz_email&utm_medium=email&utm_campaign=starter_plan`
 
   const sectionHtml = sections
@@ -79,11 +78,6 @@ export function buildPlanEmail(params: {
         ${sectionHtml}
         <p style="font-size:13px;line-height:1.6;color:#7a6a58;margin:16px 0 0;">Check with a doctor or pharmacist before taking any herbal supplement, especially if you are pregnant, breastfeeding or take medication.</p>
       </div>
-      <div style="background:#ffffff;border:2px solid ${color};border-radius:16px;padding:24px;margin-top:16px;text-align:center;">
-        <p style="font-size:18px;font-weight:800;margin:0 0 8px;color:#3d2e1e;">Want the full 7-day version?</p>
-        <p style="font-size:14px;line-height:1.6;color:#55483a;margin:0 0 16px;">The Dosha Kit has a 7-day meal guide, shopping list, daily routine and movement sessions for every dosha. Instant PDF, 14-day refund.</p>
-        <a href="${kitUrl}" style="display:inline-block;background:${color};color:#ffffff;font-weight:700;font-size:15px;padding:12px 24px;border-radius:999px;text-decoration:none;">See the Dosha Kit</a>
-      </div>
       <p style="font-size:12px;line-height:1.6;color:#7a6a58;margin:24px 0 0;">This plan describes traditional Ayurvedic tendencies for education and self-understanding. It is not medical advice or a diagnosis. You received it because you asked for it on the DoshaFlow dosha quiz. <a href="${quizUrl}" style="color:#7a5c3e;">Retake the quiz</a>${
         unsubscribeUrl ? ` &middot; <a href="${unsubscribeUrl}" style="color:#7a5c3e;">Unsubscribe</a>` : ""
       }</p>
@@ -103,8 +97,6 @@ export function buildPlanEmail(params: {
       "",
     ]),
     "Check with a doctor or pharmacist before taking any herbal supplement, especially if you are pregnant, breastfeeding or take medication.",
-    "",
-    `Want the full 7-day version? See the Dosha Kit: ${kitUrl}`,
     "",
     "This plan is for education and self-understanding, not medical advice. You received it because you asked for it on the DoshaFlow dosha quiz.",
     ...(unsubscribeUrl ? [`Unsubscribe: ${unsubscribeUrl}`] : []),

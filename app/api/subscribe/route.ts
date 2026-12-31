@@ -608,7 +608,9 @@ export async function POST(request: Request) {
 
     // The visitor asked for their plan, so it goes out whether or not Kit
     // saved them. Kit's free plan has no automations that could send it.
-    const followupId = quiz ? await scheduleFollowup(normalizedEmail, quiz, maskedEmail) : null
+    // The day-3 Dosha Kit follow-up is switched off while DoshaFlow carries no
+    // paid offers (Dec 31, 2026). scheduleFollowup stays for when it returns.
+    const followupId: string | null = null
     const planSent = quiz ? await sendPlanEmail(normalizedEmail, quiz, maskedEmail, followupId) : false
 
     const subscription = kitResult.subscription

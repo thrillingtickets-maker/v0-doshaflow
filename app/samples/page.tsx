@@ -60,8 +60,8 @@ export default function SamplesPage() {
         .pose-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
         .pose-name { color: #2c2218; font-weight: 500; }
         .pose-duration { color: #7a6a58; font-size: 0.75rem; }
-        .locked-card { background: white; border: 1px dashed #e0d8cc; border-radius: 1rem; overflow: hidden; position: relative; }
-        .locked-content { padding: 0; filter: blur(3px); pointer-events: none; user-select: none; }
+        .locked-card { background: white; border: 1px solid #e0d8cc; border-radius: 1rem; overflow: hidden; position: relative; }
+        .locked-content { padding: 0; }
         .locked-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(250,248,244,0.1) 0%, rgba(250,248,244,0.97) 60%); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 1.5rem 1.25rem 1.25rem; text-align: center; z-index: 2; }
         .lock-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
         .locked-label { font-size: 0.8rem; font-weight: 600; color: #7a5c3e; }
@@ -104,8 +104,8 @@ export default function SamplesPage() {
       <div className="samples-page">
         <div className="page-header">
           <div className="page-tag">Sample Reports</div>
-          <h1>A taste of what's inside<br />your personalized Dosha Report</h1>
-          <p>Every DoshaFlow report is built for your constitution. Here's a preview of what Vata, Pitta, and Kapha members receive — meal guides, movement, and daily rituals tailored to how your body actually works.</p>
+          <h1>A sample Ayurvedic week<br />for each dosha</h1>
+          <p>Here's what a week can look like for Vata, Pitta and Kapha: meals, movement and daily rhythm tailored to how your body actually works. Free to read and use.</p>
         </div>
 
         {/* WHAT'S IN A TYPICAL WEEK SECTION */}
@@ -196,7 +196,7 @@ export default function SamplesPage() {
                     <div style={{fontSize:"0.85rem",color:"#7a6a58"}}>Day 7 — Look Back, Plan Ahead: a slow brunch and planning your second week</div>
                   </div>
                 </div>
-                <div className="locked-overlay"><div className="lock-icon">🔒</div><div className="locked-label">Days 4–7 included in your full kit</div></div>
+                
               </div>
             </div>
 
@@ -252,7 +252,7 @@ export default function SamplesPage() {
                       <div className="pose-item"><span className="pose-name">Savasana</span><span className="pose-duration">5 min</span></div>
                     </div>
                   </div>
-                  <div className="meal-row"><div className="yoga-time">Kit Add-On</div><div className="meal-desc">Full kit includes 7 sessions: strong and steady legs, a weekly walk, hips and back, and a Sunday slow flow.</div><div className="meal-tags" style={{marginTop:"0.4rem"}}><span className="tag tag-green">7 sessions total</span><span className="tag tag-blue">20–30 min each</span></div></div>
+                  <div className="meal-row"><div className="yoga-time">The Full Week</div><div className="meal-desc">The week has 7 sessions in all: these three, then strong and steady legs, a weekly walk, hips and back, and a Sunday slow flow.</div><div className="meal-tags" style={{marginTop:"0.4rem"}}><span className="tag tag-green">7 sessions total</span><span className="tag tag-blue">20–30 min each</span></div></div>
                 </div>
               </div>
               {/* Sessions 4-7 locked */}
@@ -266,17 +266,17 @@ export default function SamplesPage() {
                     <div style={{fontSize:"0.83rem",color:"#7a6a58"}}>Session 7 — Sunday Slow Flow: half-speed sun salutations and a long rest</div>
                   </div>
                 </div>
-                <div className="locked-overlay"><div className="lock-icon">🔒</div><div className="locked-label">Sessions 4–7 in your full kit</div></div>
+                
               </div>
             </div>
 
             {/* VATA EMAIL CTA */}
             <div className="unlock-cta">
               <div className="unlock-box" style={{background:"linear-gradient(135deg, #4a6741 0%, #354e2d 100%)"}}>
-                <h3>Get the full Dosha Kit</h3>
-                <p>All 7 days of meals, 7 movement sessions, a daily routine card and kitchen spice notes. $24, instant PDF, all three doshas included.</p>
-                <a className="btn-unlock" href="/kit">See the Dosha Kit →</a>
-                <p className="privacy-note">Instant PDF download. 14-day refund if it isn't useful.</p>
+                <h3>Go deeper on Vata</h3>
+                <p>The free Vata guide covers how it shows up, the signs it's out of balance, and the foods, routine and herbs that steady it.</p>
+                <a className="btn-unlock" href="/vata">Read the Vata guide →</a>
+                <p className="privacy-note">Not sure this is your type? <a href="/quiz" style={{color:"inherit"}}>Take the free quiz</a>.</p>
               </div>
             </div>
 
@@ -313,22 +313,22 @@ export default function SamplesPage() {
                   <div className="dp-title">Cool, Calm &amp; Nourishing</div>
                   <div className="dp-desc">Pitta runs hot. Your guide centers cooling, fresh food and a real lunch break, every day of the week.</div>
                   <ul className="dp-items"><li>Coconut and cucumber-based cooling breakfasts</li><li>Leafy green salads with lime (allowed for Pitta)</li><li>Basmati rice, fennel, coriander, and sweet vegetables</li><li>Going easy on very spicy, fried and salty food</li><li>Fennel, mint and coriander seed tea</li></ul>
-                  <div className="dp-locked-bar">🔒 Full 7-day guide in the Dosha Kit</div>
+                  
                 </div>
                 <div className="dp-card dp-pitta">
                   <div className="dp-label">Pitta · Movement Guide Preview</div>
                   <div className="dp-title">Release Without Pushing</div>
                   <div className="dp-desc">Pittas tend to push too hard. Your movement guide keeps effort around 7 out of 10 and leaves a little in the tank.</div>
                   <ul className="dp-items"><li>Moon salutations over sun salutations</li><li>Swimming, cycling, and nature walks (not competitive runs)</li><li>A hips and shoulders session with gentle twists</li><li>Sitali breath, a cooling breathing practice</li><li>Strength without the ego, plus an evening walk</li></ul>
-                  <div className="dp-locked-bar">🔒 Full 7-session guide in the Dosha Kit</div>
+                  
                 </div>
               </div>
               <div className="unlock-cta" style={{padding:0,marginTop:"1.5rem"}}>
                 <div className="unlock-box" style={{background:"linear-gradient(135deg, #9e3e22 0%, #7a2f18 100%)"}}>
-                  <h3>Get the Dosha Kit</h3>
-                  <p>7-day cooling meal guide, 7 movement sessions, a daily routine card and kitchen spice notes. $24, all three doshas included.</p>
-                  <a className="btn-unlock" href="/kit">See the Dosha Kit →</a>
-                  <p className="privacy-note">Instant PDF download. 14-day refund if it isn't useful.</p>
+                  <h3>Go deeper on Pitta</h3>
+                  <p>The free Pitta guide covers how it shows up, the signs it's out of balance, and the foods, routine and herbs that steady it.</p>
+                  <a className="btn-unlock" href="/pitta">Read the Pitta guide →</a>
+                  <p className="privacy-note">Not sure this is your type? <a href="/quiz" style={{color:"inherit"}}>Take the free quiz</a>.</p>
                 </div>
               </div>
             </div>
@@ -345,22 +345,22 @@ export default function SamplesPage() {
                   <div className="dp-title">Light, Warm &amp; Stimulating</div>
                   <div className="dp-desc">Kapha runs cool and steady. Your guide uses lighter, brighter, warmly spiced meals across the week.</div>
                   <ul className="dp-items"><li>Light grains: millet, buckwheat, barley and quinoa</li><li>Warm spices: black pepper, ginger, mustard seed, cumin</li><li>Bitter greens, legumes, and astringent vegetables</li><li>Going easy on heavy, fried and very sweet food</li><li>Ginger tea at bedtime</li></ul>
-                  <div className="dp-locked-bar">🔒 Full 7-day guide in the Dosha Kit</div>
+                  
                 </div>
                 <div className="dp-card dp-kapha">
                   <div className="dp-label">Kapha · Movement Guide Preview</div>
                   <div className="dp-title">Move Every Day, Vary It</div>
                   <div className="dp-desc">Kaphas do well with movement every day, brisk enough to get the heart rate up.</div>
                   <ul className="dp-items"><li>Brisk morning walks before breakfast (essential for Kapha)</li><li>Dynamic sun salutations and vinyasa flow</li><li>A strength circuit with squats, lunges and planks</li><li>A 20-minute dance session to a playlist you love</li><li>Twists and openers to finish the week</li></ul>
-                  <div className="dp-locked-bar">🔒 Full 7-session guide in the Dosha Kit</div>
+                  
                 </div>
               </div>
               <div className="unlock-cta" style={{padding:0,marginTop:"1.5rem"}}>
                 <div className="unlock-box" style={{background:"linear-gradient(135deg, #4a6741 0%, #354e2d 100%)"}}>
-                  <h3>Get the Dosha Kit</h3>
-                  <p>7-day meal guide, 7 movement sessions, a daily routine card and kitchen spice notes. $24, all three doshas included.</p>
-                  <a className="btn-unlock" href="/kit">See the Dosha Kit →</a>
-                  <p className="privacy-note">Instant PDF download. 14-day refund if it isn't useful.</p>
+                  <h3>Go deeper on Kapha</h3>
+                  <p>The free Kapha guide covers how it shows up, the signs it's out of balance, and the foods, routine and herbs that steady it.</p>
+                  <a className="btn-unlock" href="/kapha">Read the Kapha guide →</a>
+                  <p className="privacy-note">Not sure this is your type? <a href="/quiz" style={{color:"inherit"}}>Take the free quiz</a>.</p>
                 </div>
               </div>
             </div>
