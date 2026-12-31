@@ -19,6 +19,19 @@ function getResult(v: number, p: number, k: number) {
   return { type, vPct, pPct, kPct, result: results[type] }
 }
 
+// One line under the free kit offer, matched to the quiz result. Every kit has
+// all three guides, so dual and tridoshic results are told which to start with.
+function freeKitLine(type: string): string {
+  const names: Record<string, string> = { V: "Vata", P: "Pitta", K: "Kapha" }
+  if (type === "T") {
+    return "It has all three guides, so you can follow whichever dosha needs the most attention this season."
+  }
+  if (type.length === 2) {
+    return `Start with the ${names[type[0]]} and ${names[type[1]]} guides, then use the notes on combining your types.`
+  }
+  return `A 7-day meal guide, shopping list, daily routine and movement sessions written for ${names[type] ?? "your type"}.`
+}
+
 export default function QuizPage() {
   const [showIntro, setShowIntro] = useState(true)
   const [current, setCurrent] = useState(0)
@@ -683,26 +696,36 @@ export default function QuizPage() {
                   </p>
 
                   <div className="kit-offer">
-                    <div className="kit-offer-eyebrow">Your next step</div>
-                    <h3>Read the full {DOSHA_NAMES[dominant]} guide</h3>
-                    <p>How {DOSHA_NAMES[dominant]} shows up, the signs it&apos;s out of balance, and the foods, daily routine and herbs that steady it. Free, like everything on DoshaFlow.</p>
+                    <div className="kit-offer-eyebrow">A free gift for your next step</div>
+                    <h3>Your free 7-day plan for {result.title}</h3>
+                    <p>{freeKitLine(type)}</p>
                     <a
-                      href={`/${DOSHA_NAMES[dominant].toLowerCase()}`}
+                      href="/kit"
                       className="kit-offer-btn"
                       style={{ background: result.kitColor }}
-                      onClick={() => trackEvent("guide_next_step_click", { ...getAttribution(), dosha_result: type, guide: DOSHA_NAMES[dominant].toLowerCase() })}
+                      onClick={() => trackEvent("kit_offer_click", { ...getAttribution(), dosha_result: type, placement: "bottom" })}
                     >
-                      Read the {DOSHA_NAMES[dominant]} guide
+                      Get the free Dosha Kit
                     </a>
-                    {type.length === 2 && (
-                      <p className="kit-offer-note">
-                        Your second dosha matters too:{" "}
-                        <a href={`/${DOSHA_NAMES[secondary].toLowerCase()}`} style={{ color: "#7a5c3e", fontWeight: 600 }}>
-                          read the {DOSHA_NAMES[secondary]} guide
-                        </a>
-                        .
-                      </p>
-                    )}
+                    <p className="kit-offer-note">
+                      Free PDF, no payment. Or read the free{" "}
+                      <a
+                        href={`/${DOSHA_NAMES[dominant].toLowerCase()}`}
+                        style={{ color: "#7a5c3e", fontWeight: 600 }}
+                        onClick={() => trackEvent("guide_next_step_click", { ...getAttribution(), dosha_result: type, guide: DOSHA_NAMES[dominant].toLowerCase() })}
+                      >
+                        {DOSHA_NAMES[dominant]} guide
+                      </a>
+                      {type.length === 2 && (
+                        <>
+                          {" "}and the{" "}
+                          <a href={`/${DOSHA_NAMES[secondary].toLowerCase()}`} style={{ color: "#7a5c3e", fontWeight: 600 }}>
+                            {DOSHA_NAMES[secondary]} guide
+                          </a>
+                        </>
+                      )}
+                      .
+                    </p>
                   </div>
 
                   <div className="share-row">
@@ -871,7 +894,8 @@ export default function QuizPage() {
             <h3>Is the dosha quiz really free?</h3>
             <p>
               Yes. The quiz and your full result are free, with no sign-up and no email needed.
-              After your result, you can choose to email yourself a free starter plan.
+              After your result, you can email yourself a free starter plan or download the free
+              7-day Dosha Kit for your type.
             </p>
           </div>
           <div className="quiz-faq-item">
@@ -935,7 +959,7 @@ export default function QuizPage() {
                 name: "Is the dosha quiz really free?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes. The quiz and your full result are free, with no sign-up and no email needed. After your result, you can choose to email yourself a free starter plan.",
+                  text: "Yes. The quiz and your full result are free, with no sign-up and no email needed. After your result, you can email yourself a free starter plan or download the free 7-day Dosha Kit for your type.",
                 },
               },
               {

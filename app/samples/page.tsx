@@ -273,10 +273,10 @@ export default function SamplesPage() {
             {/* VATA EMAIL CTA */}
             <div className="unlock-cta">
               <div className="unlock-box" style={{background:"linear-gradient(135deg, #4a6741 0%, #354e2d 100%)"}}>
-                <h3>Go deeper on Vata</h3>
-                <p>The free Vata guide covers how it shows up, the signs it's out of balance, and the foods, routine and herbs that steady it.</p>
-                <a className="btn-unlock" href="/vata">Read the Vata guide →</a>
-                <p className="privacy-note">Not sure this is your type? <a href="/quiz" style={{color:"inherit"}}>Take the free quiz</a>.</p>
+                <h3>Get the full Dosha Kit, free</h3>
+                <p>All 7 days of meals, 7 movement sessions, a daily routine card and kitchen spice notes, for all three doshas. A free PDF, yours to keep.</p>
+                <a className="btn-unlock" href="/kit">Get the free Dosha Kit →</a>
+                <p className="privacy-note">Or read the free <a href="/vata" style={{color:"inherit"}}>Vata guide</a>.</p>
               </div>
             </div>
 
@@ -325,10 +325,10 @@ export default function SamplesPage() {
               </div>
               <div className="unlock-cta" style={{padding:0,marginTop:"1.5rem"}}>
                 <div className="unlock-box" style={{background:"linear-gradient(135deg, #9e3e22 0%, #7a2f18 100%)"}}>
-                  <h3>Go deeper on Pitta</h3>
-                  <p>The free Pitta guide covers how it shows up, the signs it's out of balance, and the foods, routine and herbs that steady it.</p>
-                  <a className="btn-unlock" href="/pitta">Read the Pitta guide →</a>
-                  <p className="privacy-note">Not sure this is your type? <a href="/quiz" style={{color:"inherit"}}>Take the free quiz</a>.</p>
+                  <h3>Get the full Dosha Kit, free</h3>
+                  <p>All 7 days of meals, 7 movement sessions, a daily routine card and kitchen spice notes, for all three doshas. A free PDF, yours to keep.</p>
+                  <a className="btn-unlock" href="/kit">Get the free Dosha Kit →</a>
+                  <p className="privacy-note">Or read the free <a href="/pitta" style={{color:"inherit"}}>Pitta guide</a>.</p>
                 </div>
               </div>
             </div>
@@ -357,10 +357,10 @@ export default function SamplesPage() {
               </div>
               <div className="unlock-cta" style={{padding:0,marginTop:"1.5rem"}}>
                 <div className="unlock-box" style={{background:"linear-gradient(135deg, #4a6741 0%, #354e2d 100%)"}}>
-                  <h3>Go deeper on Kapha</h3>
-                  <p>The free Kapha guide covers how it shows up, the signs it's out of balance, and the foods, routine and herbs that steady it.</p>
-                  <a className="btn-unlock" href="/kapha">Read the Kapha guide →</a>
-                  <p className="privacy-note">Not sure this is your type? <a href="/quiz" style={{color:"inherit"}}>Take the free quiz</a>.</p>
+                  <h3>Get the full Dosha Kit, free</h3>
+                  <p>All 7 days of meals, 7 movement sessions, a daily routine card and kitchen spice notes, for all three doshas. A free PDF, yours to keep.</p>
+                  <a className="btn-unlock" href="/kit">Get the free Dosha Kit →</a>
+                  <p className="privacy-note">Or read the free <a href="/kapha" style={{color:"inherit"}}>Kapha guide</a>.</p>
                 </div>
               </div>
             </div>

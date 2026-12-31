@@ -67,7 +67,7 @@ const faqs = [
     q: "How fast do I get it?",
     a: "Right away. You can download the PDFs as soon as you pay, and the download link is in your receipt email too. If it isn't there in 15 minutes, check spam, then reach us through doshaflow.com/contact.",
   },
-  { q: "Is this a subscription?", a: "No. You pay $24 once and the kit is yours." },
+  { q: "Is this a subscription?", a: "No. The kit is free, and once you download it, it's yours." },
   {
     q: "I'm two doshas. What do I use?",
     a: "You get all three guides. Each one ends with a page on combining two types, including which guide to lean on as the seasons change.",
@@ -84,7 +84,7 @@ const faqs = [
     q: "Who writes this?",
     a: "DoshaFlow's founder, Alex, out of a long personal practice of Ayurveda. Alex isn't a doctor or a credentialed Ayurvedic practitioner, and we don't claim otherwise.",
   },
-  { q: "What if it isn't for me?", a: "If the kit isn't useful, email us within 14 days for a full refund." },
+  { q: "What if it isn't for me?", a: "It's free, so there's nothing to lose. If something in it doesn't work for you, email us and tell us why." },
 ]
 
 const faqJsonLd = {
@@ -110,7 +110,7 @@ export default function KitPage() {
             The quiz told you your type. The Dosha Kit tells you what to eat, how to move and how to run your day for the
             next 7 days, written for your type.
           </p>
-          <p className="text-sm text-muted-foreground mb-8">$24 one time. Instant download. No subscription, no upsell maze.</p>
+          <p className="text-sm text-muted-foreground mb-8">Free. Instant download. No subscription, no upsell maze.</p>
           <BuyButton />
           <p className="mt-5">
             <a href="/quiz" className="text-sm font-medium text-primary hover:underline">
@@ -184,7 +184,7 @@ export default function KitPage() {
       <section className="px-6 py-14 text-center">
         <div className="max-w-2xl mx-auto">
           <p className="text-lg mb-6">
-            Want to see it before you buy? Read the first 3 days of the Vata meal guide and movement sessions.
+            Want a look first? Read the first 3 days of the Vata meal guide and movement sessions.
           </p>
           <a
             href="/samples"
@@ -234,8 +234,8 @@ export default function KitPage() {
           </p>
           <BuyButton />
           <p className="text-xs text-muted-foreground mt-6">
-            This is a digital download (PDF), so nothing ships. You can download it right after checkout and it's yours to
-            keep. If the kit isn't useful, email us within 14 days for a full refund.
+            This is a digital download (PDF), so nothing ships. It's free: enter your email on the next page, download it
+            right away, and it's yours to keep.
           </p>
         </div>
       </section>

@@ -86,6 +86,25 @@ export function QuizCta({ sourceSlug }: { sourceSlug: string }) {
       >
         Take the quiz
       </Link>
+      <p
+        className="quiz-cta-text"
+        style={{
+          fontFamily: BODY_FONT,
+          fontSize: "14px",
+          fontStyle: "normal",
+          lineHeight: 1.6,
+          color: "#5a4a3a",
+          margin: "20px 0 0 0",
+          padding: 0,
+          border: "none",
+        }}
+      >
+        Already know your type?{" "}
+        <Link href="/kit" style={{ color: "#8a5a2b", fontWeight: 600 }}>
+          Get the free 7-day Dosha Kit
+        </Link>
+        : meal guide, shopping list, routine card and movement sessions, yours to keep.
+      </p>
     </aside>
   )
 }
