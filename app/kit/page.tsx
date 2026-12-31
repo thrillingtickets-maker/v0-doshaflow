@@ -37,7 +37,7 @@ const types = [
 
 const steps = [
   { title: "Take the free quiz.", text: "About 3 minutes. It tells you which guide to start with." },
-  { title: "Get your kit.", text: "Enter your email and download your PDFs right away. The link is in your email too." },
+  { title: "Get your kit.", text: "Pay once and download your PDFs right away. The link is in your receipt email too." },
   { title: "Run the week.", text: "Follow it as written, or pick the parts that fit your life. It's a guide, not a test." },
 ]
 
@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: "How fast do I get it?",
-    a: "Right away. You can download the PDFs as soon as you enter your email, and the download link is in your email too. If it isn't there in 15 minutes, check spam, then reach us through doshaflow.com/contact.",
+    a: "Right away. You can download the PDFs as soon as you pay, and the download link is in your receipt email too. If it isn't there in 15 minutes, check spam, then reach us through doshaflow.com/contact.",
   },
   { q: "Is this a subscription?", a: "No. The kit is free, and once you download it, it's yours." },
   {
