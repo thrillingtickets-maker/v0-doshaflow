@@ -8,6 +8,7 @@ import { KIT_PRICE } from "@/lib/kit"
 import { questions, results } from "@/lib/dosha-quiz-data"
 import { seasonFor } from "@/lib/seasonal-guide"
 import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 
 function getResult(v: number, p: number, k: number) {
   const total = v + p + k
@@ -991,6 +992,7 @@ export default function QuizPage() {
           }),
         }}
       />
+      <Footer />
     </>
   )
 }
