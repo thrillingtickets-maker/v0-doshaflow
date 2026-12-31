@@ -17,7 +17,6 @@ export function Navigation() {
     { label: "For Men", href: "/ayurveda-for-men" },
     { label: "For Women", href: "/ayurveda-for-women" },
     { label: "Reports", href: "/samples" },
-    { label: "Free Kit", href: "/kit" },
     { label: "FAQ", href: "/faq" },
     { label: "Transparency", href: "/transparency" },
     { label: "Contact", href: "/contact" },

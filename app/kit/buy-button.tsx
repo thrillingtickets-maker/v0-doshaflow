@@ -1,7 +1,7 @@
 "use client"
 
 import type { MouseEvent } from "react"
-import { KIT_CHECKOUT_URL } from "@/lib/kit"
+import { KIT_CHECKOUT_URL, KIT_PRICE } from "@/lib/kit"
 import { pinterestTrack } from "@/lib/pinterest-tag"
 
 // Rampify's tracker (loaded in app/layout.tsx) exposes window.rampify.
@@ -14,9 +14,8 @@ const CONVERSION_LABEL = "purchase_dosha_kit"
 
 export function BuyButton({ className = "" }: { className?: string }) {
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
-    // A click through to Gumroad, where the kit is free (a $0 product since
-    // Dec 31, 2026), so it's an add-to-cart worth $0.
-    pinterestTrack("addtocart", { value: 0, currency: "USD", order_quantity: 1 })
+    // A click through to Gumroad, not a finished sale, so it's an add-to-cart.
+    pinterestTrack("addtocart", { value: 24, currency: "USD", order_quantity: 1 })
     const rampify = (window as unknown as { rampify?: Rampify }).rampify
     if (!rampify?.trackConversion) return
     try {
@@ -40,7 +39,7 @@ export function BuyButton({ className = "" }: { className?: string }) {
       onClick={handleClick}
       className={`inline-block rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-sm hover:opacity-90 ${className}`}
     >
-      Get My Free Dosha Kit
+      Get My Dosha Kit for {KIT_PRICE}
     </a>
   )
 }
