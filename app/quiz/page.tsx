@@ -7,6 +7,7 @@ import { classifyDoshaResult } from "@/lib/dosha-result"
 import { KIT_PRICE } from "@/lib/kit"
 import { questions, results } from "@/lib/dosha-quiz-data"
 import { seasonFor } from "@/lib/seasonal-guide"
+import { Navigation } from "@/components/navigation"
 
 function getResult(v: number, p: number, k: number) {
   const total = v + p + k
@@ -258,8 +259,9 @@ export default function QuizPage() {
 
   return (
     <>
+      <Navigation />
       <style>{`
-        .quiz-page { min-height: 100vh; background-color: #1a3328; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif; color: #2c2218; }
+        .quiz-page { min-height: 100vh; scroll-margin-top: 76px; background-color: #1a3328; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif; color: #2c2218; }
         .quiz-container { max-width: 560px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
         .quiz-header { text-align: center; padding: 2.5rem 0 2rem; }
         .quiz-tag { display: inline-block; background: rgba(200,132,58,0.12); color: #b5732a; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 2rem; margin-bottom: 1rem; }
@@ -370,6 +372,7 @@ export default function QuizPage() {
         /* SEO / EDUCATIONAL CONTENT */
         .quiz-content { background: #f5f0e8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif; color: #2c2218; }
         .quiz-content-inner { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem; }
+        .quiz-content-top .quiz-content-inner { padding-top: 8rem; }
         .quiz-content h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 800; color: #3d2e1e; letter-spacing: -0.5px; line-height: 1.25; margin: 0 0 1.25rem; }
         .quiz-content-below h2 { margin-top: 3rem; }
         .quiz-content-below h2:first-child { margin-top: 0; }
@@ -385,7 +388,7 @@ export default function QuizPage() {
         .quiz-faq-item p { margin: 0; }
       `}</style>
 
-      <section className="quiz-content">
+      <section className="quiz-content quiz-content-top">
         <div className="quiz-content-inner">
           <h1>Free Dosha Quiz: Discover Your Ayurvedic Body Type — Vata, Pitta, or Kapha</h1>
           {showIntro && (
