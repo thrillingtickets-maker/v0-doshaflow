@@ -265,6 +265,33 @@ const NCCIH_AYURVEDA: ArticleSource = {
     "US government overview. Warns that some Ayurvedic preparations may contain lead, mercury or arsenic in toxic amounts. Does not discuss triphala specifically.",
 }
 
+const MEDLINEPLUS_CORTISOL_TEST: ArticleSource = {
+  title: "Cortisol Test",
+  journal: "MedlinePlus, US National Library of Medicine (NIH)",
+  year: 2024,
+  url: "https://medlineplus.gov/lab-tests/cortisol-test/",
+  evidenceNote:
+    "US government patient guide, updated December 2024. Lists the signs of too much cortisol (Cushing syndrome), such as weight gain with thin arms and legs, a rounded face and easy bruising, and explains blood, 24-hour urine and saliva testing.",
+}
+
+const ACP_INSOMNIA_2016: ArticleSource = {
+  title: "Management of Chronic Insomnia Disorder in Adults: A Clinical Practice Guideline From the American College of Physicians",
+  journal: "Annals of Internal Medicine",
+  year: 2016,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/27136449/",
+  evidenceNote:
+    "Clinical practice guideline. Recommends cognitive behavioral therapy for insomnia (CBT-I) as the first treatment for adults with chronic insomnia, with medication considered through shared decision-making if CBT-I alone is not enough.",
+}
+
+const FDA_CAFFEINE: ArticleSource = {
+  title: "Spilling the Beans: How Much Caffeine is Too Much?",
+  journal: "US Food and Drug Administration",
+  year: 2024,
+  url: "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+  evidenceNote:
+    "US government consumer guide. For most healthy adults, 400 mg of caffeine a day is not generally associated with negative effects; a 12-ounce cup of brewed coffee has about 113 to 247 mg. Lists signs of too much caffeine.",
+}
+
 export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "ashwagandha-benefits": [CHANDRASEKHAR_2012, SALVE_2019, BJORNSSON_2020],
   "adrenal-fatigue-ayurveda": [CADEGIANI_KATER_2016, CHANDRASEKHAR_2012, SALVE_2019],
@@ -279,6 +306,9 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "ayurvedic-herb-safety": [SAPER_2004, SAPER_2008, SHARMA_2018, PENNINKILAMPI_2017, BJORNSSON_2020, ANG_LEE_2001],
   "oil-pulling-benefits": [PENG_2022, GBINIGIE_2016, ASOKAN_2011],
   "ayurveda-for-travel": [HAMPSON_2013, UK_CAA_PHYSIOLOGY, EASTMAN_BURGESS_2009, HERXHEIMER_PETRIE_2002],
+  "high-cortisol-symptoms": [MEDLINEPLUS_CORTISOL_TEST],
+  "ayurveda-for-insomnia": [ACP_INSOMNIA_2016],
+  "ayurveda-coffee": [FDA_CAFFEINE],
 }
 
 export function getArticleSources(slug: string): ArticleSource[] {
