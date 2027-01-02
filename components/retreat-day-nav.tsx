@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { RetreatNavLink } from "@/components/retreat-nav-link"
 import { getRetreatNeighbours, shortDayTitle, retreatDayNumber } from "@/lib/retreat-journal"
 
 export function RetreatDayNav({ slug }: { slug: string }) {
@@ -16,29 +16,31 @@ export function RetreatDayNav({ slug }: { slug: string }) {
       </p>
       <div style={{ display: "grid", gap: "12px" }}>
         {next && (
-          <Link
+          <RetreatNavLink
             href={`/blog/${next.slug}`}
-            data-retreat-nav="next"
+            direction="next"
+            fromSlug={slug}
             style={{ display: "block", padding: "16px 18px", borderRadius: "10px", background: "#2c1a0e", color: "#fdf8f1", textDecoration: "none" }}
           >
             <span style={{ display: "block", fontSize: "12px", opacity: 0.75, marginBottom: "4px" }}>
               Next: Day {retreatDayNumber(next.slug)} →
             </span>
             <span style={{ fontFamily: "'Lora', Georgia, serif", fontSize: "17px", lineHeight: 1.35 }}>{shortDayTitle(next.title)}</span>
-          </Link>
+          </RetreatNavLink>
         )}
         {prev && (
-          <Link
+          <RetreatNavLink
             href={`/blog/${prev.slug}`}
-            data-retreat-nav="prev"
+            direction="prev"
+            fromSlug={slug}
             style={{ display: "block", padding: "12px 18px", borderRadius: "10px", border: "1px solid #d8c3a6", color: "#2c1a0e", textDecoration: "none", fontSize: "15px" }}
           >
             ← Day {retreatDayNumber(prev.slug)}: {shortDayTitle(prev.title)}
-          </Link>
+          </RetreatNavLink>
         )}
-        <Link href="/journal" style={{ fontSize: "14px", color: "#8a5a23", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+        <RetreatNavLink href="/journal" direction="all" fromSlug={slug} style={{ fontSize: "14px", color: "#8a5a23", textDecoration: "underline", textUnderlineOffset: "3px" }}>
           See all {total} days
-        </Link>
+        </RetreatNavLink>
       </div>
     </nav>
   )
