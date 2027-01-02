@@ -265,6 +265,14 @@ const NCCIH_AYURVEDA: ArticleSource = {
     "US government overview. Warns that some Ayurvedic preparations may contain lead, mercury or arsenic in toxic amounts. Does not discuss triphala specifically.",
 }
 
+const MEDLINEPLUS_HYPOTHYROIDISM: ArticleSource = {
+  title: "Hypothyroidism",
+  journal: "MedlinePlus, US National Library of Medicine (NIH)",
+  url: "https://medlineplus.gov/hypothyroidism.html",
+  evidenceNote:
+    "US government patient guide. Lists the common signs of an underactive thyroid, including tiredness, weight gain, trouble tolerating cold, constipation, dry skin and dry, thinning hair, and explains how it is diagnosed with blood tests.",
+}
+
 const MEDLINEPLUS_CORTISOL_TEST: ArticleSource = {
   title: "Cortisol Test",
   journal: "MedlinePlus, US National Library of Medicine (NIH)",
@@ -306,6 +314,7 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "ayurvedic-herb-safety": [SAPER_2004, SAPER_2008, SHARMA_2018, PENNINKILAMPI_2017, BJORNSSON_2020, ANG_LEE_2001],
   "oil-pulling-benefits": [PENG_2022, GBINIGIE_2016, ASOKAN_2011],
   "ayurveda-for-travel": [HAMPSON_2013, UK_CAA_PHYSIOLOGY, EASTMAN_BURGESS_2009, HERXHEIMER_PETRIE_2002],
+  "kapha-diet-plan": [MEDLINEPLUS_HYPOTHYROIDISM],
   "high-cortisol-symptoms": [MEDLINEPLUS_CORTISOL_TEST],
   "ayurveda-for-insomnia": [ACP_INSOMNIA_2016],
   "ayurveda-coffee": [FDA_CAFFEINE],
