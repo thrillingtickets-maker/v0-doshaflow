@@ -290,6 +290,38 @@ const FDA_CAFFEINE: ArticleSource = {
   url: "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
   evidenceNote:
     "US government consumer guide. For most healthy adults, 400 mg of caffeine a day is not generally associated with negative effects; a 12-ounce cup of brewed coffee has about 113 to 247 mg. Lists signs of too much caffeine.",
+const NCCIH_TURMERIC: ArticleSource = {
+  title: "Turmeric: Usefulness and Safety",
+  journal: "National Center for Complementary and Integrative Health (NIH)",
+  year: 2025,
+  url: "https://www.nccih.nih.gov/health/turmeric",
+  evidenceNote:
+    "US government fact sheet, updated April 2025. Not enough evidence to conclude turmeric or curcumin helps any health condition; early positive findings for knee osteoarthritis. Liver injury reported with high-absorption curcumin products; supplements may be unsafe in pregnancy.",
+}
+
+const MEDLINEPLUS_HEADACHE_DANGER: ArticleSource = {
+  title: "Headaches: danger signs",
+  journal: "MedlinePlus, US National Library of Medicine (NIH)",
+  year: 2025,
+  url: "https://medlineplus.gov/ency/patientinstructions/000424.htm",
+  evidenceNote:
+    "US government patient guide, reviewed October 2025. Lists the headache warning signs that need emergency care, such as a sudden explosive or worst-ever headache, or headache with fever and stiff neck, confusion, weakness or vision changes.",
+}
+
+const PEDRAZZI_2004: ArticleSource = {
+  title: "Tongue-cleaning methods: a comparative clinical trial employing a toothbrush and a tongue scraper",
+  journal: "Journal of Periodontology",
+  year: 2004,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/15341360/",
+  evidenceNote: "Small clinical trial comparing a tongue scraper with a toothbrush for cleaning the tongue and reducing the sulfur compounds behind bad breath.",
+}
+
+const OUTHOUSE_2006: ArticleSource = {
+  title: "A Cochrane systematic review finds tongue scrapers have short-term efficacy in controlling halitosis",
+  journal: "General Dentistry",
+  year: 2006,
+  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/17004573/",
+  evidenceNote: "Summary of a Cochrane review: tongue scrapers and cleaners had a small, short-term effect on bad breath. Few, small trials.",
 }
 
 export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
@@ -309,6 +341,10 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   "high-cortisol-symptoms": [MEDLINEPLUS_CORTISOL_TEST],
   "ayurveda-for-insomnia": [ACP_INSOMNIA_2016],
   "ayurveda-coffee": [FDA_CAFFEINE],
+  "ayurveda-inflammation": [NCCIH_TURMERIC],
+  "ayurveda-for-headaches": [MEDLINEPLUS_HEADACHE_DANGER],
+  "tongue-scraping-benefits": [PEDRAZZI_2004, OUTHOUSE_2006],
+  "ayurveda-vs-western-medicine": [NCCIH_AYURVEDA],
 }
 
 export function getArticleSources(slug: string): ArticleSource[] {
