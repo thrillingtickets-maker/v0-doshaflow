@@ -78,7 +78,7 @@ export const postLastModified: Record<string, string> = {
   "pitta-foods-to-avoid": "2026-12-31",
   "pitta-kapha-dosha": "2026-11-30",
   "post-vacation-fatigue": "2026-11-11",
-  "retreat-day-1": "2026-12-25",
+  "retreat-day-1": "2027-01-02",
   "retreat-day-10": "2026-06-05",
   "retreat-day-11": "2026-12-25",
   "retreat-day-3": "2026-12-31",
