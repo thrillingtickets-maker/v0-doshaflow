@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react"
 import Link from "next/link"
+import { RetreatNavLink } from "@/components/retreat-nav-link"
 import { getPostBySlug } from "@/lib/posts"
 import { RETREAT_DAYS, RETREAT_LENGTH, getRetreatDay, type RetreatDay } from "@/lib/retreat-days"
 
@@ -41,59 +42,68 @@ export function RetreatDayGlance({ slug }: { slug: string }) {
   )
 }
 
-/** Previous / next day links at the end of a Retreat Journal entry. */
+/** Next / previous day links at the end of a Retreat Journal entry. Clicks are
+ * counted (retreat_day_nav_click) so ad and social traffic can be judged by how
+ * many readers keep going. */
 export function RetreatDayPager({ slug }: { slug: string }) {
   const day = getRetreatDay(slug)
   if (!day) return null
   const prev = RETREAT_DAYS.find((d) => d.day === day.day - 1)
   const next = RETREAT_DAYS.find((d) => d.day === day.day + 1)
-  const link = (d: RetreatDay, label: string, align: "left" | "right") => {
-    const post = getPostBySlug(d.slug)
-    return (
-      <Link
-        href={`/blog/${d.slug}`}
-        style={{
-          flex: "1 1 240px",
-          display: "block",
-          padding: "18px 22px",
-          borderRadius: "12px",
-          border: "1px solid #e8d9c5",
-          background: "#ffffff",
-          textDecoration: "none",
-          textAlign: align,
-        }}
-      >
-        <div style={eyebrow}>{label}</div>
-        <div style={{ fontFamily: "'Lora', Georgia, serif", fontSize: "17px", lineHeight: 1.4, color: "#2c1a0e" }}>
-          {post?.title ?? `Day ${d.day}`}
-        </div>
-      </Link>
-    )
-  }
+  const shortTitle = (d: RetreatDay) => (getPostBySlug(d.slug)?.title ?? `Day ${d.day}`).replace(/^Day\s+\d+:\s*/, "")
   return (
-    <nav aria-label="Retreat Journal days" style={{ marginTop: "56px" }}>
-      <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-        {prev && link(prev, `\u2190 Day ${prev.day}`, "left")}
-        {next && link(next, `Day ${next.day} \u2192`, "right")}
-        {!next && (
-          <Link
-            href="/journal"
-            style={{
-              flex: "1 1 240px",
-              display: "block",
-              padding: "18px 22px",
-              borderRadius: "12px",
-              border: "1px solid #e8d9c5",
-              background: "#ffffff",
-              textDecoration: "none",
-              textAlign: "right",
-            }}
+    <nav
+      aria-label="Retreat Journal days"
+      style={{ margin: "56px 0 8px", padding: "24px", borderRadius: "14px", background: "#f7efe3", border: "1px solid #e8d9c5" }}
+    >
+      <div style={eyebrow}>
+        Retreat Journal &middot; Day {day.day} of {RETREAT_LENGTH}
+      </div>
+      <div style={{ display: "grid", gap: "12px", marginTop: "14px" }}>
+        {next ? (
+          <RetreatNavLink
+            href={`/blog/${next.slug}`}
+            direction="next"
+            fromSlug={slug}
+            style={{ display: "block", padding: "16px 18px", borderRadius: "10px", background: "#2c1a0e", color: "#fdf8f1", textDecoration: "none" }}
           >
-            <div style={eyebrow}>The whole journal</div>
-            <div style={{ fontFamily: "'Lora', Georgia, serif", fontSize: "17px", lineHeight: 1.4, color: "#2c1a0e" }}>
-              All 14 days, and what each treatment is
-            </div>
-          </Link>
+            <span style={{ display: "block", fontSize: "12px", opacity: 0.75, marginBottom: "4px" }}>
+              Next: Day {next.day} {"\u2192"}
+            </span>
+            <span style={{ fontFamily: "'Lora', Georgia, serif", fontSize: "17px", lineHeight: 1.35 }}>{shortTitle(next)}</span>
+          </RetreatNavLink>
+        ) : (
+          <RetreatNavLink
+            href="/journal"
+            direction="all"
+            fromSlug={slug}
+            style={{ display: "block", padding: "16px 18px", borderRadius: "10px", background: "#2c1a0e", color: "#fdf8f1", textDecoration: "none" }}
+          >
+            <span style={{ display: "block", fontSize: "12px", opacity: 0.75, marginBottom: "4px" }}>That was the last day</span>
+            <span style={{ fontFamily: "'Lora', Georgia, serif", fontSize: "17px", lineHeight: 1.35 }}>
+              The whole journal, and what each treatment is
+            </span>
+          </RetreatNavLink>
+        )}
+        {prev && (
+          <RetreatNavLink
+            href={`/blog/${prev.slug}`}
+            direction="prev"
+            fromSlug={slug}
+            style={{ display: "block", padding: "12px 18px", borderRadius: "10px", border: "1px solid #d8c3a6", color: "#2c1a0e", textDecoration: "none", fontSize: "15px" }}
+          >
+            {"\u2190"} Day {prev.day}: {shortTitle(prev)}
+          </RetreatNavLink>
+        )}
+        {next && (
+          <RetreatNavLink
+            href="/journal"
+            direction="all"
+            fromSlug={slug}
+            style={{ fontSize: "14px", color: "#8a5a23", textDecoration: "underline", textUnderlineOffset: "3px" }}
+          >
+            See all {RETREAT_LENGTH} days
+          </RetreatNavLink>
         )}
       </div>
     </nav>

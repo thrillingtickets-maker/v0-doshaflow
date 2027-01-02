@@ -104,3 +104,11 @@ export const RETREAT_LENGTH = RETREAT_DAYS.length
 export function getRetreatDay(slug: string): RetreatDay | undefined {
   return RETREAT_DAYS.find((d) => d.slug === slug)
 }
+
+/** First retreat photo in a post's HTML, for the journal's day cards. */
+export function firstRetreatImage(content: string): { src: string; alt: string } | null {
+  const m = content.match(/<img[^>]*src="(\/images\/retreat\/[^"]+)"[^>]*>/)
+  if (!m) return null
+  const alt = m[0].match(/alt="([^"]*)"/)?.[1] ?? ""
+  return { src: m[1], alt }
+}

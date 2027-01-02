@@ -12,6 +12,7 @@ export type AnalyticsEvent =
   | "email_gate_skip"
   | "kit_offer_click"
   | "guide_next_step_click"
+  | "retreat_day_nav_click"
 
 type PropertyValue = string | number | boolean | null | undefined
 export type EventProperties = Record<string, PropertyValue>
