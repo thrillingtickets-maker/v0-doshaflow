@@ -4,6 +4,7 @@ import { getAllPosts } from "@/lib/posts"
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { collectionPageJsonLd, jsonLdString, postListItems } from "@/lib/collection-schema"
+import { firstRetreatImage, retreatDayNumber } from "@/lib/retreat-journal"
 
 export const metadata = {
   title: "Retreat Journal — Dispatches from Bengaluru | DoshaFlow",
@@ -21,10 +22,10 @@ export default function JournalPage() {
   const journalPosts = getAllPosts()
     .filter((post) => post.category === "Retreat Journal")
     .sort((a, b) => {
-      // Extract day number from slug (e.g., "retreat-day-3" -> 3)
-      const dayA = parseInt(a.slug.match(/\d+/)?.[0] || "0")
-      const dayB = parseInt(b.slug.match(/\d+/)?.[0] || "0")
-      return dayB - dayA // Reverse order to show newest first
+      // Story order: Day 1 first, then extra retreat posts (like the cooking class).
+      const dayA = retreatDayNumber(a.slug) ?? 100
+      const dayB = retreatDayNumber(b.slug) ?? 100
+      return dayA - dayB
     })
 
   const collectionJsonLd = collectionPageJsonLd({
@@ -51,6 +52,25 @@ export default function JournalPage() {
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Dispatches from an Ayurvedic retreat in Bengaluru, India.
           </p>
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed mt-6">
+            I spent 14 days at a traditional Ayurvedic retreat and wrote every night: the treatments, the food, the bad
+            sleep and the small wins. Nothing here is for sale. It is just what it was like.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              href="/blog/retreat-day-1"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#2c1a0e] text-[#fdf8f1] text-sm font-medium"
+            >
+              Start at Day 1
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/quiz?source=journal"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#C97F3D] text-[#C97F3D] text-sm font-medium"
+            >
+              Take the free dosha quiz
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -58,11 +78,27 @@ export default function JournalPage() {
       <section className="pb-24 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {journalPosts.map((post) => (
+            {journalPosts.map((post, i) => {
+              const img = firstRetreatImage(post.content)
+              return (
               <article
                 key={post.slug}
                 className="group bg-card border border-border rounded-2xl overflow-hidden hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 focus-within:shadow-lg focus-within:shadow-primary/5"
               >
+                {img && (
+                  <Link href={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img.src}
+                      alt=""
+                      width={600}
+                      height={400}
+                      loading={i < 2 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="w-full h-48 object-cover"
+                    />
+                  </Link>
+                )}
                 <div className="p-6">
                   <time className="text-sm text-muted-foreground">
                     {post.date}
@@ -87,7 +123,8 @@ export default function JournalPage() {
                   </Link>
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>

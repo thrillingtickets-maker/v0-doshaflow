@@ -15,6 +15,7 @@ import { postLastModified } from "@/lib/post-lastmod"
 import { getContentImages } from "@/lib/content-images"
 import { isNoindexSlug } from "@/lib/seo"
 import { RelatedReading } from "@/components/related-reading"
+import { RetreatDayNav } from "@/components/retreat-day-nav"
 import { ArrowLeft } from "lucide-react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -558,6 +559,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               dangerouslySetInnerHTML={{ __html: body }}
             />
           )}
+
+          <RetreatDayNav slug={slug} />
 
           <SourcesEvidence sources={getArticleSources(slug)} />
 
