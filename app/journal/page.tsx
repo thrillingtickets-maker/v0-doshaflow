@@ -1,7 +1,7 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { getPostBySlug } from "@/lib/posts"
-import { RETREAT_DAYS } from "@/lib/retreat-days"
+import { RETREAT_DAYS, firstRetreatImage } from "@/lib/retreat-days"
 import { ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -215,6 +215,21 @@ export default function JournalPage() {
             near Bengaluru, India, and wrote about every day: the treatments, the food, the doctor, and the parts
             that were hard. This page is the guide to that journal. Nothing on it is for sale.
           </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              href="/blog/retreat-day-1"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#2c1a0e] text-[#fdf8f1] text-sm font-medium"
+            >
+              Start at Day 1
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/quiz?source=journal"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#C97F3D] text-[#C97F3D] text-sm font-medium"
+            >
+              Take the free dosha quiz
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -337,11 +352,27 @@ export default function JournalPage() {
             Start at Day 1 to read it in order, or jump to the day that covers what you want to know.
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {days.map(({ day, slug, summary, treatments, post }) => (
+            {days.map(({ day, slug, summary, treatments, post }, i) => {
+              const img = firstRetreatImage(post.content)
+              return (
               <article
                 key={slug}
                 className="group bg-card border border-border rounded-2xl overflow-hidden hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 focus-within:shadow-lg focus-within:shadow-primary/5"
               >
+                {img && (
+                  <Link href={`/blog/${slug}`} tabIndex={-1} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img.src}
+                      alt=""
+                      width={600}
+                      height={400}
+                      loading={i < 3 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="w-full h-48 object-cover"
+                    />
+                  </Link>
+                )}
                 <div className="p-6">
                   <span className="text-xs font-medium tracking-widest uppercase text-[#C97F3D]">
                     Day {day} &middot; {post.date}
@@ -365,7 +396,8 @@ export default function JournalPage() {
                   </Link>
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
           {cookingClass && (
             <div className={`mt-8 p-6 ${card} md:flex md:items-center md:gap-8`}>
