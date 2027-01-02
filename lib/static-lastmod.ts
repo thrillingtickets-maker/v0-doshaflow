@@ -2,16 +2,16 @@
 // Date of the last commit touching each static route's page/layout files.
 // Key is the path without a leading slash ("" is the home page).
 export const staticLastModified: Record<string, string> = {
-  "": "2026-10-02",
-  "quiz": "2026-12-25",
+  "": "2026-12-27",
+  "quiz": "2026-12-31",
   "dosha-quiz-widget": "2026-12-22",
   "about": "2026-06-25",
   "blog": "2026-12-11",
   "guides": "2026-09-21",
-  "journal": "2026-12-11",
-  "samples": "2026-12-11",
+  "journal": "2027-01-02",
+  "samples": "2026-12-31",
   "vata": "2026-12-24",
-  "pitta": "2026-12-24",
+  "pitta": "2026-12-28",
   "kapha": "2026-12-24",
   "dosha-diets": "2026-12-24",
   "ayurveda-for-men": "2026-12-11",
@@ -21,6 +21,6 @@ export const staticLastModified: Record<string, string> = {
   "founder": "2026-12-16",
   "transparency": "2026-12-11",
   "contact": "2026-12-11",
-  "privacy": "2026-12-11",
-  "terms": "2026-12-11",
+  "privacy": "2026-12-31",
+  "terms": "2026-12-28",
 }

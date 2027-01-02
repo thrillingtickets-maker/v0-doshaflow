@@ -15,6 +15,7 @@ import { postLastModified } from "@/lib/post-lastmod"
 import { getContentImages } from "@/lib/content-images"
 import { isNoindexSlug } from "@/lib/seo"
 import { RelatedReading } from "@/components/related-reading"
+import { RetreatDayGlance, RetreatDayPager } from "@/components/retreat-day-nav"
 import { ArrowLeft } from "lucide-react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -139,7 +140,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://www.doshaflow.com" },
-      { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.doshaflow.com/blog" },
+      post.category === "Retreat Journal"
+        ? { "@type": "ListItem", position: 2, name: "Retreat Journal", item: "https://www.doshaflow.com/journal" }
+        : { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.doshaflow.com/blog" },
       { "@type": "ListItem", position: 3, name: post.title, item: url },
     ],
   }
@@ -193,6 +196,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <ArrowLeft size={16} />
             Back to Blog
           </Link>
+
+          {/* Retreat Journal entries: where this day sits in the 14 */}
+          <RetreatDayGlance slug={slug} />
 
           {/* Post Content */}
           <style>{`
@@ -558,6 +564,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               dangerouslySetInnerHTML={{ __html: body }}
             />
           )}
+
+          <RetreatDayPager slug={slug} />
 
           <SourcesEvidence sources={getArticleSources(slug)} />
 

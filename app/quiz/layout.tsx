@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: { absolute: "Free Dosha Quiz & Test (No Email Required) | DoshaFlow" },
+  title: { absolute: "Free Dosha Quiz: What Is My Dosha Type? (No Email) | DoshaFlow" },
   description:
-    "No email, no sign-up: take the free dosha quiz and test to discover whether you're Vata, Pitta, Kapha, or a two-dosha type. 25 questions, instant results.",
+    "What is my dosha type? Find out free in about 3 minutes: 25 questions, an instant Vata, Pitta or Kapha result with your percentages. No email or sign-up.",
   keywords: [
     "dosha quiz",
     "free dosha quiz",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/quiz" },
   openGraph: {
-    title: "Free Dosha Quiz: Discover Your Ayurvedic Body Type",
+    title: "Free Dosha Quiz: What Is My Dosha Type?",
     description:
       "A free ayurvedic body type quiz to discover whether you're Vata, Pitta, or Kapha. 25 questions, personalized results, about 3 minutes.",
     type: "website",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Dosha Quiz: Discover Your Ayurvedic Body Type",
+    title: "Free Dosha Quiz: What Is My Dosha Type?",
     description:
       "A free ayurvedic body type quiz to discover whether you're Vata, Pitta, or Kapha. 25 questions, personalized results, about 3 minutes.",
   },
