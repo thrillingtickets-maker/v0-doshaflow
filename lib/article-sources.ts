@@ -290,6 +290,8 @@ const FDA_CAFFEINE: ArticleSource = {
   url: "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
   evidenceNote:
     "US government consumer guide. For most healthy adults, 400 mg of caffeine a day is not generally associated with negative effects; a 12-ounce cup of brewed coffee has about 113 to 247 mg. Lists signs of too much caffeine.",
+}
+
 const NCCIH_TURMERIC: ArticleSource = {
   title: "Turmeric: Usefulness and Safety",
   journal: "National Center for Complementary and Integrative Health (NIH)",
@@ -317,11 +319,11 @@ const PEDRAZZI_2004: ArticleSource = {
 }
 
 const OUTHOUSE_2006: ArticleSource = {
-  title: "A Cochrane systematic review finds tongue scrapers have short-term efficacy in controlling halitosis",
-  journal: "General Dentistry",
+  title: "Tongue scraping for treating halitosis",
+  journal: "Cochrane Database of Systematic Reviews",
   year: 2006,
-  pubmedUrl: "https://pubmed.ncbi.nlm.nih.gov/17004573/",
-  evidenceNote: "Summary of a Cochrane review: tongue scrapers and cleaners had a small, short-term effect on bad breath. Few, small trials.",
+  doiUrl: "https://doi.org/10.1002/14651858.CD005519.pub2",
+  evidenceNote: "Cochrane review by Outhouse and colleagues. Found tongue scrapers and cleaners had a small, short-term effect on bad breath, based on few, small trials.",
 }
 
 export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
