@@ -3,7 +3,7 @@
 // Key is the path without a leading slash ("" is the home page).
 export const staticLastModified: Record<string, string> = {
   "": "2026-12-27",
-  "quiz": "2026-12-31",
+  "quiz": "2027-01-02",
   "dosha-quiz-widget": "2026-12-22",
   "about": "2026-06-25",
   "blog": "2026-12-11",
